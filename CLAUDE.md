@@ -400,14 +400,16 @@ for a shortlist for bios and cards, which is a separate deliverable.
   scale."
 - **Client JS budget: 6 kB gzipped for the whole site** (5 kB until 1 Nov
   2026), enforced by `tools/check-budget.cjs` in the build. **Measured:
-  5,149 B**: Vercel Web Analytics' script, which Vercel serves at
+  5,100 B** (5,149 until astro 7.5.2's newer minifier, 17 Dec 2026, below):
+  Vercel Web Analytics' script, which Vercel serves at
   `/_vercel/insights/script.js` and the build cannot see, counted at the
   2,043 B gzipped it measured on 1 Nov 2026 (`SERVED` in the checker; a
   change on Vercel's side moves it unseen, so re-measure it now and then),
-  plus 3,106 B the build ships (the client
-  script `src/scripts/aed.js`, inlined on every page, 1,828 B, plus Astro's
-  prefetch module `page.*.js`, 1,114 B, plus the watch pages' one inline
-  script, 164 B, the same on all ten and counted once; 2,942 until the
+  plus 3,057 B the build ships (the client
+  script `src/scripts/aed.js`, inlined on every page, 1,810 B, plus Astro's
+  prefetch module `page.*.js`, 1,083 B, plus the watch pages' one inline
+  script, 164 B, the same on all ten and counted once; 3,106 until astro
+  7.5.2, whose minifier packs the same script tighter; 2,942 until the
   watch pages, 30 Oct 2026; 2,896 until the cursor flex, 30 Oct
   2026, measured the display title without the dek now inside its h1, 46 B;
   2,660 until the film's player on the
@@ -593,7 +595,13 @@ for a shortlist for bios and cards, which is a separate deliverable.
   again; 7.4 keeps a newline and indent inside some elements that 7.3
   dropped, so eleven pages' bytes changed while every page's text,
   layout and full-page pixels at 1440 and 390 stayed identical, and
-  `/llms-full.txt` gained blank lines),
+  `/llms-full.txt` gained blank lines; on 2026-12-17 a critical advisory
+  in vite 8.3.4's development server, GHSA-p4f5-76q4-ffq7, turned CI red the
+  same way, and `npm audit fix` took astro from 7.4.1 to 7.5.2 and vite to
+  8.4.4, the lockfile alone; every page's text came out identical, the only
+  change in the built HTML the minifier's packing of the same client script,
+  1,828 B to 1,810, and four moderate advisories remain that only a breaking
+  upgrade clears, which the gate does not fail on),
   `check-contents.cjs` (every contents entry in
   `src/lib/editions.mjs` must exist as an id and a heading in the built
   edition page, and every published page's meta description must run 100
