@@ -6,6 +6,7 @@
  * served from this origin; src/lib/films.json says which, and this writes it.
  *
  *   node tools/films.mjs <video id> [...]    link these films (each one public: the caller says so)
+ *   node tools/films.mjs <video id>=<s> [...] the same, where YouTube shows a length (s seconds) a second off the file's
  *   node tools/films.mjs --drop <slug> [...] take an edition's film off the site
  *   node tools/films.mjs --check             check src/lib/films.json and public/film/, no network (the build runs this)
  *   node tools/films.mjs --check --online    and each link against its release now (verify.yml runs this)
@@ -195,7 +196,16 @@ if (argv[0] === '--drop') {
   if (!dropped) usage();
 } else {
   /* ---- link: match each id to the ledger that names it ---------------------- */
-  const ids = argv;
+  // <id>=<seconds>: the length YouTube itself shows, where it is a second off the file's rounded up. YouTube moved The
+  // Snapshot Problem from 16:14 to 16:15 between 1 Nov and 17 Dec 2026 on a file of exactly 974.000 s that never
+  // changed, which no rule read from the file can foresee, so the entry records YouTube's figure, held within a
+  // second of the file's (src/lib/films.mjs), and youtube-channel.mjs names the command when they part.
+  const shown = new Map();
+  const ids = argv.map((arg) => {
+    const [id, s] = arg.split('=');
+    if (s !== undefined) { if (!/^\d+$/.test(s)) fail(`${arg}: the length after = is not a whole number of seconds`); shown.set(id, Number(s)); }
+    return id;
+  });
   for (const id of ids) if (!/^[A-Za-z0-9_-]{11}$/.test(id)) fail(`${id} is not an eleven-character YouTube id`);
   const rels = releases(PUBLISHED.map((e) => e.slug));
   const ledgers = new Map(), filed = new Map();
@@ -231,7 +241,9 @@ if (argv[0] === '--drop') {
     const seconds = sameFilm ? old.source.seconds : filmSeconds(fa);
     // meta.json rounds the narration's length; the file runs within a second of it, or the two are not one render.
     if (Math.abs(seconds - meta.duration) > 1) fail(`film-${e.slug}: meta.json says ${meta.duration} s and ${meta.file} runs ${seconds} s; they are not one render`);
-    const duration = lengthOf(seconds);
+    const youtube = shown.get(id);
+    if (youtube !== undefined && Math.abs(youtube - lengthOf(seconds)) > 1) fail(`${id}: YouTube's ${youtube} s is more than a second from ${meta.file}'s ${seconds} s rounded up (${lengthOf(seconds)}); that is another video, not a rounding`);
+    const duration = youtube ?? lengthOf(seconds);
     const digest = digestOf(ta);
     const source = { release: rel.tag_name, asset: meta.file, bytes: fa.size, updated: fa.updated_at, seconds };
     if (old && old.id === id && sameFilm && old.duration === duration && old.thumb?.source?.sha256 === digest && old.thumb.width === THUMB.width && old.thumb.height === THUMB.height && old.poster && !problems({ [e.slug]: old }).some((p) => !/is linked by no entry/.test(p))) {
@@ -264,7 +276,7 @@ if (argv[0] === '--drop') {
     films[e.slug] = {
       // linked: the moment this entry was written, which is when the page's film or its picture changed; the
       // sitemap's lastmod for the watch page and the edition reads it (src/lib/films.mjs, astro.config.mjs).
-      id, duration, linked: new Date().toISOString().replace(/\.\d+Z$/, 'Z'), source,
+      id, duration, ...(youtube !== undefined && youtube !== lengthOf(seconds) ? { youtube } : {}), linked: new Date().toISOString().replace(/\.\d+Z$/, 'Z'), source,
       thumb: { src: write(1), src2x: write(2), width: THUMB.width, height: THUMB.height, alt,
         source: { release: rel.tag_name, asset: meta.thumbnail, sha256: digest } },
       poster: { src: `/film/${posterName}`, width: POSTER.width, height: POSTER.height },
