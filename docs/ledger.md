@@ -46,7 +46,7 @@ edition's sources are opened first (Decisions log, 11 Oct 2026).
 
 | Date | Title | Print | State |
 |---|---|---|---|
-| 10 Oct 2026 | LOADOUT | Edition 07 | built as a draft on the same-day correction's counts (the print, of 08:28 UTC, keeps the first count and stays as issued); a sample audit changed or overturned 9 of 15 claims, so the full pass is running (`research/loadout/VERDICTS.md`) |
+| 10 Oct 2026 | LOADOUT | Edition 07 | built as a draft on the same-day correction's counts (the print, of 08:28 UTC, keeps the first count and stays as issued); a sample audit changed or overturned 9 of 15 claims, so the full pass is owed (`research/loadout/VERDICTS.md`); the run started on 1 Nov 2026 stopped when the session's subscription failed, nothing from it was applied, and it runs again from the start |
 
 ## Stranded: made elsewhere, files not in this repo
 

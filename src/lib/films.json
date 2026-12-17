@@ -262,8 +262,9 @@
   },
   "edition-01": {
     "id": "pJkE2cNBWvs",
-    "duration": 974,
-    "linked": "2026-10-30T18:01:29Z",
+    "duration": 975,
+    "youtube": 975,
+    "linked": "2026-12-17T15:24:51Z",
     "source": {
       "release": "film-edition-01",
       "asset": "edition-01-film-1920x1080.mp4",

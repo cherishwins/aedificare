@@ -464,7 +464,12 @@ for a shortlist for bios and cards, which is a separate deliverable.
   the link shows, the film file it was measured from (its release, name,
   size, filing time and length in seconds), the thumbnail's two files, size
   and alt text, and the release asset it was reduced from with that asset's
-  sha256, `linked` (when the entry was last written, the sitemap's lastmod
+  sha256, `youtube` (only where YouTube shows a length a second off the
+  file's rounded up, its own figure, which the link then shows; written by
+  `node tools/films.mjs <id>=<seconds>` and held within a second of the
+  file's: YouTube moved The Snapshot Problem from 16:14 to 16:15 between 1
+  Nov and 17 Dec 2026 on a file of exactly 974.000 s that never changed),
+  `linked` (when the entry was last written, the sitemap's lastmod
   for the watch page and the edition; backfilled on 1 Nov 2026 as the later
   of the moment the change that last wrote the entry reached `main` (its
   merge) and 18:01 UTC on 30 Oct, when the watch pages reached `main`, which

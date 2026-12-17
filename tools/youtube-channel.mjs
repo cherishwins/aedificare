@@ -363,6 +363,7 @@ const siteLinks = Object.entries(LINKED).filter(([slug]) => !ONLY || ONLY === `f
     : null;
   const fix = !wrong ? null
     : next?.v.status.privacyStatus === 'public' ? `Run node tools/films.mjs ${current} (the film that replaced it)`
+    : wrong.startsWith('runs') && Math.abs(secs(x.v.contentDetails.duration) - f.duration) <= 1 ? `YouTube now shows ${dur(x.v.contentDetails.duration)}, a second off the site's; run node tools/films.mjs ${f.id}=${secs(x.v.contentDetails.duration)}, which records YouTube's own length (held within a second of the file's)`
     : wrong.startsWith('runs') ? `Fix the length rule (lengthOf in src/lib/films.mjs), then run node tools/films.mjs ${f.id}`
     : `Run node tools/films.mjs --drop ${slug}`;
   return { slug, id: f.id, ok: !wrong, wrong, fix };

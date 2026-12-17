@@ -129,7 +129,11 @@ export function problems(raw) {
     if (!new RegExp(`^${slug}-film-\\d+x\\d+\\.mp4$`).test(s.asset ?? '')) out.push(`${slug}: the film's source asset ${JSON.stringify(s.asset)} is not ${slug}-film-<w>x<h>.mp4`);
     if (!Number.isInteger(s.bytes) || s.bytes <= 0 || !ISO.test(s.updated ?? '')) out.push(`${slug}: the film's source has no size and filing time, so a later render cannot be told from it`);
     if (!(Number.isFinite(s.seconds) && s.seconds > 0)) out.push(`${slug}: the film's measured length ${JSON.stringify(s.seconds)} is not a number of seconds`);
-    else if (f.duration !== lengthOf(s.seconds)) out.push(`${slug}: duration ${JSON.stringify(f.duration)} is not the measured ${s.seconds} s rounded up (${lengthOf(s.seconds)}), as YouTube shows it`);
+    else if (f.youtube !== undefined) {
+      // YouTube's own figure, where it shows a second off the file's (tools/films.mjs <id>=<s>): the link shows it.
+      if (!Number.isInteger(f.youtube) || Math.abs(f.youtube - lengthOf(s.seconds)) !== 1) out.push(`${slug}: youtube ${JSON.stringify(f.youtube)} is not a whole number of seconds one off the measured ${s.seconds} s rounded up (${lengthOf(s.seconds)})`);
+      else if (f.duration !== f.youtube) out.push(`${slug}: duration ${JSON.stringify(f.duration)} is not the ${f.youtube} s YouTube shows, which the entry records`);
+    } else if (f.duration !== lengthOf(s.seconds)) out.push(`${slug}: duration ${JSON.stringify(f.duration)} is not the measured ${s.seconds} s rounded up (${lengthOf(s.seconds)}), as YouTube shows it`);
     const t = f?.thumb ?? {};
     if (t.width !== THUMB.width || t.height !== THUMB.height) out.push(`${slug}: the thumbnail is ${t.width}x${t.height}, not the ${THUMB.width}x${THUMB.height} it is shown at (src/lib/films.mjs says why)`);
     if (!t.alt || !String(t.alt).trim()) out.push(`${slug}: the thumbnail has no alt text`);
