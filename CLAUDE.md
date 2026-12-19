@@ -1513,6 +1513,18 @@ for a shortlist for bios and cards, which is a separate deliverable.
   `research/<slug>/`, to its own branch `research/<slug>-<run id>`, which
   a session folds into a PR (one opened by the workflow's own token would
   not run `verify.yml`).
+- `.claude/skills/narrative-survival/SKILL.md` and its `score.mjs`: a
+  weakest-link check for a title, hook or dek before it ships (four
+  pillars, a weighted harmonic mean, credibility moved by the evidence),
+  cut down from a framework the owner brought on 18 Dec 2026 after its
+  sample audit (`research/narrative-survival/VERDICTS.md`: the arithmetic
+  reproduced, 18 of 19 claims holding once scoped); a checklist with
+  theoretical weights, never a forecast, and never a licence for a word
+  the page does not support. A title scored before it ships gets a row in
+  a dated CSV there, so the weights can one day be fitted to this channel;
+  nothing enforces that, so it is a habit, not a rule. Where it should
+  live, here or beside `aedificare-film` at the account level, is Open
+  10's question and the owner's.
 - `book/`: the first book: its plan and state (`book/README.md`), the
   claims logged from the owner's drops (`book/intake/`), and the briefs a
   research run takes (`book/briefs/`). Kept out of the deploy by

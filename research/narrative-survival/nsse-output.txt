@@ -1,0 +1,142 @@
+=== 0. Reconstructed formulas, checked against the document's worked numbers
+G_C(0.18)=0.276 (doc .276); G_C(0.65)=0.961 (doc >=.96); G_C(1)=1.000
+M_eff horoscope M=.22,E=.92: 0.187 (doc .187); karma M=.84,E=.92: 0.906 (doc .906)
+M_eff parable M=.88,E=.92: 0.963 (doc .954) -> E implied by .954 = 0.824; E implied by Psi=.867 (K=0): 0.823
+Psi = psi0+(1-psi0)[1-(1-E)(1-FK)]: E=.92,FK=0 -> 0.940 (horoscope/karma .940); sky Psi .288 -> E=0.051
+Corroboration B=1+gamma*F*K: F=.92,K=.95 -> 3.622 (doc 3.62); F=.08,K=.05 -> 1.012 (doc 1.012)
+Germ public W .72, two confirmations at 3.622: W_post=0.971 (doc .971)
+Horoscope W .78, one weak confirmation: W_post=0.782 (doc .782)
+Science W0=.25 -> 0.547 after one confirmation; R scales with W_post so .501 -> 1.096 (doc 1.100; needs factor 3.650)
+Sky: E=0.051 (from Psi), I_tot=1-(1-phi E)(1-I_belt)=0.055
+  theta=F*D*(1-min(I_tot,eta))=0.926; theta=F*D*(1-eta*I_tot)=0.934 (doc .935)
+  failure update odds*(1-theta): W .200 -> 0.016 (doc .016)
+  master score: 0.050 with G(.92)=0.996 (doc .050, G .996)
+
+=== 1. Rows recomputed from the table's own component columns
+C backed out from G_C; near G=1 the inverse is ill-conditioned, so C is also solved from q_fid and from NSSE.
+A cell is flagged only if no inputs inside their printed rounding (+-.0005) can reproduce it.
+
+Parable: C from G=0.882 [0.875..0.889], from q_fid=0.880, from NSSE=0.880
+  NSSE 0.885 vs 0.885 ok | q_fid 0.907 vs 0.906 ok
+  P_chain(3): q^3=0.744, W_post*q^3=0.637 vs 0.637 ok (W_post*q^3)
+  R_eff,cog 2.292 vs 2.292 ok | implied Omega=1.550
+  P_surv(20;5) from R_soc=1.000 vs 1.000 ok; from R_cog=1.000
+  odds factor W->W_post=1.049
+
+Karma: C from G=0.896 [0.889..0.903], from q_fid=0.901, from NSSE=0.899
+  NSSE 0.883 vs 0.884 ok | q_fid 0.895 vs 0.898 ok
+  P_chain(3): q^3=0.724, W_post*q^3=0.610 vs 0.610 ok (W_post*q^3)
+  R_eff,cog 2.224 vs 2.224 ok | implied Omega=1.500
+  P_surv(20;5) from R_soc=1.000 vs 1.000 ok; from R_cog=1.000
+  odds factor W->W_post=1.023
+
+Germ theory public: C from G=0.824 [0.819..0.829], from q_fid=0.820, from NSSE=0.818
+  NSSE 0.842 vs 0.840 ok | q_fid 0.780 vs 0.778 ok
+  P_chain(3): q^3=0.471, W_post*q^3=0.457 vs 0.457 ok (W_post*q^3)
+  R_eff,cog 1.967 vs 1.965 ok | implied Omega=1.650
+  P_surv(20;5) from R_soc=1.000 vs 1.000 ok; from R_cog=1.000
+  odds factor W->W_post=13.021
+
+Conspiracy echo chamber: C from G=0.682 [0.680..0.685], from q_fid=0.680, from NSSE=0.679
+  NSSE 0.770 vs 0.769 ok | q_fid 0.761 vs 0.759 ok
+  P_chain(3): q^3=0.437, W_post*q^3=0.368 vs 0.368 ok (W_post*q^3)
+  R_eff,cog 1.747 vs 1.747 ok | implied Omega=1.550
+  P_surv(20;5) from R_soc=1.000 vs 1.000 ok; from R_cog=0.998
+  odds factor W->W_post=0.868 (one failure: theta=0.132; five: theta=0.028)
+
+Failed prophecy high-belt 1st: C from G=0.804 [0.800..0.809], from q_fid=0.800, from NSSE=0.800
+  NSSE 0.761 vs 0.760 ok | q_fid 0.809 vs 0.807 ok
+  P_chain(3): q^3=0.526, W_post*q^3=0.470 vs 0.470 ok (W_post*q^3)
+  R_eff,cog 1.679 vs 1.679 ok | implied Omega=1.600
+  P_surv(20;5) from R_soc=1.000 vs 1.000 ok; from R_cog=0.997
+  odds factor W->W_post=0.741 (one failure: theta=0.259; five: theta=0.058)
+
+Failed prophecy mod-belt 5th: C from G=0.804 [0.800..0.809], from q_fid=0.800, from NSSE=0.800
+  NSSE 0.483 vs 0.482 ok | q_fid 0.807 vs 0.804 ok
+  P_chain(3): q^3=0.520, W_post*q^3=0.151 vs 0.152 ok (W_post*q^3)
+  R_eff,cog 0.522 vs 0.522 ok | implied Omega=1.301
+  P_surv(20;5) from R_soc=0.001 vs 0.001 ok; from R_cog=0.000
+  odds factor W->W_post=0.046 (one failure: theta=0.954; five: theta=0.461)
+
+Horoscope: C from G=0.721 [0.718..0.724], from q_fid=0.721, from NSSE=0.722
+  NSSE 0.391 vs 0.391 ok | q_fid 0.383 vs 0.383 ok
+  P_chain(3): q^3=0.056, W_post*q^3=0.044 vs 0.044 ok (W_post*q^3)
+  R_eff,cog 0.432 vs 0.432 ok | implied Omega=0.850
+  P_surv(20;5) from R_soc=0.000 vs 0.000 ok; from R_cog=0.000
+  odds factor W->W_post=1.012
+
+Conspiracy public: C from G=0.682 [0.680..0.685], from q_fid=0.680, from NSSE=0.679
+  NSSE 0.337 vs 0.337 ok | q_fid 0.730 vs 0.728 ok
+  P_chain(3): q^3=0.386, W_post*q^3=0.061 vs 0.061 ok (W_post*q^3)
+  R_eff,cog 0.283 vs 0.283 ok | implied Omega=0.650
+  P_surv(20;5) from R_soc=0.000 vs 0.000 ok; from R_cog=0.000
+  odds factor W->W_post=0.848 (one failure: theta=0.152; five: theta=0.032)
+
+Date prophecy public: C from G=0.804 [0.800..0.809], from q_fid=0.801, from NSSE=0.820
+  NSSE 0.132 vs 0.132 ok | q_fid 0.785 vs 0.783 ok
+  P_chain(3): q^3=0.480, W_post*q^3=0.023 vs 0.023 ok (W_post*q^3)
+  R_eff,cog 0.075 vs 0.075 ok | implied Omega=0.707
+  P_surv(20;5) from R_soc=0.000 vs 0.000 ok; from R_cog=0.000
+  odds factor W->W_post=0.279 (one failure: theta=0.721; five: theta=0.225)
+
+Technical paper: C from G=0.180 [0.180..0.180], from q_fid=0.180, from NSSE=0.180
+  NSSE 0.096 vs 0.096 ok | q_fid 0.062 vs 0.062 ok
+  P_chain(3): q^3=0.000, W_post*q^3=0.000 vs 0.000 ok (W_post*q^3)
+  R_eff,cog 0.099 vs 0.099 ok | implied Omega=1.303
+  P_surv(20;5) from R_soc=0.000 vs 0.000 ok; from R_cog=0.000
+  odds factor W->W_post=13.021
+
+Sky purple: C from G=0.926 [0.918..0.934], from q_fid=0.921, from NSSE=1.000
+  NSSE 0.050 vs 0.050 ok | q_fid 0.746 vs 0.744 ok
+  P_chain(3): q^3=0.412, W_post*q^3=0.007 vs 0.007 ok (W_post*q^3)
+  R_eff,cog 0.018 vs 0.018 ok | implied Omega=0.611
+  P_surv(20;5) from R_soc=0.000 vs 0.000 ok; from R_cog=0.000
+  odds factor W->W_post=0.065 (one failure: theta=0.935; five: theta=0.421)
+
+Karma P_chain(10): q^10=0.341, W_post*q^10=0.287 (doc .287); parable q^10=0.373, W_post*q^10=0.319 (doc .319)
+
+=== 1b. Four-regime table at C=.85
+A failed bare claim: NSSE 0.242 vs 0.241 NO; R_cog 0.144 vs 0.144 ok (q_fid 0.772)
+B horoscope: NSSE 0.379 vs 0.379 ok; R_cog 0.464 vs 0.463 NO (q_fid 0.406)
+C karma/parable: NSSE 0.872 vs 0.871 NO; R_cog 2.189 vs 2.188 NO (q_fid 0.877)
+D confirmed science: NSSE 0.858 vs 0.858 ok; R_cog 2.066 vs 2.066 ok (q_fid 0.805)
+
+=== 3. Critical compressibility C* (M_eff=.80, W_post=.85, Psi=.90, Omega=1)
+C*=0.3955 G_C=0.811 q_fid=0.440 (doc .396, .811, .441)
+
+=== 4. Robustness on the 11 rows
+Spearman(recomputed NSSE, doc NSSE)=1.0000
+Dirichlet(25*w), 5000 draws: mean Spearman=0.9854, min=0.9364, identical order in 11.5% (doc mean .985)
+p=-0.5: Spearman=1.0000 same order
+p=-0.75: Spearman=1.0000 same order
+p=-1: Spearman=1.0000 same order
+p=-1.25: Spearman=1.0000 same order
+p=-1.5: Spearman=1.0000 same order
+p=-1.75: Spearman=1.0000 same order
+p=-2: Spearman=1.0000 same order
+
+=== 5. Simple versions against the doc's NSSE column
+doc order: Parable > Karma > Germ theory public > Conspiracy echo chamber > Failed prophecy high-belt 1st > Failed prophecy mod-belt 5th > Horoscope > Conspiracy public > Date prophecy public > Technical paper > Sky purple
+harmonic(C,M_eff,W_post,Psi), no gate: Spearman=0.9909 | differs at 9:Technical paper; 10:Date prophecy public
+arithmetic(C,M_eff,W_post,Psi), no gate: Spearman=0.9818 | differs at 6:Horoscope; 7:Failed prophecy mod-belt 5th; 9:Technical paper; 10:Date prophecy public
+harmonic with raw W (no Bayes), no gate: Spearman=0.9545 | differs at 3:Conspiracy echo chamber; 4:Germ theory public; 9:Sky purple; 11:Date prophecy public
+arithmetic with raw W (no Bayes), no gate: Spearman=0.9364 | differs at 3:Conspiracy echo chamber; 4:Failed prophecy high-belt 1st; 5:Failed prophecy mod-belt 5th; 6:Germ theory public; 10:Sky purple; 11:Technical paper
+geometric(C,M_eff,W_post,Psi), no gate: Spearman=0.9909 | differs at 9:Technical paper; 10:Date prophecy public
+min of the four pillars: Spearman=0.9727 | differs at 8:Technical paper; 9:Conspiracy public; 10:Date prophecy public
+C used for each row (from G_C): Parable 0.882, Karma 0.896, Germ 0.824, Conspiracy 0.682, Failed 0.804, Failed 0.804, Horoscope 0.721, Conspiracy 0.682, Date 0.804, Technical 0.180, Sky 0.926
+
+=== 6. Cells that do not reproduce
+- Parable P_chain(3) 0.637 != q_fid^3 0.744 (stated formula)
+- Karma P_chain(3) 0.610 != q_fid^3 0.724 (stated formula)
+- Germ theory public P_chain(3) 0.457 != q_fid^3 0.471 (stated formula)
+- Conspiracy echo chamber P_chain(3) 0.368 != q_fid^3 0.437 (stated formula)
+- Failed prophecy high-belt 1st P_chain(3) 0.470 != q_fid^3 0.526 (stated formula)
+- Failed prophecy mod-belt 5th P_chain(3) 0.152 != q_fid^3 0.520 (stated formula)
+- Horoscope P_chain(3) 0.044 != q_fid^3 0.056 (stated formula)
+- Conspiracy public P_chain(3) 0.061 != q_fid^3 0.386 (stated formula)
+- Date prophecy public P_chain(3) 0.023 != q_fid^3 0.480 (stated formula)
+- Sky purple P_chain(3) 0.007 != q_fid^3 0.412 (stated formula)
+- regime A failed bare claim NSSE 0.241 (computed 0.242)
+- regime B horoscope R 0.463 (computed 0.464)
+- regime C karma/parable NSSE 0.871 (computed 0.872)
+- regime C karma/parable R 2.188 (computed 2.189)

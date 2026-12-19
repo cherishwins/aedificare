@@ -1,0 +1,62 @@
+# Lane 3 (belief, self-reference and karma): sample audit
+
+Source document: "A Formal Scoring Framework for Multi-Retelling Narrative Survival" (pasted research report, no URLs given).
+
+Summary: holds 0, wrong 1, overstated 1, not in the source 0, could not open 5.
+
+## 3.1. Forer (1949): 39 students rated an identical 13-statement sketch taken from a newsstand astrology book at 4.26 out of 5 for accuracy, 16 giving 5/5.
+Verdict: could not open
+Primary: Forer, B. R., "The fallacy of personal validation: A classroom demonstration of gullibility," Journal of Abnormal and Social Psychology, 44(1), 118-123, 1949. https://doi.org/10.1037/h0059240 (redirects to psycnet.apa.org; the page showed only "Loading..." and no article text, so the paper was not read).
+Read: 2026-12-19
+Quote: Secondary only, Wikipedia "Barnum effect" (https://en.wikipedia.org/wiki/Barnum_effect): "to 39 of his psychology students"; "On average, the students rated its accuracy as 4.30 on a scale of 0 (very poor) to 5 (excellent)."; "assembled by Forer from a newsstand astrology book"; the vignette "consisting of the following items:" (13 items per the same page). Wikipedia gives no count of 5/5 ratings.
+True as: Forer (1949) gave 39 psychology students the same personality sketch, taken from a newsstand astrology book, and they rated its accuracy about 4.3 out of 5 on average (secondary sources give 4.30).
+Notes: The 4.26 mean is not in any source I read. Wikipedia and a Colby College blog (search snippet only, the blog returned 403 on fetch) both give 4.30. The "16 giving 5/5" count was not found in any source I read. Sources read: the Wikipedia article (fetched), search snippets for the Colby blog and a popular site (artfulparent.com, not relied on). The original paper is paywalled and did not load. Treat 4.26 and 16 as unverified.
+
+## 3.2. Symons and Johnson (1997, Psychological Bulletin) meta-analysis of the self-reference effect: 129 studies, self-referential encoding beat semantic encoding with mean weighted d=0.65.
+Verdict: could not open
+Primary: Symons, C. S. and Johnson, B. T., "The self-reference effect in memory: A meta-analysis," Psychological Bulletin, 121(3), 371-394, 1997. https://doi.org/10.1037/0033-2909.121.3.371 (redirects to doi.apa.org; not read, paywalled). Author-posted copy listed at https://digitalcommons.lib.uconn.edu/cgi/viewcontent.cgi?article=1008&context=chip_docs (returned 403).
+Read: 2026-12-19
+Quote: None verified. Search snippets only: "a large-scale meta-analysis of 129 published studies" (secondary, unopened source); "SR encoding promoted better recall on average than other types of encoding" (search snippet of the abstract).
+True as: Symons and Johnson (1997) meta-analysed the self-reference effect across published encoding studies; the 129-study count appears in secondary descriptions, and the d = 0.65 figure could not be checked.
+Notes: Paper identified and its citation confirmed (authors at Houghton College and Syracuse University). The effect-size value d = 0.65 was not found in any source I could open. Searches tried: a web search for the citation with "0.65" and "semantic encoding effect size" (not found); fetches of the APA DOI (redirect, no text), the UConn repository landing page (no abstract), and the author-posted PDF (403). The 1992 Syracuse dissertation (surface.syr.edu/psy_etd/101) was identified but not fetched. Also unverified: whether d is a "mean weighted" value and whether the comparison is against semantic encoding specifically.
+
+## 3.3. Pew Research Center (2023-2024 Asian surveys): 87% of Taiwanese adults believe in karma while 11% say religion is very important to them.
+Verdict: could not open
+Primary: Pew Research Center, "4 facts about religion and diversity in Taiwan," 29 July 2024. https://www.pewresearch.org/short-reads/2024/07/29/4-facts-about-religion-and-diversity-in-taiwan/ ; and Pew Research Center, "Religion and Spirituality in East Asian Societies," 17 June 2024. https://www.pewresearch.org/religion/2024/06/17/beliefs/ (both returned 403 on fetch; the report PDF returned binary text only).
+Read: 2026-12-19
+Quote: Search-result summary of the Pew short read (not a fetched quote): 87% of people in Taiwan believe in karma, compared with 48% in South Korea. No Pew page showing the 11% "very important" figure was found.
+True as: Pew's 2023 East Asia survey found 87% of Taiwanese adults believe in karma; the 11% figure for religion being "very important" is not verified from Pew.
+Notes: The survey is Pew's 2023 East Asian Societies survey (10,390 adults in Hong Kong, Japan, South Korea, Taiwan, Vietnam; fieldwork June to September 2023), so "2023-2024" describes the publication years, not the fieldwork. The 11% figure came only from a Christian Century article (search snippet, not fetched) that cites the 2023 Pew survey, and that article is a second-hand source. The 87% figure rests on a search-result summary of Pew's page, not a fetched quote. Both Pew pages and the report PDF were blocked or unreadable. Searches tried: the Pew short read, the Pew report page and markdown variant, the Pew report PDF, and a search combining "87%" with "very important" "11%".
+
+## 3.4. YouGov, August 2022: 55% of US adults believe in karma, first of 20 spiritual or New Age beliefs polled, against 26% astrology and 27% reincarnation.
+Verdict: overstated
+Primary: YouGov, "Most Americans hold some New Age beliefs, poll" (article 44581), fieldwork 18-22 August 2022. https://yougov.com/en-us/articles/44581-most-americans-hold-some-new-age-beliefs-poll
+Read: 2026-12-19
+Quote: "the largest share of Americans, 55%, say they believe in karma" ; "The poll asked Americans whether or not they hold 20 beliefs" ; "This poll was conducted on August 18 - 22, 2022" ; "among 1,000 U.S. adult citizens" ; "Around one in four people believe in each of reincarnation, astrology, parallel realities, or telepathy."
+True as: In an August 2022 YouGov poll (1,000 US adults), 55% of Americans said they believe in karma, the largest share for any of the 20 beliefs asked about; about one in four believed in astrology and in reincarnation.
+Notes: The 55% figure and the August 2022 date and 20-belief count are confirmed on the YouGov page. The exact figures of 26% (astrology) and 27% (reincarnation) are not on the YouGov page, which says only "around one in four"; they come from secondary coverage (Christian Post and Crosswalk, search snippets, not fetched). One Beliefnet post gives 19% for reincarnation, which conflicts; this was not resolved. "First of 20" is an ordering inference: the article does not give a ranked list, and karma is named first in the paragraph but the page does not formally rank it first. The rewording above avoids the unresolved exact figures.
+
+## 3.5. White, Lauder and Aryaie (2025): across the US, India and Singapore (1,268 coded events), 69% of karmic experiences attributed to oneself were positive rewards while 82% attributed to others were negative punishments.
+Verdict: wrong
+Primary: APA press release on White, C., Lauder, A. C. H., and Aryaie, M., in Psychology of Religion and Spirituality, May 2025. https://www.apa.org/news/press/releases/2025/05/good-bad-karma.html (the paper itself was not opened; the DOI in the Brunel repository record, 10.1177/01461672251313829, is for a different journal, and the Brunel PDF was unreadable binary).
+Read: 2026-12-19
+Quote: "The majority of those (59%) wrote about a positive experience that was due to good karma." (Study 1, US only, 478 participants) ; "Overall, 69% of the participants who were assigned to write about themselves wrote about a positive karmic experience." (second experiment) ; "while only 18% of those assigned to write about someone else wrote about a positive experience." (second experiment) ; "of the 14% of participants who wrote about a karmic experience that happened to another person, 92% wrote about something negative." (first study) ; "more than 1,200 participants" (second experiment, across the US, Singapore and India) ; "more than 2,000 total participants" (across studies)
+True as: In the second experiment (more than 1,200 participants in the US, Singapore and India), 69% of those asked to write about themselves described a positive karmic experience, and only 18% of those asked to write about someone else did.
+Notes: Three things are wrong. (1) The "82% attributed to others were negative punishments" figure does not appear: the press release gives 92% negative for the first study, where only 14% of participants wrote about another person, and gives 18% positive for the second experiment. (2) The 69% is a share of participants assigned to write about themselves, not a share of coded karmic experiences. (3) The "1,268 coded events" figure is not in the press release, which reports only "more than 2,000 total participants" and "more than 1,200 participants". The per-country breakdown is not reported in the release (study 1 is US-only). The paper itself was not opened (no full text found); the 1,268 count and the per-country structure could not be checked against it.
+
+## 3.6. da Silva and Tehrani (2016, Royal Society Open Science): ATU 330 "The Smith and the Devil" reconstructed to Proto-Indo-European with 87% posterior probability.
+Verdict: could not open
+Primary: da Silva, S. G. and Tehrani, J. J., "Comparative phylogenetic analyses uncover the ancient roots of Indo-European folktales," Royal Society Open Science, 3, 150645, 2016. https://royalsocietypublishing.org/doi/10.1098/rsos.150645 (returned 403, not read). Durham repository copies (durham-repository.worktribe.com/output/1393906 and OutputFile/1393924) also returned 403.
+Read: 2026-12-19
+Quote: None verified from the paper. Search-result snippets only: "'The Smith and the Devil' (ATU 330) was traced with high probability to the last common ancestor of the Indo-European language family." and "Four tales had a 50–70% likelihood of being traceable to Proto-Indo-European." (both from search summaries of secondary coverage; the Science News page returned 403).
+True as: da Silva and Tehrani (2016) traced ATU 330 "The Smith and the Devil" to Proto-Indo-European with high probability; the 87% figure could not be checked.
+Notes: The paper is identified and the citation confirmed. No source I could open gave 87%. Note the snippet's "50–70%" range refers to four other tales, so it is not a value for ATU 330. The paper's exact posterior and whether it is a posterior probability in the sense stated could not be checked. Also, the folklorist John Lindow disputes the dating (search snippet), which bears on scope but not on the figure.
+
+## 3.7. Toubia, Berger and Eliashberg (2021, PNAS): higher semantic speed increased movie and TV ratings but reduced academic paper citations, across about 50,000 texts.
+Verdict: could not open
+Primary: Toubia, O., Berger, J., and Eliashberg, J., "How quantifying the shape of stories predicts their success," PNAS, 118(26), e2011695118, 2021. https://www.pnas.org/doi/10.1073/pnas.2011695118 (returned 403, not read). Author copy at https://faculty.wharton.upenn.edu/wp-content/uploads/2016/11/How-Quantifying-the-Shapes-of-Stories-Predicts-their-Success.pdf (fetched; returned raw binary PDF, no readable text). The arXiv link embedded in that PDF, 2004.13980, is a different paper (Sims and Bamman, "Measuring Information Propagation in Literary Social Networks"), so it is not the source.
+Read: 2026-12-19
+Quote: None verified from the paper. Search-result summary of a Wharton interview: speed "is good for movies and TV shows, it's bad for academic papers." The same summary gives the corpus as "almost 50,000 texts" and says the paper covers movies, TV episodes and academic papers.
+True as: Toubia, Berger and Eliashberg (2021) analysed about 50,000 texts and report that semantic speed is associated with better outcomes for movies and TV and worse for academic papers; the exact measures (ratings and citations) could not be checked against the paper.
+Notes: The direction in the claim matches the secondary interview summary, but that summary is not a primary, and it describes "good" and "bad" rather than "ratings" and "citations". The paper's dependent variables (ratings, citations, or another success measure) and the exact corpus size were not verified. The RePEc citation count (7) in search results is not relevant to the claim and was not used.
+
