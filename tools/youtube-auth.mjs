@@ -39,8 +39,10 @@
  *      youtube-analytics.mjs from a session: set descriptions, captions and
  *      thumbnails on videos the owner uploaded by hand, and read the numbers.
  *      A new session picks them up.
- * Optionally YT_PLAYLIST_ID, the "Editions" playlist's id, as a repository
- * variable and environment variable.
+ * Optionally YT_PLAYLIST_ID, as a repository variable and environment
+ * variable: a playlist the episode uploader appends to. Never the Editions
+ * playlist, which tools/youtube-settings.mjs keeps newest first and an append
+ * would break (docs/channel-settings.md).
  */
 import http from 'node:http';
 import { exec } from 'node:child_process';

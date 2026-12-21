@@ -38,6 +38,15 @@
 #                  last `max` days (default 90 for this action), through
 #                  tools/youtube-analytics.mjs; the report is the job summary
 #                  and the artifact `analytics`
+#   action=settings  reads the channel's own settings (keywords, About,
+#                  country, language, trailer, audience) and every upload's
+#                  category, languages, licence, audience, tags and embedding
+#                  against the house values, never writes, through
+#                  tools/youtube-settings.mjs; the job summary and the
+#                  artifact `settings`. With set=apply it writes what
+#                  docs/channel-settings.md lists as the builder's (keywords,
+#                  default language, the Editions and thread playlists);
+#                  dry=true prints that plan first
 #
 # tools/youtube-channel.mjs does the work; .claude/skills/youtube/SKILL.md is
 # how a session decides which action to run. The job summary carries the
@@ -48,11 +57,11 @@ on:
   workflow_dispatch:
     inputs:
       action:
-        description: 'probe, list, upload, sync, retire, schedule, withdraw or analytics'
+        description: 'probe, list, upload, sync, retire, schedule, withdraw, analytics or settings'
         required: true
         default: list
         type: choice
-        options: [probe, list, upload, sync, retire, schedule, withdraw, analytics]
+        options: [probe, list, upload, sync, retire, schedule, withdraw, analytics, settings]
       only:
         description: 'One release (film-ns-01, film-ep-softbank-975), or empty for all'
         required: false
@@ -87,7 +96,7 @@ on:
         type: choice
         options: [none, old-voice, corrected]
       set:
-        description: 'schedule: <release>:<film|short>=<ISO time|none>; withdraw: <release>:<film|short> or a video id; comma-separated; sync: force, to resend videos that already match'
+        description: 'schedule: <release>:<film|short>=<ISO time|none>; withdraw: <release>:<film|short> or a video id; comma-separated; sync: force, to resend videos that already match; settings: apply, to write the approved channel settings'
         required: false
         default: ''
       dry:
@@ -170,6 +179,14 @@ jobs:
             { echo '## youtube: analytics'; echo; cat brand/youtube/analytics/*.md 2>/dev/null || cat youtube.log; } >> "$GITHUB_STEP_SUMMARY"
             exit "$rc"
           fi
+          if [ "$ACTION" = "settings" ]; then
+            # Read only, unless set=apply (then dry=true prints the plan, dry=false writes).
+            sargs=(--out brand/youtube/settings)
+            [ "$SET" = "apply" ] && sargs+=(--apply) && [ "$DRY" = "true" ] && sargs+=(--dry)
+            node tools/youtube-settings.mjs "${sargs[@]}" 2>&1 | tee youtube.log || rc=$?
+            { cat brand/youtube/settings/*.md 2>/dev/null; echo; echo '```'; sed -n '/^# Apply/,$p' youtube.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+            exit "$rc"
+          fi
           node tools/youtube-channel.mjs "${args[@]}" 2>&1 | tee youtube.log || rc=$?
           { echo '## youtube: '"$ACTION"; echo; echo '```'; cat youtube.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           exit "$rc"
@@ -180,6 +197,15 @@ jobs:
         with:
           name: analytics
           path: brand/youtube/analytics/
+          if-no-files-found: ignore
+          retention-days: 90
+
+      - name: Keep the settings report
+        if: always() && inputs.action == 'settings'
+        uses: actions/upload-artifact@v4
+        with:
+          name: settings
+          path: brand/youtube/settings/
           if-no-files-found: ignore
           retention-days: 90
 

@@ -233,6 +233,15 @@ The owner's rules (20 Oct 2026, CLAUDE.md Decisions log):
   disclosure triggers. The page's text stays CC BY, and the description
   says so.
 
+## Reading the channel's settings
+
+Dispatch `youtube.yml` with `action=settings` (read only) to read the
+channel's keywords, About, country, language, trailer and audience, and
+every upload's category, languages, licence, audience, tags and embedding
+against what `tools/upload-youtube.mjs` sends; the report names what the
+API cannot read (upload defaults, permissions, moderation, the third-party
+training switch, feature eligibility), which the owner checks in Studio.
+
 ## Reading the numbers
 
 From a session, dispatch `youtube.yml` with `action=analytics` (read only;

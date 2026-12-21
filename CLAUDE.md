@@ -710,7 +710,11 @@ for a shortlist for bios and cards, which is a separate deliverable.
   metadata and read scopes), `youtube-analytics.mjs` (the channel's numbers
   as a report: views, watch time, average view duration, subscribers,
   traffic sources, retention curves; impressions and CTR are not in the
-  API and stay in Studio), `youtube-channel.mjs` (the channel against
+  API and stay in Studio), `youtube-settings.mjs` (21 Dec 2026, read
+  only: the channel's own settings and every upload's per-video fields
+  against the house values, run as `youtube.yml action=settings`, written
+  when the personal channel's keywords were found still on it),
+  `youtube-channel.mjs` (the channel against
   the Releases (a listing with no film release, that same empty page, is
   asked again, and five stop the run, rather than read every video as
   "no render" and judge no site link, a false green; an edition's release
@@ -1501,6 +1505,14 @@ for a shortlist for bios and cards, which is a separate deliverable.
   updated in the same commit as any change to the editions list (1 Nov
   2026, after an inventory kept in a claude.ai chat was lost to its
   compaction and two finished prints turned out never to have arrived).
+- `docs/next.md`: the handoff, rewritten at the end of every session:
+  what is true now, what waits on the owner, and the builder's next moves
+  in order (the standing rule of 21 Dec 2026, Decisions log).
+- `docs/channel-settings.md`: the channel's settings as audited on 21 Dec
+  2026 (what the channel reported, what the builder sets through
+  `youtube.yml action=settings set=apply`, what the owner sets in Studio,
+  and the owner's calls), each value from YouTube's own pages and checked
+  by a skeptic.
 - `docs/asks.md`: what the builder needs from the owner (access, keys,
   accounts, tools, cleanup), and what access it no longer needs, each with
   its reason and the exact clicks, kept current; the standing rule of 21
@@ -3677,6 +3689,15 @@ the four new probes (Acid, fonts, roses, reduced-motion stills).
   would act through. The list is read with this file at the start of every
   session and changed in the same commit as anything it names. Nothing can
   fail a build on it, so it is the builder's duty, not a check.
+
+- **2026-12-21 · Every session ends with a handoff.** The owner, tired at
+  the end of a long day: "I want to like leave everything the best we can
+  with notes on how to best continue. Almost always. In fact, always." So
+  before a session ends, the builder rewrites `docs/next.md` (state, what
+  waits on the owner shortest first, its own next moves in order), lands
+  its work through a PR rather than leaving it on a branch, and keeps the
+  owner's asks in chat to what can be done in one sitting. A human duty;
+  nothing can fail a build on it.
 
 ## Open
 

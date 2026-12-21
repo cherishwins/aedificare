@@ -11,6 +11,11 @@ Newest first within each group. Last read: 21 Dec 2026.
 
 ## Blocking
 
+0. **"Go" on the channel settings** (`docs/channel-settings.md`; the dry
+   run of 21 Dec is clean): keywords, default language and four public
+   playlists, written through `youtube.yml action=settings set=apply`. Only
+   the owner's word is needed, no clicks.
+
 1. **Turn on the YouTube Analytics API** in the Google Cloud project the
    channel's OAuth client lives in (project number 239650651246, the one
    called "music"). `youtube.yml action=analytics` reached YouTube on 21
@@ -20,7 +25,14 @@ Newest first within each group. Last read: 21 Dec 2026.
    refusal came before any scope check, so if the token was minted without
    the read scopes the next run will say so, and it is minted once more
    with `tools/youtube-auth.mjs`. Then the builder reads retention, watch
-   time and traffic for every video.
+   time and traffic for every video. Direct link (switch accounts until one
+   shows an Enable button rather than a permission error):
+   https://console.cloud.google.com/apis/library/youtubeanalytics.googleapis.com?project=gen-lang-client-0610780259
+   Enabling an API there creates no charge: YouTube's APIs are free and
+   limited by quota (the owner asked, 21 Dec). The vidIQ connector, the
+   other route, is signed in as the channel's Google account but has no
+   channel attached; its connect link must be finished with the Aedificare
+   channel picked and every permission ticked.
 2. **fitforgov.com expired on 6 Nov 2026 and is in its redemption period**
    at GoDaddy (Verisign's registry record, read 21 Dec 2026: status
    "redemption period", no name servers). It can still be restored, at
@@ -58,6 +70,8 @@ the connector's Cherish at Central Park and Jpanda teams can be dropped
 from this repository's sessions unless work there is planned.
 
 ## Done
+
+- 21 Dec 2026: Advanced features on the channel read Enabled (owner).
 
 - 21 Dec 2026: Vercel deploys `main` again. The owner disconnected and
   reconnected GitHub; a deploy of `cb54627c` through the connector built,
