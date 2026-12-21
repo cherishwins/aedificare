@@ -48,8 +48,8 @@ audit; corrected the same day.)
 
 Most important first.
 
-1. **Settings > Channel > Feature eligibility: Advanced features must read
-   Enabled.** YouTube's table puts description chapters, clickable description
+1. **Done 21 Dec 2026 (the owner read it as Enabled).** Settings > Channel >
+   Feature eligibility: Advanced features must read Enabled. YouTube's table puts description chapters, clickable description
    links, monetization and A/B testing in the Advanced column alone. Every film's
    chapters and its link to aedificare.art depend on this. If it is not enabled,
    verify by ID, video or channel history.
