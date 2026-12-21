@@ -549,8 +549,8 @@ const graph = articleGraph(ed, { alternativeHeadline: `Printed as ${ed.print}`, 
      with a Void gap between them, Identity on top in Acid, the one Acid of its
      surface (a ground, not type at scale). */
   .stack-fig figcaption { margin-bottom: 14px; }
-  .layers { list-style: none; margin: 0 calc(-1 * var(--gutter)); padding: 0; display: grid; row-gap: 8px; }
-  .layers li { display: grid; grid-template-columns: 2.2em minmax(0, 13em) minmax(0, 1fr); column-gap: clamp(14px, 2.4vw, 28px); align-items: center; min-height: clamp(72px, 7.4vw, 108px); padding: 14px var(--gutter); background: var(--bottle); }
+  .layers { list-style: none; margin: 0 calc(-1 * var(--gutter-r)) 0 calc(-1 * var(--gutter-l)); padding: 0; display: grid; row-gap: 8px; }
+  .layers li { display: grid; grid-template-columns: 2.2em minmax(0, 13em) minmax(0, 1fr); column-gap: clamp(14px, 2.4vw, 28px); align-items: center; min-height: clamp(72px, 7.4vw, 108px); padding: 14px var(--gutter-r) 14px var(--gutter-l); background: var(--bottle); }
   .layers .ln { color: var(--flash); }
   .layers .lname { font-variation-settings: 'opsz' 96, 'wdth' 75, 'wght' 800; font-size: clamp(24px, 3.8vw, 56px); text-transform: uppercase; line-height: .9; overflow-wrap: anywhere; }
   .layers .lsrc { font-size: clamp(15px, 1.35vw, 19px); line-height: 1.3; }

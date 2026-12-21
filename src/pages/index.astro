@@ -88,8 +88,8 @@ const graph = [{ '@context': 'https://schema.org', '@graph': [organization(), pe
      svg belongs to a child component and scoped selectors never reach it. */
   .hero .mast { position: relative; z-index: 2; }
   /* The wordmark runs off the right edge on every viewport. That is the point, and data-bleed tells tools/verify.cjs so. */
-  .wordmark { position: relative; z-index: 2; font-size: var(--fs-wordmark); margin-top: auto; margin-left: calc(var(--gutter) - .04em); white-space: nowrap; }
-  .hero-line { position: relative; z-index: 2; color: var(--malachite); padding: 24px var(--gutter) 28px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; }
+  .wordmark { position: relative; z-index: 2; font-size: var(--fs-wordmark); margin-top: auto; margin-left: calc(var(--gutter-l) - .04em); white-space: nowrap; }
+  .hero-line { position: relative; z-index: 2; color: var(--malachite); padding: 24px var(--gutter-r) 28px var(--gutter-l); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; }
   .hero-line output { font: inherit; letter-spacing: inherit; }
   .edition { padding-block: clamp(40px, 7vh, 96px); }
   .edition .grid { row-gap: 28px; }
