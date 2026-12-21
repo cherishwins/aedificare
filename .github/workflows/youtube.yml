@@ -32,6 +32,12 @@
 #                  and only=<release>; privacy=unlisted sets an earlier cut,
 #                  named by its video id, unlisted instead, so a link already
 #                  shared still opens
+#   action=analytics  reads the channel's numbers, never writes: views, watch
+#                  time, average view duration and percentage, subscribers,
+#                  traffic sources and each video's retention curve over the
+#                  last `max` days (default 90 for this action), through
+#                  tools/youtube-analytics.mjs; the report is the job summary
+#                  and the artifact `analytics`
 #
 # tools/youtube-channel.mjs does the work; .claude/skills/youtube/SKILL.md is
 # how a session decides which action to run. The job summary carries the
@@ -42,11 +48,11 @@ on:
   workflow_dispatch:
     inputs:
       action:
-        description: 'probe, list, upload, sync, retire, schedule or withdraw'
+        description: 'probe, list, upload, sync, retire, schedule, withdraw or analytics'
         required: true
         default: list
         type: choice
-        options: [probe, list, upload, sync, retire, schedule, withdraw]
+        options: [probe, list, upload, sync, retire, schedule, withdraw, analytics]
       only:
         description: 'One release (film-ns-01, film-ep-softbank-975), or empty for all'
         required: false
@@ -157,9 +163,25 @@ jobs:
           if [ "$ACTION" = "sync" ] && [ "$SET" = "force" ]; then args+=(--force); fi
           # The summary is written whatever the exit, so a failed run's page still says what was and was not done.
           rc=0
+          if [ "$ACTION" = "analytics" ]; then
+            # Read only. max is the window in days here; its upload default of 10 means 90.
+            days="$MAX"; [ -z "$days" ] || [ "$days" = "10" ] && days=90
+            node tools/youtube-analytics.mjs --days "$days" --retention --out brand/youtube/analytics 2>&1 | tee youtube.log || rc=$?
+            { echo '## youtube: analytics'; echo; cat brand/youtube/analytics/*.md 2>/dev/null || cat youtube.log; } >> "$GITHUB_STEP_SUMMARY"
+            exit "$rc"
+          fi
           node tools/youtube-channel.mjs "${args[@]}" 2>&1 | tee youtube.log || rc=$?
           { echo '## youtube: '"$ACTION"; echo; echo '```'; cat youtube.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           exit "$rc"
+
+      - name: Keep the analytics report
+        if: always() && inputs.action == 'analytics'
+        uses: actions/upload-artifact@v4
+        with:
+          name: analytics
+          path: brand/youtube/analytics/
+          if-no-files-found: ignore
+          retention-days: 90
 
       - name: Keep the channel record
         if: always()

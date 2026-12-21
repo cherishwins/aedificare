@@ -11,15 +11,16 @@ Newest first within each group. Last read: 21 Dec 2026.
 
 ## Blocking
 
-1. **Vercel cannot read the repository** (since 25 Nov 2026). The
-   solidarity project is still linked to `cherishwins/aedificare`, but its
-   last event of any kind is 25 Nov, and a deployment of `main` created
-   through the connector on 21 Dec failed at once with `git_info_fail`:
-   Vercel's GitHub App no longer has access to the repository. Fix: GitHub,
-   Settings, Applications, Installed GitHub Apps, Vercel, Configure, and
-   give it access to `aedificare` (or all repositories). Then the builder
-   deploys `main` again, confirms the live build stamp and runs
-   `verify-live`. The live site is `7bb6c543` until then.
+1. **Turn on the YouTube Analytics API** in the Google Cloud project the
+   channel's OAuth client lives in (project number 239650651246, the one
+   called "music"). `youtube.yml action=analytics` reached YouTube on 21
+   Dec 2026 and was refused with `SERVICE_DISABLED`: the API was never
+   enabled there. Fix: console.cloud.google.com, that project, APIs &
+   Services, Library, "YouTube Analytics API", Enable. No new key: the
+   refusal came before any scope check, so if the token was minted without
+   the read scopes the next run will say so, and it is minted once more
+   with `tools/youtube-auth.mjs`. Then the builder reads retention, watch
+   time and traffic for every video.
 2. **fitforgov.com expired on 6 Nov 2026 and is in its redemption period**
    at GoDaddy (Verisign's registry record, read 21 Dec 2026: status
    "redemption period", no name servers). It can still be restored, at
@@ -58,5 +59,8 @@ from this repository's sessions unless work there is planned.
 
 ## Done
 
+- 21 Dec 2026: Vercel deploys `main` again. The owner disconnected and
+  reconnected GitHub; a deploy of `cb54627c` through the connector built,
+  and the live build stamp read it the same minute.
 - 21 Dec 2026: the Vercel connector reaches the solidarity team, which
   hosts aedificare.art (owner).

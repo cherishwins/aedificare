@@ -235,6 +235,11 @@ The owner's rules (20 Oct 2026, CLAUDE.md Decisions log):
 
 ## Reading the numbers
 
+From a session, dispatch `youtube.yml` with `action=analytics` (read only;
+`max` is the window in days, 90 when left at its default) and read the job
+summary or the `analytics` artifact: the credentials live only in Actions.
+On a machine that holds them:
+
 ```sh
 node tools/youtube-analytics.mjs --days 28 --retention
 ```
