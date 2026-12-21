@@ -1505,6 +1505,11 @@ for a shortlist for bios and cards, which is a separate deliverable.
   updated in the same commit as any change to the editions list (1 Nov
   2026, after an inventory kept in a claude.ai chat was lost to its
   compaction and two finished prints turned out never to have arrived).
+- `docs/channel-settings.md`: the channel's settings as audited on 21 Dec
+  2026 (what the channel reported, what the builder sets through
+  `youtube.yml action=settings set=apply`, what the owner sets in Studio,
+  and the owner's calls), each value from YouTube's own pages and checked
+  by a skeptic.
 - `docs/asks.md`: what the builder needs from the owner (access, keys,
   accounts, tools, cleanup), and what access it no longer needs, each with
   its reason and the exact clicks, kept current; the standing rule of 21
