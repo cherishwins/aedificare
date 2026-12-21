@@ -710,7 +710,11 @@ for a shortlist for bios and cards, which is a separate deliverable.
   metadata and read scopes), `youtube-analytics.mjs` (the channel's numbers
   as a report: views, watch time, average view duration, subscribers,
   traffic sources, retention curves; impressions and CTR are not in the
-  API and stay in Studio), `youtube-channel.mjs` (the channel against
+  API and stay in Studio), `youtube-settings.mjs` (21 Dec 2026, read
+  only: the channel's own settings and every upload's per-video fields
+  against the house values, run as `youtube.yml action=settings`, written
+  when the personal channel's keywords were found still on it),
+  `youtube-channel.mjs` (the channel against
   the Releases (a listing with no film release, that same empty page, is
   asked again, and five stop the run, rather than read every video as
   "no render" and judge no site link, a false green; an edition's release
