@@ -11,24 +11,27 @@ Newest first within each group. Last read: 21 Dec 2026.
 
 ## Blocking
 
-1. **Vercel is not receiving pushes from GitHub** (since 25 Nov 2026).
-   PRs #102 and #103 merged to `main` and Vercel started no build at all,
-   not even a failed one; the live site is still `7bb6c543`. Fix: GitHub,
-   Settings, Applications, Installed GitHub Apps, Vercel, Configure: make
-   sure `aedificare` has repository access. Then the solidarity team's
-   aedificare project, Settings, Git: connected to `cherishwins/aedificare`
-   (disconnect and reconnect if it already shows connected). Then
-   Deployments, the menu at the top right, Create Deployment from `main`.
-   The builder confirms the live build stamp and runs `verify-live`.
+1. **Vercel cannot read the repository** (since 25 Nov 2026). The
+   solidarity project is still linked to `cherishwins/aedificare`, but its
+   last event of any kind is 25 Nov, and a deployment of `main` created
+   through the connector on 21 Dec failed at once with `git_info_fail`:
+   Vercel's GitHub App no longer has access to the repository. Fix: GitHub,
+   Settings, Applications, Installed GitHub Apps, Vercel, Configure, and
+   give it access to `aedificare` (or all repositories). Then the builder
+   deploys `main` again, confirms the live build stamp and runs
+   `verify-live`. The live site is `7bb6c543` until then.
+2. **fitforgov.com expired on 6 Nov 2026 and is in its redemption period**
+   at GoDaddy (Verisign's registry record, read 21 Dec 2026: status
+   "redemption period", no name servers). It can still be restored, at
+   GoDaddy's redemption fee plus the renewal; once redemption ends it is
+   deleted and anyone can register it. `team.fitforgov.com`,
+   `munitech.fitforgov.com` and `bylawbot.fitforgov.com` sit on it. Not
+   this repository's, and the most urgent item on the list. (senior-review.com
+   and seniorenergysavings.com no longer resolve either; likely let go on
+   purpose.)
 
 ## Access that would help
 
-2. **The Vercel connector on the solidarity account** (the team that hosts
-   aedificare.art). The connector is signed in to an account whose teams
-   (Cherish at Central Park, Jpanda) cannot see it, so every Vercel
-   question about this site needs a screenshot. Connect it at
-   claude.ai/customize/connectors while logged in to solidarity; a new
-   session picks it up.
 3. **Read-only Search Console access** through a Google Cloud service
    account added as a Restricted user on the aedificare.art property, its
    key stored as a repository secret. Then a workflow pulls each page's
@@ -39,9 +42,10 @@ Newest first within each group. Last read: 21 Dec 2026.
 
 4. **Vercel projects in the Cherish at Central Park and Jpanda teams**: 46
    projects, with duplicates across the two teams and about ten v0
-   scratch projects. A read-only inventory with a skeptic's check sorts
-   them into keep, review and safe to delete; nothing is deleted without
-   the owner's yes, list by list.
+   scratch projects. A read-only inventory with a skeptic's check (21 Dec)
+   sorted them into keep, review and safe to delete; nothing is deleted
+   without the owner's yes, list by list, and the connector, now on the
+   solidarity account, would need those accounts connected to do it.
 5. **The daily channel check**: three mornings in a row with nothing new
    (18 to 20 Dec). Weekly on Mondays, plus a check on the morning a film
    is scheduled, would spend less for the same coverage.
@@ -54,4 +58,5 @@ from this repository's sessions unless work there is planned.
 
 ## Done
 
-(empty)
+- 21 Dec 2026: the Vercel connector reaches the solidarity team, which
+  hosts aedificare.art (owner).
