@@ -624,7 +624,10 @@ async function render() {
   // above the voice as its gain trailed the speech around them (measured 2026-10-03).
   const raw = path.join(DIR, 'narration.wav');
   const meas = spawnSync('ffmpeg', ['-hide_banner', '-i', raw, '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11:print_format=json', '-f', 'null', '-'], { encoding: 'utf8', maxBuffer: 1 << 26 });
-  const mj = JSON.parse(meas.stderr.slice(meas.stderr.lastIndexOf('{')));
+  // The report is the last {...} on stderr, read to its own closing brace: ffmpeg 8 prints its stats line after it, and
+  // reading to the end of stderr failed the PJM render after every shot was cut (ubuntu-latest's 8.0.1, 21 Dec 2026).
+  const open = meas.stderr.lastIndexOf('{');
+  const mj = JSON.parse(meas.stderr.slice(open, meas.stderr.indexOf('}', open) + 1));
   const narr = path.join(work, 'narration-16.wav');
   ff(['-i', raw, '-af', `loudnorm=I=-16:TP=-1.5:LRA=11:measured_I=${mj.input_i}:measured_TP=${mj.input_tp}:measured_LRA=${mj.input_lra}:measured_thresh=${mj.input_thresh}:offset=${mj.target_offset}:linear=true,aresample=48000`, '-ar', '48000', narr], 'narration level');
   const ins = ['-i', narr];
