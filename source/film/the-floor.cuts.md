@@ -167,7 +167,7 @@ hold: 5.4
 @ "not the data rate"                                        [[quote: 07 | "These are PHY rates, not the data rate your application will receive." | MORSE MICRO, CHIPS PAGE | hl: not the data rate your application will receive]]
 @ "Its release notes of"                                     [[page: 15 | hl: 02 Sep 2026]]
 @ "MM8108 at 8 MHz" | over: base | until: "Over TCP it read"   [[page: 15 | hl: MM8108 EKH05 SDIO 24 | hl: 30 8.5 10 | hl: MM6108 EKH05 SDIO 22 22]]
-@ "a microcontroller at one"                                 [[page: 15 | hl: MM-IoT-SDK 2.13 STA | hl: Linux AP with 2.0 drivers/firmware]]
+@ "a microcontroller at one"                                 [[page: 15 | hl: MM-IoT-SDK 2.15 STA | hl: Linux AP with 2.2 drivers/firmware]]
 @ "The builder had tested"                                   [[card: HE TESTED IT TOO.]]
 @ "the internet reaching the"                                [[card: ONLY OVER HALOW.]]
 @ "The older chip gave"                                      [[quote: 16 | "on a good day is 15 up, 15 down" | DATA SLAYER | hl: 15 up, 15 down]]
