@@ -28,6 +28,7 @@
  * which lands 105 and 48 of 126 (83 and 38 percent) under labels of 82 and
  * 41, so here each lot is 100 spaces with exactly that many taken.
  */
+import Source from '../components/Source.astro';
 import Base from '../layouts/Base.astro';
 import Masthead from '../components/Masthead.astro';
 import RoseField from '../components/RoseField.astro';
@@ -513,7 +514,7 @@ const graph = articleGraph(ed, { alternativeHeadline: `Printed as ${ed.print}`, 
     <SameThread slug={ed.slug} />
     <Section n="17" title="Sources" id="sources">
       <ol class="c-full sources">
-        {sources.map((s, i) => (<li><span class="mono-b n">{String(i + 1).padStart(2, '0')}</span><span>{s}</span></li>))}
+        {sources.map((s, i) => <Source slug="the-night-pin" n={i + 1} text={s} />)}
       </ol>
     </Section>
 

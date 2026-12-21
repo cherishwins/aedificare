@@ -19,6 +19,8 @@ async function main() {
   const plain = (main, e) => main
       // The film's player and its rail, the same words on every edition with a film, become one line naming the watch page.
       .replace(/<section\b[^>]*\bid="film"[\s\S]*?<\/section>/, e && film(e.slug) ? `\n\nFilm, with its transcript: ${SITE.origin}${e.path}/film\n\n` : '')
+      // A source's link (src/components/Source.astro) reads as its address, which is what a model can follow.
+      .replace(/<a class="mono go" href="([^"]+)"[^>]*>[\s\S]*?<\/a>/g, ' $1')
       .replace(/<(script|style|svg|nav|header|footer)\b[\s\S]*?<\/\1>/g, '')
       .replace(/<div class="foot[^"]*">[\s\S]*?<\/div>/g, '')
       .replace(/<span class="num no"[^>]*>[\s\S]*?<\/span>/g, '')

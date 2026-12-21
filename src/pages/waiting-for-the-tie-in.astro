@@ -31,6 +31,7 @@
  * because tools/check-brand.cjs bans the word and cannot tell a description
  * from praise, as Edition 01's "curated" became "selected".
  */
+import Source from '../components/Source.astro';
 import Base from '../layouts/Base.astro';
 import Masthead from '../components/Masthead.astro';
 import RoseField from '../components/RoseField.astro';
@@ -688,7 +689,7 @@ const graph = articleGraph(ed, { alternativeHeadline: `Printed as ${ed.print}`, 
         <p class="mono">Read in October 2026; checked 1 Nov 2026</p>
       </div>
       <ol class="c-full sources">
-        {sources.map((s, i) => (<li><span class="mono-b n">{String(i + 1).padStart(2, '0')}</span><span>{s}</span></li>))}
+        {sources.map((s, i) => <Source slug="waiting-for-the-tie-in" n={i + 1} text={s} />)}
       </ol>
       <div class="c-full">
         <p class="mono">Checked 1 Nov 2026: every source opened that would open; lines changed where a source said less; the rest are marked as reported or wait on the owner. The print is left as issued.</p>

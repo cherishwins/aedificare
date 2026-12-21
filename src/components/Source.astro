@@ -1,0 +1,21 @@
+---
+/**
+ * One source in an edition's numbered list (CLAUDE.md, Discoverability,
+ * "Sources are links", 21 Dec 2026). Its number, its text as checked, and,
+ * where the document has a public address, a block link to it under the
+ * text: "Source · host", in the mono, never a link inside the sentence (the
+ * kit draws no underline, and colour alone is not a link's mark in prose).
+ * The address is the one the text prints (urlOf in src/lib/schema.mjs), else
+ * the one src/lib/source-links.json records for this page and number, found
+ * and checked by a researcher and a skeptic; a source with no single public
+ * document carries the reason there instead, and no link. The item's id,
+ * s01 and on, lets a citation mark's number be found by address.
+ */
+import { sourceLink } from '../lib/schema.mjs';
+interface Props { slug: string; n: number; text: string }
+const { slug, n, text } = Astro.props;
+const nn = String(n).padStart(2, '0');
+const href = sourceLink(slug, n, text);
+const host = href ? new URL(href).hostname.replace(/^www\./, '') : null;
+---
+<li id={`s${nn}`}><span class="mono-b n">{nn}</span><span>{text}{href && <a class="mono go" href={href} rel="noopener" aria-label={`Source ${nn} at ${host}`}>Source · {host}</a>}</span></li>

@@ -448,6 +448,9 @@ for a shortlist for bios and cards, which is a separate deliverable.
 - `src/lib/schema.mjs`: `articleGraph()`, each edition page's one JSON-LD
   `@graph` (NewsArticle, Organization, Person, BreadcrumbList), and the
   reading of a page's own sources list into `citation` (Discoverability).
+- `src/components/Source.astro` and `src/lib/source-links.json`: one
+  numbered source and its document's link (Discoverability, "Sources are
+  links").
 - `src/components/SameThread.astro`: "Same thread · <series>", the other
   published editions in an edition's `series`, above its sources, as block
   links in the mono and lede styles, on Bottle; a `nav`, so the film script
@@ -2792,6 +2795,26 @@ for a shortlist for bios and cards, which is a separate deliverable.
   crawlers at Vercel's firewall, sources that are real links, and other
   people mentioning the work. Wikidata and Wikipedia entries about
   Aedificare are conflict-of-interest self-promotion and are not made.
+- **Sources are links** (21 Dec 2026). `/standards` said every figure
+  links to its source, and no source on any page was a link: 183 of the
+  published editions' sources printed no address at all, the rest printed
+  one as text. Each numbered source is now `src/components/Source.astro`:
+  its number, its text as checked (unchanged), an id (`s01`) and, under
+  the text, a block link "Source · host" to its document, never a link
+  inside a sentence. The address is the one the text prints (`urlOf` in
+  `src/lib/schema.mjs`), else the one `src/lib/source-links.json` records
+  for that page and number, each found by a researcher and reopened by a
+  skeptic, never guessed from a URL pattern and never reached round a bot
+  wall; a source with no single public document (a marketplace listing
+  that is gone) records `{"none": reason}` there and carries no link. The
+  JSON-LD `citation` reads the same addresses, `/llms-full.txt` prints
+  them, and `tools/lib/facts.mjs` leaves the link out (a host is not a
+  fact). `tools/check-discovery.cjs` fails a published edition whose
+  source has neither a link nor a reason, a recorded entry naming a source
+  the page lacks, and an address that is not https. The citation marks in
+  the prose stay text: a link inside a sentence is what the kit forbids.
+  The Grade, a draft whose sources are typed as tuples, is left until its
+  check.
 - `src/pages/llms.txt.ts` is generated from the editions list, llmstxt.org
   shape, and states what an edition is, which does not change once it is
   issued; an edition's film follows its PDF there once it is out, as it

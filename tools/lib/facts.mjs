@@ -61,7 +61,8 @@ export function pageFacts(E) {
   if (m) h = m[0];
   const ol = /<ol\b[^>]*\bclass="[^"]*\bsources\b[^"]*"[^>]*>([\s\S]*?)<\/ol>/i.exec(h);
   const sources = ol ? (ol[1].match(/<li\b/gi) || []).length : 0;
-  const text = decode(h.replace(/<(svg|script|style|template|nav)\b[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
+  // A source's link (src/components/Source.astro) names a host, which is not a fact: "404media.co" is no 404.
+  const text = decode(h.replace(/<a class="mono go"[^>]*>[\s\S]*?<\/a>/gi, ' ').replace(/<(svg|script|style|template|nav)\b[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
   const n = numbersIn(text);
   const words = new Set(text.toLowerCase().match(/[a-z]+/g) || []);
   return { text, lower: text.toLowerCase(), nums: [...n.primary, ...n.scaled], words, sources };
