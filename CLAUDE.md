@@ -1501,6 +1501,10 @@ for a shortlist for bios and cards, which is a separate deliverable.
   updated in the same commit as any change to the editions list (1 Nov
   2026, after an inventory kept in a claude.ai chat was lost to its
   compaction and two finished prints turned out never to have arrived).
+- `docs/asks.md`: what the builder needs from the owner (access, keys,
+  accounts, tools, cleanup), and what access it no longer needs, each with
+  its reason and the exact clicks, kept current; the standing rule of 21
+  Dec 2026 (Decisions log).
 - `docs/release-the-night-pin.md`: the steps that release a held edition,
   written for The Night Pin (owner, 30 Oct 2026).
 - `.claude/skills/research/SKILL.md` and `.claude/agents/`: the house
@@ -3660,6 +3664,19 @@ the four new probes (Acid, fonts, roses, reduced-motion stills).
   file its evidence beside the edition, so nothing is checked twice.
   Waiting for the Tie-In had the full pass already under way; LOADOUT and
   The Grade get the sample.
+
+- **2026-12-21 · The builder asks for what it needs, and for what to take
+  away.** The owner, in chat: if anything is "handcuffing you or limiting
+  you, you want me to delete shit, add shit, give you keys, remove keys,
+  whatever it is... you let me know." So whenever access, a key, an
+  account, a tool or clutter slows the work or makes it riskier, the
+  builder says so in chat and in `docs/asks.md`, with the reason and the
+  exact clicks, and asks for access to be removed as readily as added:
+  least reach is the default, because the connectors that help most (the
+  Vercel one can delete projects and buy domains) are also what a mistake
+  would act through. The list is read with this file at the start of every
+  session and changed in the same commit as anything it names. Nothing can
+  fail a build on it, so it is the builder's duty, not a check.
 
 ## Open
 
