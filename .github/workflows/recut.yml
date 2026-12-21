@@ -72,6 +72,36 @@ jobs:
       - name: Build
         run: npm run build
 
+      # A render filed before 20 Oct 2026 has its clean film only under the usual names, which a re-cut overwrites.
+      # Where the base names are missing and the usual files are, byte for byte, the ones the cut list pins (so no
+      # re-cut has been filed over them), they are filed again under the base names first, so the clean render
+      # outlives the re-cut and the filing job's pin check finds it. Anything else is left alone and the check refuses.
+      - name: Base files for a render filed before the base names
+        run: |
+          set -e
+          list="source/film/$SLUG.cuts.md"
+          rel="film-$SLUG"
+          assets=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/$rel" --jq '.assets[] | "\(.name) \(.digest)"')
+          for pair in "film-1920x1080:base" "short-1080x1920:base-short"; do
+            kind=${pair%%:*}; key=${pair##*:}
+            base="$SLUG-${kind%%-*}-base-${kind#*-}.mp4"; usual="$SLUG-$kind.mp4"
+            if grep -q "^$base " <<<"$assets"; then echo "$base is filed"; continue; fi
+            pin=$(sed -n "s/^$key: *//p" "$list" | head -1)
+            have=$(awk -v n="$usual" '$1 == n { print $2 }' <<<"$assets")
+            if [ -z "$pin" ] || [ "$have" != "$pin" ]; then
+              echo "::warning::$base is not filed and $usual (${have:-missing}) is not the pinned $key (${pin:-none}); left alone"
+              continue
+            fi
+            d="$RUNNER_TEMP/base"; mkdir -p "$d"
+            gh release download "$rel" -R "$GITHUB_REPOSITORY" -D "$d" --clobber -p "$usual"
+            got="sha256:$(sha256sum "$d/$usual" | cut -d' ' -f1)"
+            [ "$got" = "$pin" ] || { echo "::error::$usual downloaded as $got, not the pinned $pin"; exit 1; }
+            mv "$d/$usual" "$d/$base"
+            gh release upload "$rel" -R "$GITHUB_REPOSITORY" "$d/$base"
+            rm -f "$d/$base"
+            echo "filed $usual again as $base ($pin)"
+          done
+
       - name: The release's files
         run: |
           set -e
