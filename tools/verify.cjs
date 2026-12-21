@@ -91,16 +91,17 @@ function serve(page, onBroken, onOffOrigin = () => {}) {
     };
     page.on('request', (r) => { const u = new URL(r.url()); if (/^https?:$/.test(u.protocol) && u.host !== host && pages(r)) onOffOrigin(u.href); });
     page.on('response', (r) => { const u = new URL(r.url()); if (u.host === host && (r.status() < 200 || r.status() >= 400) && u.pathname !== '/404.html') onBroken(`${u.pathname} (${r.status()})`); });
-    // A prefetch the sweep outruns is not a broken reference. With prefetchAll on the viewport
-    // (astro.config.mjs) every link on screen is fetched as a <link rel=prefetch>, which Chromium
-    // reports as resource type "other"; over the real network the sweep moves on before many
-    // finish and each one fails as net::ERR_ABORTED (the live sweep of 21 Dec 2026 counted 161,
-    // every one a masthead or footer link to a page that answers 200). A target that is really
-    // broken still answers 4xx or 5xx to the prefetch and is counted by the response handler above.
+    // net::ERR_ABORTED is the browser cancelling its own request, here because the sweep moved
+    // on: with prefetchAll on the viewport (astro.config.mjs) every link on screen is prefetched,
+    // and lazy pictures start loading as they scroll in. Over the real network many are still in
+    // flight when the next page opens (the live sweep of 21 Dec 2026 counted 161 prefetches of
+    // masthead and footer links, then 2 film posters, every one answering 200 on its own). What
+    // the server gets wrong still counts: a 4xx or 5xx through the response handler above, and
+    // every other failure (reset, refused, DNS, TLS) here.
     page.on('requestfailed', (r) => {
       const u = new URL(r.url()); if (u.host !== host) return;
       const why = r.failure()?.errorText;
-      if (why === 'net::ERR_ABORTED' && r.resourceType() === 'other') return;
+      if (why === 'net::ERR_ABORTED') return;
       onBroken(`${u.pathname} (${why})`);
     });
     return Promise.resolve();
