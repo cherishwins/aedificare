@@ -1,0 +1,84 @@
+# Every page in WebKit (Safari, every iPhone browser), Gecko (Firefox) and
+# Chromium (Chrome, Edge, Samsung Internet) at real phone, tablet and desk
+# sizes, through tools/browsers.mjs: a page that scrolls sideways, text off
+# the screen, a brand face not loaded or a script error fails the run. The
+# pictures of every page in every engine are the artifacts `browsers-webkit`,
+# `browsers-firefox` and `browsers-chromium` (the report is `browsers-report`), for a
+# person (or a reviewer) to look at side by side. Written 21 Dec 2026: until
+# then no engine but Chromium had drawn a page here.
+name: browsers
+
+on:
+  pull_request:
+    paths: ['src/**', 'public/**', 'astro.config.mjs', 'tools/browsers.mjs', '.github/workflows/browsers.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: browsers-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  browsers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - run: npm ci
+
+      - name: Playwright and the three engines (not in package.json, as for the sweep)
+        run: |
+          npm i --no-save playwright
+          npx playwright install --with-deps chromium firefox webkit
+
+      - name: Build
+        run: npm run build
+
+      - name: Every page, every engine
+        run: |
+          set -o pipefail
+          node tools/browsers.mjs --shots --strict --out brand/browsers 2>&1 | tee browsers.log
+          rc=$?
+          cat brand/browsers/report.md >> "$GITHUB_STEP_SUMMARY" || true
+          exit "$rc"
+
+      # One artifact per engine, so a reviewer downloads the engine it is reading (all three run to ~300 MB).
+      - name: Keep the report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: browsers-report
+          path: brand/browsers/report.*
+          if-no-files-found: ignore
+          retention-days: 30
+      - name: Keep the WebKit pictures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: browsers-webkit
+          path: brand/browsers/shots/webkit-*/
+          if-no-files-found: ignore
+          retention-days: 30
+      - name: Keep the Firefox pictures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: browsers-firefox
+          path: brand/browsers/shots/firefox-*/
+          if-no-files-found: ignore
+          retention-days: 30
+      - name: Keep the Chromium pictures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: browsers-chromium
+          path: brand/browsers/shots/chromium-*/
+          if-no-files-found: ignore
+          retention-days: 30

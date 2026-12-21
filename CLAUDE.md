@@ -1703,6 +1703,16 @@ for a shortlist for bios and cards, which is a separate deliverable.
   39159409713, The Subtraction from 39159416466), whose caches GitHub had
   dropped after seven idle days: whole re-voicings were about 5,000
   credits, the changed blocks a few hundred.
+- `.github/workflows/browsers.yml` and `tools/browsers.mjs` (21 Dec 2026,
+  the owner: "beautiful everywhere"): every page in WebKit (Safari, every
+  iPhone browser), Gecko (Firefox) and Chromium (Chrome, Edge, Samsung
+  Internet) at real phone, tablet and desk profiles, on every PR that
+  touches the site. A page that scrolls sideways, text off the screen, a
+  brand face not loaded or a script error fails it; text under 11 px and
+  targets under 24 px are reported. The pictures, every page as tiles a
+  screen and a half tall, are an artifact per engine. Until then only
+  Chromium had ever drawn a page here; the sandbox has no WebKit or Gecko,
+  so they run on the runner.
 - `.github/workflows/verify-live.yml`: manual dispatch, `url` input. Curls
   every route and discovery file on the live origin, checks the headers,
   canonical, draft noindex and sitemap exclusion, then runs the same sweep

@@ -14,6 +14,10 @@
   --stepped: steps(3, end);
 
   --gutter: clamp(16px, 4vw, 56px);
+  /* viewport-fit=cover (Base.astro) draws under an iPhone's notch and rounded corners held sideways;
+     each side's gutter clears what the device reserves there (21 Dec 2026). */
+  --gutter-l: max(var(--gutter), env(safe-area-inset-left, 0px));
+  --gutter-r: max(var(--gutter), env(safe-area-inset-right, 0px));
   --fs-mono: 11px;
   --fs-body: 18px;
   --fs-lede: clamp(20px, 2.2vw, 26px);
@@ -48,6 +52,7 @@ body {
   line-height: 1.55;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale; /* Firefox on a Mac draws light type on dark grounds as Safari and Chrome do */
 }
 img, svg { display: block; max-width: 100%; }
 a { color: inherit; text-decoration: none; }
@@ -55,7 +60,7 @@ a { color: inherit; text-decoration: none; }
 .flash :focus-visible { outline-color: var(--void); }
 
 .skip {
-  position: absolute; left: var(--gutter); top: -100px;
+  position: absolute; left: var(--gutter-l); top: -100px;
   font-family: 'Martian Mono', ui-monospace, monospace;
   font-size: var(--fs-mono); letter-spacing: .14em; text-transform: uppercase;
   background: var(--flash); color: var(--void); padding: 8px 12px; z-index: 10;
@@ -109,7 +114,7 @@ h1 .dek {
 .surface.flash { background: var(--flash); color: var(--void); --field: var(--void); }
 .surface.tight { padding-block: clamp(32px, 5vh, 72px); }
 
-.grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(12px, 2vw, 32px); row-gap: 32px; padding-inline: var(--gutter); }
+.grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(12px, 2vw, 32px); row-gap: 32px; padding-inline: var(--gutter-l) var(--gutter-r); }
 .c-full { grid-column: 1 / 13; }
 .c-wide { grid-column: 1 / 11; }
 .c-a { grid-column: 1 / 8; }
@@ -177,12 +182,12 @@ td.n { font-family: 'Martian Mono', ui-monospace, monospace; font-variation-sett
 .rose { position: absolute; pointer-events: none; }
 
 /* Masthead and footer. */
-.mast { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 20px var(--gutter); }
+.mast { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 20px var(--gutter-r) 20px var(--gutter-l); }
 .mast a { display: inline-flex; align-items: center; gap: 12px; min-height: 24px; }
 .mast .mark { width: 26px; height: 26px; color: var(--malachite); }
 .mast .readout { display: inline-flex; gap: .6em; }
 .mast .readout output { font: inherit; letter-spacing: inherit; min-width: 5ch; }
-.foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; padding: 28px var(--gutter); border-top: 1px solid rgba(0, 178, 79, .28); color: var(--malachite); }
+.foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; padding: 28px var(--gutter-r) calc(28px + env(safe-area-inset-bottom, 0px)) var(--gutter-l); border-top: 1px solid rgba(0, 178, 79, .28); color: var(--malachite); }
 .flash .foot { color: var(--void); border-top-color: var(--void); }
 .foot a { display: inline-block; padding-block: 6px; margin-block: -6px; }
 .block-link.mono-b, .block-link.mono { padding-block: 8px; }
