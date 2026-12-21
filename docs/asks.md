@@ -50,6 +50,15 @@ Newest first within each group. Last read: 21 Dec 2026.
    key stored as a repository secret. Then a workflow pulls each page's
    queries, position and index status weekly, instead of the owner
    exporting by hand. The builder writes the click-by-click steps first.
+3b. **Bing Webmaster Tools**: sign in at bing.com/webmasters with the
+   Google account that owns Search Console, choose "Import from Google
+   Search Console", tick aedificare.art. Free, about two minutes. Its AI
+   Performance report is the only first-party report of AI answers
+   (Copilot and Bing) citing the site, and Bing's index feeds several
+   assistants (the AI research of 21 Dec 2026).
+3c. **GitHub repo About → Website**: on the repo's home page, the gear
+   beside About, Website `https://aedificare.art`. The API refuses this
+   write from a session.
 
 ## Cleanup waiting on a decision
 
