@@ -381,7 +381,7 @@ for a shortlist for bios and cards, which is a separate deliverable.
   `PRODUCTION_ORIGIN`. It is also typed where nothing can import it, each
   held or named: `vercel.json`'s PDF canonicals (held to it by
   `tools/check-contents.cjs`), and, unchecked, `verify-live.yml`'s default
-  `url` input, the static `public/humans.txt`, `public/ai.txt` and
+  `url` input, the static `public/humans.txt` and
   `public/privacy.txt`, and the readme text in
   `tools/generate-design-system.mjs`; a move of domain changes those by
   hand.
@@ -2773,6 +2773,25 @@ for a shortlist for bios and cards, which is a separate deliverable.
   opposite on purpose. Do not "tighten" it. Drafts are the only exclusion,
   and Googlebot and Bingbot have a group of their own that leaves them out
   of it, so they can read a draft's `noindex` (Decisions log, 1 Nov 2026).
+- **The AI discoverability research of 21 Dec 2026** (five lanes, a skeptic
+  each, the plan kept in the session's scratchpad and its actions here):
+  robots.txt also names Meta's, Amazon's and Mistral's search and fetch
+  tokens, and Applebot joins the search engines' group so it can read a
+  draft's noindex; `/ai.txt` is generated (`src/pages/ai.txt.ts`), where
+  the typed file still disallowed The Subtraction; `/llms.txt` names each
+  PDF as printed (the page carries the corrections), links each film's
+  watch page and the three pages on the method, and uses the checked
+  descriptions; `/llms-full.txt` says "Dated editions", drops the player's
+  repeated rail for one line naming the watch page, and ends with About,
+  Standards and Amendments; the Markdown alternate is on the home alone;
+  the feed's `<author>` (a name where RSS wants an address) is gone. What
+  the research found to be folklore: no assistant documents reading
+  `llms.txt`, `ai.txt` or the ai-training meta, so they are offerings,
+  not levers. What it found that matters: being in Bing (Webmaster Tools
+  and its AI Performance report) and Google, never blocking the search
+  crawlers at Vercel's firewall, sources that are real links, and other
+  people mentioning the work. Wikidata and Wikipedia entries about
+  Aedificare are conflict-of-interest self-promotion and are not made.
 - `src/pages/llms.txt.ts` is generated from the editions list, llmstxt.org
   shape, and states what an edition is, which does not change once it is
   issued; an edition's film follows its PDF there once it is out, as it

@@ -7,8 +7,9 @@ import { rfc822 } from '../lib/dates.mjs';
 // page), the date is the edition's day at 00:00 in SITE.timeZone with that
 // day's offset (written as customData, because @astrojs/rss would print a
 // Date in GMT), and the description is the edition's checked one where it
-// has one. RSS 2.0's <author> wants an address, so the name also goes in
-// dc:creator, which wants a name.
+// has one. RSS 2.0's <author> must be an address, and no address is
+// published for it, so the name goes in dc:creator alone, which wants a name
+// (an <author> holding a name was invalid RSS until 21 Dec 2026).
 export function GET() {
   return rss({
     title: SITE.name,
@@ -20,7 +21,6 @@ export function GET() {
       title: e.title,
       link: e.path,
       description: describe(e),
-      author: SITE.author,
       customData: `<pubDate>${rfc822(e.date)}</pubDate><dc:creator>${SITE.author}</dc:creator>`,
     })),
   });
