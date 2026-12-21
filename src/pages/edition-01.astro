@@ -314,11 +314,13 @@ const graph = articleGraph(ed, { alternativeHeadline: `Printed as ${ed.print}`, 
       <figure class="c-b field" aria-label="Keeps what it knew against learns what is new, qualitative placement">
         <figcaption class="mono">Position. Qualitative placement from the cited results, not a plotted dataset. Sparse memory was tested on facts only.</figcaption>
         <div class="scatter">
-          {scatter.map(([l, x, y]) => (<span class:list={['pt', x > 60 && 'r']} style={`left:${x}%;bottom:${y}%`}><span class="dot"></span><span class="mono">{l}</span></span>))}
+          {scatter.map(([l, x, y], i) => (<span class:list={['pt', x > 60 && 'r']} style={`left:${x}%;bottom:${y}%`}><span class="dot"><span class="k" aria-hidden="true">{i + 1}</span></span><span class="mono lab">{l}</span></span>))}
           <span class="pt goal" style="left:92%;bottom:94%"><span class="mono-b">Nobody is here yet</span></span>
           <span class="axis-x mono">Keeps what it knew</span>
           <span class="axis-y mono">Learns what is new</span>
         </div>
+        {/* On a phone the labels would collide at any size a reader can read, so the points carry numbers and this key names them. */}
+        <ol class="scatter-key mono">{scatter.map(([l], i) => (<li><span class="n">{i + 1}</span>{l}</li>))}</ol>
       </figure>
     </Section>
 
@@ -459,6 +461,7 @@ const graph = articleGraph(ed, { alternativeHeadline: `Printed as ${ed.print}`, 
   .scatter .goal { transform: translate(-100%, 6px); }
   .scatter .axis-x { position: absolute; right: 0; bottom: -28px; }
   .scatter .axis-y { position: absolute; left: -10px; top: 0; transform: rotate(-90deg) translate(-100%, -100%); transform-origin: top left; }
+  .scatter .dot .k, .scatter-key { display: none; }
   /* Parts: the living layer, two columns. */
   .parts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px clamp(24px, 4vw, 64px); max-width: 100ch; }
   .parts dt { color: var(--malachite); margin-bottom: 6px; }
@@ -471,7 +474,17 @@ const graph = articleGraph(ed, { alternativeHeadline: `Printed as ${ed.print}`, 
   .colophon { margin-top: 32px; max-width: 80ch; text-transform: none; letter-spacing: .06em; }
   @media (max-width: 760px) {
     .cells, .cells.two, .parts { grid-template-columns: 1fr; }
-    .scatter .pt .mono { font-size: 9px; }
+    /* Numbered points and a key below, where the labels had shrunk to 9px to keep apart (21 Dec 2026). */
+    .scatter .pt .lab { display: none; }
+    .scatter .pt:not(.goal), .scatter .pt.r { transform: translate(-10px, 10px); }
+    .scatter .dot { width: 20px; height: 20px; display: grid; place-items: center; }
+    .scatter .dot .k { display: block; color: var(--void); font-size: 11px; line-height: 1; font-variation-settings: 'wdth' 75, 'wght' 700; }
+    .scatter-key { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; list-style: none; margin: 44px 0 0; padding: 0; }
+    .scatter-key li { display: flex; gap: 8px; align-items: baseline; }
+    .scatter-key .n { color: var(--malachite); font-variation-settings: 'wdth' 75, 'wght' 700; }
+  }
+  @media (max-width: 420px) {
+    .scatter-key { grid-template-columns: 1fr; }
     /* Taller on a phone so the labels at the top, where the results crowd, keep a line between them. */
     .scatter { aspect-ratio: 3 / 4; }
   }

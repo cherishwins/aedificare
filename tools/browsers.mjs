@@ -16,7 +16,8 @@
  * scrolls the page through so lazy pictures load, and measures:
  *
  *   overflow   the page scrolls sideways (the document is wider than the screen)
- *   offscreen  text that runs past the screen's edge outside any scroll region
+ *   offscreen  text that runs past the screen's edge, or is cut by a box that clips,
+ *              outside any scroll region
  *   fonts      either brand face not loaded (the fallback would be drawn)
  *   errors     a script error or console error on the page
  *   small      visible text under 11 CSS px (the kit's mono labels are 11)
@@ -79,8 +80,15 @@ const ORIGIN = `http://127.0.0.1:${server.address().port}`;
 function measure() {
   const vw = document.documentElement.clientWidth;
   const out = { overflow: document.documentElement.scrollWidth - vw, offscreen: [], small: [], targets: [] };
-  const scrolls = (el) => { for (let a = el.parentElement; a; a = a.parentElement) { const o = getComputedStyle(a).overflowX; if (o !== 'visible') return true; } return false; };
-  const visible = (el, r) => r.width > 0 && r.height > 0 && getComputedStyle(el).visibility !== 'hidden' && !el.closest('[aria-hidden="true"], .sr-only, .visually-hidden');
+  // Text inside a scroll region is reachable; text cut by a box that clips (overflow hidden or clip) is lost,
+  // and is counted as off the screen when it runs past that box's edge.
+  // The element itself counts (a <pre> that scrolls its own lines); [data-bleed] marks type cut by the edge on
+  // purpose (the home's wordmark).
+  const scrolls = (el) => { if (el.closest('[data-bleed]')) return true; for (let a = el; a; a = a.parentElement) { const o = getComputedStyle(a).overflowX; if (o === 'auto' || o === 'scroll') return true; } return false; };
+  const clipped = (el, r) => { for (let a = el.parentElement; a && a !== document.body; a = a.parentElement) { const o = getComputedStyle(a).overflowX; if (o === 'hidden' || o === 'clip') { const b = a.getBoundingClientRect(); if (r.right > b.right + 1 || r.left < b.left - 1) return Math.round(b.right); } } return 0; };
+  // Visually hidden text (the house's .sr: a 1px box clipped to nothing) is for screen readers, not the eye.
+  const hidden = (el) => { for (let a = el; a && a !== document.body; a = a.parentElement) { const c = getComputedStyle(a); if ((c.clip && c.clip !== 'auto') || (c.clipPath && c.clipPath !== 'none' && a.getBoundingClientRect().width <= 1)) return true; } return false; };
+  const visible = (el, r) => r.width > 0 && r.height > 0 && getComputedStyle(el).visibility !== 'hidden' && !el.closest('[aria-hidden="true"], .sr, .sr-only, .visually-hidden') && !hidden(el);
   const label = (el) => `${el.tagName.toLowerCase()}${el.id ? '#' + el.id : ''}${el.className && typeof el.className === 'string' ? '.' + el.className.trim().split(/\s+/).slice(0, 2).join('.') : ''} "${(el.textContent || el.getAttribute('aria-label') || '').trim().replace(/\s+/g, ' ').slice(0, 40)}"`;
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   const seen = new Set();
@@ -90,7 +98,9 @@ function measure() {
     const range = document.createRange(); range.selectNodeContents(n);
     for (const r of range.getClientRects()) {
       if (!visible(el, r)) continue;
-      if ((r.right > vw + 1 || r.left < -1) && !scrolls(el)) { out.offscreen.push(`${label(el)} ${Math.round(r.left)}..${Math.round(r.right)} of ${vw}`); break; }
+      if (scrolls(el)) continue;
+      if (r.right > vw + 1 || r.left < -1) { out.offscreen.push(`${label(el)} ${Math.round(r.left)}..${Math.round(r.right)} of ${vw}`); break; }
+      const c = clipped(el, r); if (c) { out.offscreen.push(`${label(el)} ${Math.round(r.left)}..${Math.round(r.right)}, clipped at ${c}`); break; }
     }
     const fs = parseFloat(getComputedStyle(el).fontSize);
     const r0 = el.getBoundingClientRect();
