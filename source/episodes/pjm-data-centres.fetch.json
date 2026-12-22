@@ -47,6 +47,16 @@
       ]
     },
     {
+      "id": "saturn-v-climb",
+      "file": "saturn-v-climb-at-20.5-to-25.6.mov",
+      "sources": [
+        {
+          "url": "https://images-assets.nasa.gov/video/Apollo_11_Intro_720p/Apollo_11_Intro_720p~orig.mov",
+          "credit": "NASA, Apollo 11 launch (images.nasa.gov, Apollo_11_Intro_720p), public domain"
+        }
+      ]
+    },
+    {
       "id": "safety-last",
       "file": "safety-last-at-145.mp4",
       "sources": [
@@ -179,6 +189,16 @@
     {
       "id": "ironworkers",
       "file": "ironworkers-at-573.3-to-581.0.mp4",
+      "sources": [
+        {
+          "url": "https://archive.org/download/TheColumbiaRiver/The%20Columbia%20River.mp4",
+          "credit": "The Columbia (1949, Bonneville Power Administration), public domain"
+        }
+      ]
+    },
+    {
+      "id": "generator",
+      "file": "generator-at-694.3-to-704.3.mp4",
       "sources": [
         {
           "url": "https://archive.org/download/TheColumbiaRiver/The%20Columbia%20River.mp4",

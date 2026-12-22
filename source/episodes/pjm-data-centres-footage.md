@@ -14,12 +14,14 @@ burned-in text:
 | `pjm-night`, `power-plant`, `transmission-lines`, `saturn-v`, `safety-last`, `first-light` | as below (29 Oct) | as below |
 | `turbine-hall` 574.2 to 591.4 | "The Power to Serve" (1956, Jam Handy for the Cleveland Electric Illuminating Company), https://archive.org/details/PowertoS1957 , marked Public Domain; a 1956 copyright needed renewal in 1984 and the Copyright Office's records show none | a man walks along a turbine generator and takes a reading; nothing visibly spins |
 | `control-room` 330.9 to 342.0 | the same film | two dispatchers confer at a wall-size lit diagram, a third writes at the desk; one near-black frame at 330.83, so no earlier |
-| `switch-on` 302.6 to 308.95 | the same film | a hand on a wall switch, a lamp, a plug; two cuts of its own |
+| `switch-on` 303.6 to 308.95 | the same film | a hand on a wall switch, a lamp, a plug; two cuts of its own, and dark before 303.6 |
 | `meter` 984.3 to 990.1 | the same film | a man fits one of a wall of glass meters: a utility's test board, not a house |
 | `megawatts` 354.4 to 365.8 | the same film | a chart recorder's red pointer on a scale marked MEGAWATTS |
 | `rack-walk` 90.2 to 104.2, `server-aisle` 163.7 to 172.9 | NASA Ames b-roll, 21 Aug 2019, https://images.nasa.gov/details/ARC-20190821-AAV3214-ModularSupercomputer-BRollResource-NASAWeb | a man walks an aisle of racks; a technician lifts a board out. A supercomputer: never call it a data centre |
 | `blackout-before`, `blackout-after` | NASA Earth Observatory, https://science.nasa.gov/earth/earth-observatory/blackout-leaves-american-cities-in-the-dark-3719/ , Chris Elvidge, US Air Force | the August 2003 blackout from orbit, one registered crop. The page's editor's note doubts the two images' exact dates, so say the month only |
 | `white-house` | Carol M. Highsmith, Library of Congress, https://www.loc.gov/item/2011632156/ , no known restrictions | the White House at dusk |
+| `saturn-v-climb` 20.5 to 25.6 | the Saturn V montage below, a later stretch | the tower's arm falling away, then the rocket in the sky; it whites out from 25.7 |
+| `generator` 694.3 to 704.3 | "The Columbia", as the next row | a generator's shaft turning as the camera climbs it, then the machine from above; one cut at 700.2 |
 | `ironworkers` 573.3 to 581.0 | "The Columbia" (1949, Bonneville Power Administration, US Department of the Interior), https://archive.org/details/TheColumbiaRiver , Public Domain Mark | ironworkers on a beam over the Grand Coulee works; one cut at 576.48 |
 
 **Passed over, and why.** The White House's own photograph of the pledge
