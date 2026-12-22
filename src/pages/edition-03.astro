@@ -49,7 +49,7 @@ const ledger = [
 const sources = [
   'Persistent Systems, press release, $8.9M award, 950+ MPU5 radios, Army National Guard WMD-CSTs, 2017. Also National Defense Magazine, 11 Dec 2017; C4ISRNET, 14 Sep 2017.',
   'Persistent Systems, press release, 30 Jan 2024: $5.1M award, 280+ MPU5 radios and 10 integrated sector antennas, USAF Air Mobility Command. Also Soldier Systems Daily, 8 Feb 2024.',
-  'Persistent Systems, MPU5 overview, technical specifications, support and contact pages; MPU5 spec sheet 03EN070 Rev. R (2024); radio modules page: encryption, LPI/LPD, IRD, IP68, MIL-STD-810G, MIL-STD-461F, temperature, battery compatibility, throughput, bands and power, origin, warranty, support.',
+  'Persistent Systems, MPU5 overview, technical specifications, support and contact pages; MPU5 spec sheet 03EN070 Rev. R (2024) as read in Oct 2026, since replaced by Rev. S (2026), which carries the throughput, 3-by-3 MIMO, bands, IP68, MIL-STD, temperature and origin figures; radio modules page: encryption, LPI/LPD, IRD, IP68, MIL-STD-810G, MIL-STD-461F, temperature, battery compatibility, throughput, bands and power, origin, warranty, support.',
   'Secondary-market MPU5 listings, eBay and Tacswap, $8,025 to $10,500, listings read Sep 2026. No listing was archived and none could be found again on 18 Oct 2026, so the range cannot be reproduced. Used only to bound the vendor\'s twenty-thousand claim; not load-bearing.',
   'Parallel (Salient Ventures LLC), Haven product page: the $97 guide to Haven 1 and Haven 2, $208 to $450 per node, minimum two nodes. buildwithparallel on GitHub: haven-manet-ip-mesh-radio for the two builds, Reticulum as optional and direct support; openwrt-morse-rpi5 for the firmware and hardware table.',
   'Morse Micro, MM8108 launch release, 8 Jan 2025; MM8108 datasheet; Morse Micro chips page (MM6108 32.5 Mbps); CNX Software, 14 Jan 2025 (package sizes); MM8108-M20 module release, 1 Jun 2026.',
@@ -58,7 +58,7 @@ const sources = [
   'Reticulum Network Stack, manual for release 1.5.3, Mark Qvist, 10 Sep 2026: primitives, identity size, minimum channel, MTU. OpenMANET documentation, openmanet.github.io.',
   'Silvus Technologies, StreamCaster product pages; StreamCaster MINI 5200 release, 22 Jan 2026 (182 g, 2 W, 100 Mbps). Ukraine: Motorola Solutions investor call, 28 May 2025.',
   'Motorola Solutions acquisition of Silvus, $4.38B cash plus $20M stock, up to $600M earnout through 2028, reported May 2025.',
-  'Haven 2 node bill of materials as stated by the vendor: Raspberry Pi 5, Morse Micro MM8108, Waveshare 4-cell UPS hat, printed enclosure. Component origins are the manufacturers\' stated locations.',
+  'Parallel on GitHub, Haven 2 hardware: the haven-manet-ip-mesh-radio README (Raspberry Pi 5, Morse Micro MM8108 over USB, RT5370 USB Wi-Fi adapter; a free printable Haven case on Printables, offered for Haven nodes in general); the openwrt-morse-rpi5 README, with a photo of the Pi 5 node, its HaLow radio, antenna, USB Wi-Fi dongle, UPS HAT (E) and battery stack, added 17 May 2026. The UPS HAT (E) is Waveshare\'s board for four 21700 cells (Waveshare product page). Component origins are the manufacturers\' stated locations.',
 ];
 const graph = articleGraph(ed, { alternativeHeadline: `Printed as ${ed.print}`, sources });
 ---
@@ -229,7 +229,7 @@ const graph = articleGraph(ed, { alternativeHeadline: `Printed as ${ed.print}`, 
 
     <Section n="07" title="Sources" id="sources">
       <div class="c-full">
-        <p class="mono">Read in September 2026; every source that could still be found opened again and the page corrected on 18 Oct 2026. The 43.3 Mbps figure and the line on Canada's point-to-point allowance stay as printed, because The Floor answers them; the print is left as issued.</p>
+        <p class="mono">Read in September 2026; every source that could still be found opened again and the page corrected on 18 Oct 2026. The 43.3 Mbps figure and the line on Canada's point-to-point allowance stay as printed, because The Floor answers them; the print is left as issued. On 22 Dec 2026 two entries were brought up to date: [03] names the spec sheet's revision now served, and [12] the vendor's public pages that list the Haven 2 parts.</p>
       </div>
       <ol class="c-full sources">
         {sources.map((s, i) => <Source slug="edition-03" n={i + 1} text={s} />)}

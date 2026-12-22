@@ -2814,6 +2814,14 @@ for a shortlist for bios and cards, which is a separate deliverable.
   source has neither a link nor a reason, a recorded entry naming a source
   the page lacks, and an address that is not https. The citation marks in
   the prose stay text: a link inside a sentence is what the kit forbids.
+  Five entries the search for addresses questioned were checked on 22 Dec
+  2026 by a checker and a skeptic each: The Supply Cabinet's "91-page" holds
+  (`file` reads an inner page count and printed 8); The Hand in the Water
+  [24] is dated 8 Sep, its issue's own date; The Snapshot Problem [06]
+  names v3, the version read, since v4 of 16 Nov changed its figures; The
+  Markup [03] names the spec sheet's Rev. S, and [12] the vendor's public
+  GitHub pages that list the Haven 2 parts, where a "none" had said no
+  public document did. A negative is the claim most likely to be wrong.
   The Grade, a draft whose sources are typed as tuples, is left until its
   check.
 - `src/pages/llms.txt.ts` is generated from the editions list, llmstxt.org
