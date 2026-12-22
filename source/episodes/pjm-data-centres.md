@@ -1,89 +1,119 @@
 ---
-title: The $6.3 Billion Data Centres Added to America's Largest Grid
+title: America's Largest Power Grid Came Up 16,313 MW Short. On Paper, Twice the Money Bought 499 More
 slug: pjm-data-centres
-date: 2026-10-08
+date: 2026-12-23
+read: 2026-12-22
+ours: 499 (131,965.6 MW without the cap less the 131,466.2 cleared) | 10.1 (16.4 less 6.3) | 14,000 (16,313.3 less the 2,067.3 offered and not bought is 14,246) | 63.6 (14.7, 16.1, 16.4 and 16.4, the four auctions' totals in s2)
 speed: 1.05
-short: Cold open, The rerun
-hook: PJM's own market monitor says 6.3 billion dollars of the grid's latest capacity auction, 38.2% of its 16.4 billion in charges, was a result of data centre load. It is an estimate, made by running the auction again without them.
-title2: Data Centers Cost America's Largest Grid $6.3 Billion. Who Pays?
-title3: The Grid Hit Its Price Cap. Without It, $554.72
-thumb: $6.3B / DATA CENTRES
-thumbframe: loudoun-landsat
-thumb2: $554.72 / NO CAP
+short: Cold open, Twice the money
+hook: America's largest power grid came out of its December auction 16,313 megawatts short, at the highest price it was allowed to pay. Its operator also reran the auction on paper without the temporary cap. The total doubled to 32.4 billion dollars, and 499 more megawatts turned up.
+title2: Data Centers, America's Largest Power Grid, and a 16,313 MW Gap
+title3: The Power Grid Lifted Its Temporary Price Cap, on Paper. It Got 499 Megawatts More
+thumb: 16,313 MW / SHORT
+thumbframe: pjm-night
+thumb2: 2X THE MONEY / 499 MW MORE
 thumbframe2: power-plant
-thumb3: 38.2% / OF THE AUCTION
-thumbframe3: pjm-night
+thumb3: +$16.2B / 499 MW MORE
+thumbframe3: transmission-lines
 ---
 
-<!-- Episode 2 (story from the owner's brief, 2026-09-26). Every figure below
-was read at its source on 2026-09-26: PJM's own release (s1), its auction
-reports (s2, s10) and its FERC filing (s7), the market monitor's report (s3)
-and method (s4), the White House pages (s8, s9). Utility Dive (s5, s6) and CUB
-(s11) are cited only for what they report: Bowring's words and proposal, the
-backstop's dates and cost allocation, the delivery-year dates.
-Three things to confirm before the upload:
-1. FERC's ruling on the backstop (docket ER26-3380-000). On 26 Sep none was
-   found; PJM's filing says the window opens "if and when" FERC accepts, and
-   targets acceptance by 29 Sep. The script says exactly that and no more.
-   If FERC has ruled by the issue date, say so in "The backstop".
-2. The date. 2026-10-08 is provisional: a week after episode 1.
-3. The $6.3B is the monitor's counterfactual (the auction cleared again
-   without data centre load in the forecast), and the $16.4B is PJM's
-   cleared MW times price, which PJM says is not the cost to load. Both
-   caveats are in the script; keep them if it is cut. -->
+<!-- Episode 2. First written 2026-09-26 on the July auction; rewritten 2026-12-22, the day PJM posted the results of
+the next one, because the filed cut called July's "the latest" and described the backstop's bids as still to come.
+Every figure was read at its source on 2026-12-22 (`read:` above; the check says when that is getting old).
+Before the upload, read again:
+1. Whether FERC has ruled on PJM's revised backstop (docket ER27-454-000; PJM asked for an order by 29 Jan 2027).
+   The script says what was filed and that PJM was still answering objections on 22 Dec, and no more.
+2. Whether the monitor has rerun the December auction (monitoringanalytics.com, Analysis of the 2029/2030 RPM Base
+   Residual Auction). The script gives July's figure as July's and quotes what the monitor expected of December's.
+3. The date.
+4. Whether PJM's board has answered the states' letter of 14 Dec on keeping the cap for the May 2027 auction (s17).
+Our own arithmetic, each said to be so here: 499 is PJM's 131,965.6 MW without the temporary cap less the 131,466.2 it
+cleared; "more than 14,000" is the 16,313.3 MW gap less the 2,067.3 MW offered and not bought, a floor, since
+most of that was winter-only supply no summer offer matched and could not have cleared; a cent a kilowatt-hour is
+$9.92 a megawatt-hour divided by a thousand; about one percent is 1,344 of 131,466; 63.6 billion is the four auctions'
+totals added up, of which the monitor's 29.4 is its own 46.2%.
+THE SIMULATION HAD A CEILING TOO (a skeptic's finding, checked 2026-12-22). PJM took off the TEMPORARY cap and floor; the
+demand curve "has always included a maximum price" (s3), 1.15 times Gross CONE less 75% of the energy and ancillary
+offset (s16, p. 4), and from s16's Table 3 (a picture, page 8 of the file, so no machine reads it) that formula is
+$594.48 for the RTO, $674.08 for MAAC and $892.16 for ComEd at the 76% factor: PJM's three simulated prices, to the cent.
+So never "no cap", never "uncapped", and never that money could not fill the gap: what was on offer could not.
+Keep the caveats if this is cut: the rerun is a simulation on the offers sellers made under the cap; the monitor's
+figure is an estimate; megawatts times price is not the cost to load, so "the total", never "the bill"; the officials'
+statement names no company, so nothing here ties one of the seven to an existing plant. -->
 
 # Sources
 
-- s1 | PJM Interconnection, via PR Newswire | PJM Capacity Auction Procures 138,318 MW of Generation Resources as Work Continues To Address Growing Electricity Demand | 2026-07-14 | https://www.prnewswire.com/news-releases/pjm-capacity-auction-procures-138-318-mw-of-generation-resources-as-work-continues-to-address-growing-electricity-demand-302825613.html
-- s2 | PJM Interconnection | 2028/2029 Base Residual Auction Report | 2026-07-14 | https://www.pjm.com/-/media/DotCom/markets-ops/rpm/rpm-auction-info/2028-2029/2028-2029-bra-results-report.pdf
-- s3 | Monitoring Analytics, Independent Market Monitor for PJM | Market Monitor Report to the Members Committee | 2026-07-28 | https://www.monitoringanalytics.com/reports/presentations/2026/IMM_MC_Market_Monitor_Report_20260728.pdf
-- s4 | Monitoring Analytics, Independent Market Monitor for PJM | Analysis of the 2027/2028 RPM Base Residual Auction, Part A | 2026-01-05 | https://www.monitoringanalytics.com/reports/Reports/2026/IMM_Analysis_of_the_20272028_RPM_Base_Residual_Auction_Part_A_20260105.pdf
-- s5 | Utility Dive (Ethan Howland) | Data centers drove $6.3B in PJM capacity auction costs: market monitor | 2026-07-20 | https://www.utilitydive.com/news/pjm-data-centers-capacity-auction-imm-bowring/825626/
-- s6 | Utility Dive (Ethan Howland) | PJM files backstop auction plan at FERC to meet capacity shortfall | 2026-08-03 | https://www.utilitydive.com/news/pjm-backstop-capacity-auction-ferc-data-centers/826792/
-- s7 | PJM Interconnection, filing to FERC | Reliability Backstop Procurement, Docket No. ER26-3380-000 | 2026-07-31 | https://www.pjm.com/pjmfiles/directory/etariff/FercDockets/9806/20260731-er26-3380-000.pdf
-- s8 | The White House | Ratepayer Protection Pledge | 2026-03-04 | https://www.whitehouse.gov/releases/2026/03/ratepayer-protection-pledge/
-- s9 | The White House | Fact Sheet: President Donald J. Trump Advances Energy Affordability with the Ratepayer Protection Pledge | 2026-03-04 | https://www.whitehouse.gov/fact-sheets/2026/03/fact-sheet-president-donald-j-trump-advances-energy-affordability-with-the-ratepayer-protection-pledge/
-- s10 | PJM Interconnection | 2027/2028 Base Residual Auction Report | 2025-12-17 | https://www.pjm.com/-/media/DotCom/markets-ops/rpm/rpm-auction-info/2027-2028/2027-2028-bra-report.pdf
-- s11 | Citizens Utility Board | CUB: Sustained High PJM Capacity Prices Ramp Up Urgency For Data Center Reform | 2026-07-15 | https://www.citizensutilityboard.org/blog/2026/07/15/cub-sustained-high-pjm-capacity-prices-ramp-up-urgency-for-data-center-reform/
+- s1 | PJM Interconnection, via PR Newswire | PJM Capacity Auction Underscores Urgent Need for New Electricity Supply | 2026-12-22 | https://www.prnewswire.com/news-releases/pjm-capacity-auction-underscores-urgent-need-for-new-electricity-supply-302973983.html
+- s2 | PJM Interconnection | 2029/2030 Base Residual Auction Report | 2026-12-22 | https://www.pjm.com/-/media/DotCom/markets-ops/rpm/rpm-auction-info/2029-2030/2029-2030-bra-results-report.pdf
+- s3 | Monitoring Analytics, Independent Market Monitor for PJM | Analysis of the 2028/2029 RPM Base Residual Auction, Part A | 2026-10-30 | https://www.monitoringanalytics.com/reports/Reports/2026/IMM_Analysis_of_the_20282029_RPM_Base_Residual_Auction_Part_A_20261030.pdf
+- s4 | Monitoring Analytics, Independent Market Monitor for PJM | Market Monitor Report to the Members Committee | 2026-07-28 | https://www.monitoringanalytics.com/reports/presentations/2026/IMM_MC_Market_Monitor_Report_20260728.pdf
+- s5 | Monitoring Analytics, Independent Market Monitor for PJM | Market Monitor Report to the Members Committee | 2026-12-16 | https://www.monitoringanalytics.com/reports/Presentations/2026/IMM_MC_Market_Monitor_Report_20261216.pdf
+- s6 | Federal Energy Regulatory Commission | Order on the Reliability Backstop Procurement, 196 FERC 61,245 | 2026-09-29 | https://www.pjm.com/pjmfiles/directory/etariff/FercOrders/9154/20260929-er26-3380-000.pdf
+- s7 | PJM Inside Lines | PJM Files Amended Reliability Backstop Proposal | 2026-10-29 | https://insidelines.pjm.com/pjm-files-amended-reliability-backstop-proposal/
+- s8 | PJM Interconnection, filing to FERC | Motion for Leave to Answer and Answer, Docket No. ER27-454-000 | 2026-12-22 | https://www.pjm.com/-/media/DotCom/documents/ferc/filings/2026/20261222-er27-454-000.pdf
+- s9 | The White House | Ratepayer Protection Pledge | 2026-03-04 | https://www.whitehouse.gov/releases/2026/03/ratepayer-protection-pledge/
+- s10 | The White House | Fact Sheet: President Donald J. Trump Advances Energy Affordability with the Ratepayer Protection Pledge | 2026-03-04 | https://www.whitehouse.gov/fact-sheets/2026/03/fact-sheet-president-donald-j-trump-advances-energy-affordability-with-the-ratepayer-protection-pledge/
+- s11 | PJM Inside Lines (David Mills) | America Can't Delay Its Way Out of an Electricity Shortage | 2026-12-09 | https://insidelines.pjm.com/america-cant-delay-its-way-out-of-an-electricity-shortage/
+- s14 | PJM Inside Lines | PJM Capacity Auction for 2029/2030 Delivery Year Opens | 2026-12-09 | https://insidelines.pjm.com/pjm-capacity-auction-for-2029-2030-delivery-year-opens/
+- s15 | PJM Interconnection | PJM at a Glance | 2026-11-19 | https://www.pjm.com/-/media/DotCom/about-pjm/newsroom/fact-sheets/pjm-at-a-glance
+- s16 | PJM Interconnection | 2029/2030 RPM Base Residual Auction Planning Period Parameters | 2026-09-03 | https://www.pjm.com/-/media/DotCom/markets-ops/rpm/rpm-auction-info/2029-2030/2029-2030-planning-period-parameters-for-base-residual-auction-report.pdf
+- s17 | Organization of PJM States | Letter to the PJM Board on the May 2027 Auction | 2026-12-14 | https://www.pjm.com/-/media/DotCom/about-pjm/who-we-are/public-disclosures/2026/20261215-opsi-letter-to-the-pjm-board-re-the-may-2027-bra.pdf
+- s18 | NASA Earth Observatory | Blackout Leaves American Cities in the Dark | 2003-08-17 | https://science.nasa.gov/earth/earth-observatory/blackout-leaves-american-cities-in-the-dark-3719/
 
 ## Cold open
 
-[[footage#loudoun-landsat: Loudoun County, Virginia, from orbit: the pale data centre roofs of Ashburn and Sterling beside Dulles airport | find: USGS EarthExplorer, a cloud-free Landsat 8 or 9 natural-colour scene over Ashburn, Virginia (public domain); or NASA Earth Observatory]] [[over: $6,300,000,000 | DATA CENTRE LOAD · PJM CAPACITY AUCTION]] 6.3 billion dollars. [s3] The market monitor for America's largest grid puts that much of its latest capacity auction down to data centres. [s3, s11] [[footage#pjm-night: the eastern United States at night from orbit, Chicago to Washington lit up | find: NASA Earth Observatory "Black Marble", or an ISS crew photograph of the Mid-Atlantic at night from eol.jsc.nasa.gov (both public domain)]] The auction pays power plants to be there on the worst day of the year, [[over: 67,000,000 | PEOPLE · 13 STATES AND WASHINGTON, DC]] for 67 million people. [s1] It came up short anyway. [s1] In March, seven tech companies had pledged to protect households from price hikes caused by their data centres. [s8, s9]
+[[footage#pjm-night: the eastern United States at night from orbit, Chicago to Washington lit up | find: NASA Earth Observatory]] [[over: 16,313 MW | SHORT · DECEMBER AUCTION]] In December, America's largest power grid went shopping for power and came home 16,313 megawatts short. [s1] [[fig: $337.83 | PER MW-DAY · THE TEMPORARY CAP]] It could not pay more: a temporary cap holds the price, and it hit the cap. [s1] [[page: s2 | hl: increase $16.2 billion over actual results]] PJM, which runs the grid, also reran the auction on paper without that cap, [[chart: bars | Lift the temporary cap and the total doubles | sub: DECEMBER AUCTION · $ BILLION | prefix: $ | unit: B | note: PJM'S SIMULATION, ON THE OFFERS IT RECEIVED | src: s2 | As held=16.2 | Cap lifted=32.4*]] and the total doubled to 32.4 billion dollars. [s2] [[fig: +499 MW | FOR TWICE THE MONEY]] It cleared 499 more megawatts. [s2]
 
-[[title: The $6.3 Billion Data Centres Added to America's Largest Grid]]
+[[title: America's Largest Power Grid Came Up 16,313 MW Short]]
 
 ## The auction
 
-[[footage#power-plant: a coal-fired power station, stacks and cooling towers, a black and white survey photograph | find: Library of Congress, Historic American Engineering Record (HAER), search "power plant" or "generating station" in Pennsylvania or Ohio (public domain)]] PJM runs the high-voltage grid for all or part of 13 states and Washington, DC. [s1] It buys capacity years in advance: not electricity, but a plant's promise to perform when the system is most at risk. [s1, s5] For the year from June 2024, [[over: $28.92 | PER MW-DAY · JUNE 2024 TO MAY 2025]] capacity cost 28 dollars and 92 cents a megawatt-day. [s2] [[gag#saturn-v: a Saturn V lifting off, the first second of flame | find: NASA Apollo 11 launch footage (public domain), images.nasa.gov; one second, ungraded]] [[over: $269.92 | PER MW-DAY · ONE YEAR LATER]] A year later it cost 269 dollars and 92 cents. [s2]
+[[map: states IL, MI, IN, KY, TN, OH, WV, PA, VA, NC, MD, DE, NJ, DC | ALL OR PART OF 13 STATES AND DC]] PJM runs the high-voltage grid for 67 million people, in all or part of 13 states and Washington, DC, and calls it the nation's largest. [s1, s15] [[footage#power-plant: a coal-fired power station, stacks and cooling towers | find: Library of Congress]] Its auction does not buy electricity. It pays power plants, years ahead, [[footage#turbine-hall: a turbine generator in its hall, a man taking a reading | find: The Power to Serve (1956), archive.org]] to promise they will be there on the worst day. [s1] For the year from June 2024, [[over: $28.92 | PER MW-DAY · FROM JUNE 2024]] that promise cost 28 dollars and 92 cents a megawatt-day across most of the grid. [s2] [[gag#saturn-v: a Saturn V lifting off, the first second of flame | find: NASA]] [[over: $269.92 | PER MW-DAY · ONE YEAR LATER]] A year later it cost 269 dollars and 92 cents. [s2]
 
-[[chart: bars | Eleven times the 2024 price, then a cap | sub: RTO CLEARING PRICE · $ PER MW-DAY · BY DELIVERY YEAR | prefix: $ | note: THE LAST THREE CLEARED AT A PRICE CAP | src: s2, s10 | 2024/25=28.92 | 2025/26=269.92 | 2026/27=329.17 | 2027/28=333.44 | 2028/29=325.00*]] The three auctions since have each cleared at a price cap, the latest at 325 dollars. [s2, s10] [[gag#safety-last: Harold Lloyd hanging from the hands of a clock high above the street, Safety Last (1923) | find: Wikimedia Commons or archive.org, Safety Last, 1923 (public domain in the US); one to two seconds]] The cap arrived after the price did. [s1]
+[[chart: bars | Capped, four auctions running | sub: CLEARING PRICE, PJM AS A WHOLE · $ PER MW-DAY · BY DELIVERY YEAR | prefix: $ | src: s2 | 2025/26=269.92 | 2026/27=329.17 | 2027/28=333.44 | 2028/29=325.00 | 2029/30=337.83*]] The four auctions since have all cleared at a temporary cap, this one at 337 dollars and 83 cents. [s2] [[gag#safety-last: Harold Lloyd hanging from the hands of a clock high above the street, Safety Last (1923) | find: archive.org]] That cap arrived after the price did. [s3]
 
-[[quote: s1 | "These auction results show that demand for electricity continues to grow faster than electricity supply." | DAVID MILLS, PRESIDENT AND CEO, PJM, 14 JUL 2026 | hl: grow faster than electricity supply]] David Mills, PJM's chief executive, described the result as demand outrunning supply. [[fig: 6,831 MW | SHORT OF THE RELIABILITY REQUIREMENT]] The auction on the fourteenth of July cleared 6,831 megawatts short of PJM's reliability requirement. [s1] [[footage#control-room: a grid operator's control room, a wall of screens, operators at desks | find: US Department of Energy, TVA or Bonneville Power Administration photo and video libraries (federal, public domain)]] The one before was about 6,500 megawatts short, and until those two, the whole grid had never fallen short. [s1] [[fig: 525 MW | NEW GENERATION, OF 138,318 MW CLEARED]] Of 138,318 megawatts cleared, 525 were new power plants or upgrades, under half of one percent. [s1]
+[[quote: s1 | "New demand for electricity for data centers and electrification is happening twice as fast as the infrastructure can be built to serve it." | DAVID MILLS, PRESIDENT AND CEO, PJM, 22 DEC 2026 | hl: twice as fast]] PJM's chief executive says new demand is arriving twice as fast as the infrastructure to serve it. [s1] [[chart: bars | Each auction misses by more | sub: MW SHORT OF PJM'S RELIABILITY REQUIREMENT · BY DELIVERY YEAR | src: s2, s3 | 2027/28=6,517 | 2028/29=6,831 | 2029/30=16,313*]] By PJM's count, the whole grid had never come up short until the last two auctions, by about 6,500 and 6,800 megawatts. [s1] This one missed by 16,313. [s1]
+
+[[footage#control-room: a power system control room, the wall board, a dispatcher at the desk | find: federal power film, archive.org]] PJM aims to hold 20.4% more than its forecast peak, for the bad days. [s2] It got 8. [s1, s2] [[page: s1 | hl: able to meet electricity demand under normal conditions]] Under normal conditions, it expects to keep the lights on. [s1] [[footage#blackout-before: the Northeast's lights from orbit, August 2003 | find: NASA Earth Observatory]] On peak days, parts of the region could see controlled outages as early as summer 2027. [s1] [[footage#blackout-after: the same view in the blackout, whole cities gone | find: NASA Earth Observatory]] The uncontrolled kind, in August 2003, could be seen from space. [s18]
+
+[[fig: 1,344 MW | NEW PLANTS AND UPGRADES · OF 131,466]] Of the 131,466 megawatts it bought, new plants and upgrades came to 1,344, about one percent. [s1]
 
 ## The rerun
 
-[[footage#ferc-bowring: Joseph Bowring of Monitoring Analytics at FERC's resource adequacy conference, 4 Jun 2025, at the panel table, silent | find: ferc.gov, "Commissioner-led Technical Conference Regarding the Challenge of Resource Adequacy in RTO and ISO Regions", Day 1 webcast (federal, public domain)]] Joseph Bowring is president of Monitoring Analytics, PJM's independent market monitor. [s5] His method is a rerun: clear the auction again with a load forecast that leaves out existing and planned data centres, then compare. [s4] It is an estimate, not an invoice. [s4]
+[[footage#rack-walk: a technician walking down an aisle of racks | find: NASA, images.nasa.gov]] PJM has an independent market monitor, and it does reruns too. [s3] It clears the auction again as though the data centres, built and planned, were not there. [s3]
 
-[[chart: stack | Data centre load: $6.3 billion of $16.4 billion | sub: 2028/29 CAPACITY MARKET CHARGES · $ BILLION | prefix: $ | unit: B | note: THE MONITOR'S ESTIMATE · THE REST IS OUR SUBTRACTION | src: s3 | Everything else=10.1 | Data centre load=6.3*]] Rerun that way, 6.3 billion of the auction's 16.4 billion dollars in charges was a result of data centre load. [s3] That is 38.2%. [s3] [[fig: $29.4B | OF $63.6B · LAST FOUR AUCTIONS · 46.2%]] Over the last four auctions, the monitor's total is 29.4 billion dollars of 63.6 billion, or 46.2%. [s3, s5]
+[[chart: stack | Data centre load: $6.3 billion of $16.4 billion | sub: JULY AUCTION · CAPACITY MARKET CHARGES · $ BILLION | prefix: $ | unit: B | note: THE MONITOR'S ESTIMATE · THE REST IS OUR SUBTRACTION | src: s3 | Everything else=10.1 | Data centre load=6.3*]] By that estimate, data centres account for 6.3 billion of the 16.4 billion dollars in July's auction. [s3] [[page: s3 | hl: There would have been no shortfall but for the forecast data center load]] On why July fell short, the monitor is brief.
 
-[[chart: bars | Data centres in the forecast: 7,927 MW to 21,470 | sub: DATA CENTRE LOAD IN PJM'S PEAK LOAD FORECAST · MW · BY AUCTION | src: s3 | 2025/26=7,927 | 2026/27=11,993 | 2027/28=17,071 | 2028/29=21,470*]] The forecast behind the auction for mid-2025 counted 7,927 megawatts of data centres. [s3] The forecast behind this one counted 21,470. [s3] [[quote: s5 | "PJM is continuing to act like it's business as usual." | JOSEPH BOWRING, MONITORING ANALYTICS, TO UTILITY DIVE, JUL 2026 | hl: business as usual]] Bowring's review of the grid operator fits in one sentence.
+[[fig: $29.4B | OF $63.6B · FOUR AUCTIONS · 46.2%]] Across four auctions, its total is 29.4 billion dollars of 63.6, or 46.2%. [s3, s4] [[chart: bars | Data centres in the forecast: 7,927 MW to 21,470 | sub: DATA CENTRE LOAD IN PJM'S PEAK FORECAST · MW · BY DELIVERY YEAR | src: s3 | 2025/26=7,927 | 2026/27=11,993 | 2027/28=17,071 | 2028/29=21,470*]] The forecast behind the first of those counted 7,927 megawatts of data centres. [s3] The one behind July's counted 21,470. [s3] [[footage#server-aisle: a technician lifting a board out of a cabinet of machines | find: NASA, images.nasa.gov]] The monitor expected December's effect to be about as large as in the last four auctions. [s3]
 
 ## The bill
 
-[[footage#first-light: a farmhouse's first electric light switched on, the lamp, the face looking up | find: "Power and the Land" (1940, US Department of Agriculture, public domain), reel 3, 8:16.9 to 8:24.7; fetched by tools/fetch-footage.mjs]] The 16.4 billion is PJM's own arithmetic: megawatts cleared, times the price. [s2] [[quote: s1 | "The total value does not equate to the total cost to load because load that is hedged through self-supply or bilateral contracts is not exposed to the clearing prices in the auction." | PJM INTERCONNECTION, 14 JUL 2026 | hl: does not equate to the total cost to load]] PJM adds that it does not equal the cost to customers, because some of them are hedged. [s1] [[fig: JUNE 2028 | WHEN THIS AUCTION'S BILL BEGINS · TO MAY 2029]] It also does not reach anyone until June 2028, and it runs to the end of May 2029. [s11]
+[[footage#first-light: a farmhouse's first electric light switched on, the lamp, the face looking up | find: "Power and the Land" (1940), archive.org]] Nobody pays December's price until June 2029, and not everybody will: [[footage#switch-on: a hand on a wall switch, a lamp, a plug | find: The Power to Serve (1956), archive.org]] some suppliers have hedged around it. [s14, s1]
 
-What has arrived is the cost of the earlier auctions. [[chart: bars | Data centres added $11.11 to every megawatt-hour | sub: TOTAL COST OF WHOLESALE POWER · $ PER MWH · JANUARY TO JUNE | prefix: $ | note: THE MIDDLE BAR IS THE MONITOR'S ESTIMATE WITHOUT DATA CENTRE LOAD IN THE CAPACITY AUCTIONS | src: s3 | 2025=76.16 | 2026, without data centre load=103.40 | 2026, actual=114.50*]] In the first half of 2026, wholesale power in PJM cost 114 dollars and 50 cents a megawatt-hour, all in. [s3] A year earlier it was 76 dollars and 16 cents. [s3] [[footage#grid-substation: an electrical substation, transformers and switchgear, from the ground | find: US Department of Energy or Bonneville Power Administration photo libraries (federal, public domain)]] Without data centre load in the two capacity auctions now being paid, the monitor puts it at 103 dollars and 40 cents. [s3] [[fig: $11.11 | PER MWH · 9.7% · THE MONITOR'S ESTIMATE]] The difference is 11 dollars and 11 cents, or 9.7%. [s3] [[fig: +47.7% | ENERGY ITSELF · FIRST HALF OF 2026 AGAINST 2025]] Most of the rest of the rise was energy itself, which cost 47.7% more. [s3]
+[[footage#meter: a wall of glass electric meters, a man fitting one | find: The Power to Serve (1956), archive.org]] What has arrived is the cost of the earlier auctions. [[chart: bars | A megawatt-hour, with data centres and without | sub: TOTAL COST OF WHOLESALE POWER · $ PER MWH · JANUARY TO NOVEMBER | prefix: $ | note: THE MIDDLE BAR IS THE MONITOR'S ESTIMATE WITHOUT DATA CENTRE LOAD IN THE CAPACITY AUCTIONS | src: s5 | 2025=81.31 | 2026, without data centre load=100.65 | 2026, actual=110.57*]] In the first eleven months of 2025, wholesale power in PJM cost 81 dollars and 31 cents a megawatt-hour. [s5] In 2026 it cost 110 dollars and 57 cents. [s5] Without data centres in the capacity auctions, the monitor puts it at 100 dollars and 65 cents. [s5] [[fig: $9.92 | PER MWH · A CENT PER KILOWATT-HOUR]] The difference is 9 dollars and 92 cents, or about a cent on every kilowatt-hour. [s5] [[footage#megawatts: a chart recorder's red pointer on a scale marked megawatts | find: The Power to Serve (1956), archive.org]] Most of the rise was energy itself, up 42.7%. [s5]
 
 ## The pledge
 
-[[footage#wh-pledge: the signing of the Ratepayer Protection Pledge at the White House, 4 Mar 2026, wide on the table of executives, nobody speaking | find: whitehouse.gov/videos or the White House YouTube channel, "Ratepayer Protection Pledge" (federal, public domain); a wide shot]] On the fourth of March, seven companies signed a pledge at the White House: Amazon, Google, Meta, Microsoft, OpenAI, Oracle and xAI. [s9] [[quote: s8 | "companies agree to protect American consumers from price hikes due to data center energy and infrastructure requirements" | RATEPAYER PROTECTION PLEDGE, THE WHITE HOUSE, 4 MAR 2026 | hl: protect American consumers from price hikes]] They agreed to build, bring or buy new generation, and to pay for the grid upgrades their data centres need. [s9] [[fig: 38.2% | FIRST AUCTION AFTER THE PLEDGE · DATA CENTRE SHARE]] In the first capacity auction after the pledge, the monitor's share for data centre load was 38.2%. [s3, s2]
+[[footage#white-house: the White House at dusk | find: Library of Congress]] On the fourth of March, seven companies signed a pledge at the White House: [[page: s10 | hl: Amazon, Google, Meta, Microsoft, OpenAI, Oracle, and xAI]] Amazon, Google, Meta, Microsoft, OpenAI, Oracle and xAI. [s10] [[page: s9 | hl: build, bring, or buy the new generation resources | hl: paying the full cost of those resources]] They would build, bring or buy new generation for their data centres, and pay the full cost. [s9]
 
-[[quote: s5 | "There's only one way to do what hyperscalers agree is the right thing to do, and that is to run a separate auction." | JOSEPH BOWRING, MONITORING ANALYTICS, TO UTILITY DIVE, JUL 2026 | hl: run a separate auction]] Bowring says that under PJM's current rules, the pledge cannot be met. [s5] [[footage#frontier-racks: rows of supercomputer cabinets with blinking lights, Oak Ridge's Frontier | find: Oak Ridge National Laboratory / US Department of Energy photo and video (federal, public domain)]] His fix is for data centres to bring their own generation. [s5] Those that cannot would buy capacity in separate auctions, on 15-year contracts. [s5] The hyperscalers, by his account, agree.
+[[quote: s1 | "we are continuing to see existing generation resources contracted to serve new large electricity customers, presumably due to the more lucrative terms of those contracts" | STU BRESLER, CHIEF OPERATING OFFICER, PJM, 22 DEC 2026 | hl: existing generation resources]] PJM's chief operating officer reports something else: plants that already exist, contracted to new large customers, presumably on better terms. [s1] [[page: s1 | hl: runs counter to the commitments made by the industry in the Ratepayer Protection Pledge]] The statement names no company, and says it runs counter to the industry's pledge. [s1] The pledge said new, or otherwise additive. [s9]
+
+[[fig: 6,061 MW | FEWER OFFERED THAN IN JULY]] December's auction was offered 6,061 fewer megawatts than July's. [s1] [[page: s2 | hl: Much of the reduction in supply is due to resources committing to serve counterparties outside of the RPM auction]] Much of the drop, PJM says, is supply committed outside the auction, to utilities' own plans among others. [s2]
 
 ## The backstop
 
-[[footage#transmission-lines: high-voltage transmission towers in a long row across open country | find: US Department of Energy photo library at energy.gov, or the Library of Congress Carol M. Highsmith Archive, "transmission lines" (public domain)]] PJM's answer to the shortfall is a one-time backstop auction, [[over: 6.8 GW | ONE-TIME BACKSTOP AUCTION]] for about 6.8 gigawatts. [s6] [[chart: timeline | Bids open on 30 September, if FERC accepts in time | src: s1, s7, s6 | 2026-07-14=6,831 MW short | 2026-07-31=Plan filed at FERC | 2026-09-30=Bids open* | 2026-10-21=Bids close | 2026-12-02=Results due]] PJM filed the plan with FERC on the thirty-first of July. [s7] Bids run from the thirtieth of September to the twenty-first of October. [s6] [[card: ONLY IF FERC ACCEPTS.]] The window opens only if FERC accepts the plan. [s7] Results are due by the second of December, and winners get commitments of up to 15 years. [s6, s7] [[card: WHO PAYS: EACH STATE DECIDES.]] Which customers pay is left to each state. [s6]
+[[footage#transmission-lines: high-voltage transmission towers in a long row across open country | find: Library of Congress]] One of PJM's answers is a one-time backstop auction, for new supply only, on contracts of up to 15 years. [s6, s7] [[chart: timeline | Suspended one day before the bidding | src: s6, s7 | 2026-09-29=FERC suspends it* | 2026-09-30=Bids were to open | 2027-03-01=Bids open, if FERC agrees | 2027-05-10=Results]] Bidding was to open on the thirtieth of September. [s6] On the twenty-ninth, the federal regulator, FERC, accepted the plan and suspended it for five months. [s6] [[page: s6 | hl: half-baked cake | by: David LaCerte]] One commissioner called it a half-baked cake, in a statement agreeing with the order. [s6]
 
-[[chart: bars | Rerun without its cap, July reaches $554.72 | sub: $ PER MW-DAY · UCAP | prefix: $ | src: s2 | July auction, as capped=325.00 | July auction without the cap, PJM's simulation, most of the grid=554.72*]] PJM also ran July's auction again without its cap and floor. [s2] Across most of the grid, it cleared at 554 dollars and 72 cents a megawatt-day. [s2] [[fig: $29.7B | JULY WITHOUT THE CAP · NOT $16.4B]] The total would have been 29.7 billion dollars, not 16.4. [s2] [[chart: bars | The next cap sits 28 cents above July's uncapped price | sub: $ PER MW-DAY · UCAP | prefix: $ | note: NOT DIRECTLY COMPARABLE · THE BACKSTOP CAP LIMITS THE WEIGHTED AVERAGE OF SELECTED OFFERS, UP TO 15 YEARS | src: s2, s7 | July auction, as capped=325.00 | July auction without the cap, PJM's simulation, most of the grid=554.72 | Backstop, proposed cap=555.00*]] The cap PJM proposes for the backstop is 555 dollars. [s7, s6]
+[[card: BIDS OPEN 1 MARCH, IF FERC AGREES.]] PJM filed a new version, with bidding from the first of March. [s7] [[page: s8 | hl: comments and protests filed in response]] On the day December's results came out, it was still answering objections to it. [s8] [[fig: 6,831 MW | THE BACKSTOP'S STARTING TARGET · JULY'S GAP]] It is sized for July's shortfall, 6,831 megawatts, to be recalculated. [s7] December's is 16,313. [s1]
 
-[[card: 28 CENTS APART.]] The two numbers are 28 cents apart. [s2, s7]
+## Twice the money
+
+[[chart: bars | One cap comes off, and there is another | sub: SIMULATED PRICE · $ PER MW-DAY | prefix: $ | note: PJM'S SIMULATION · HIGHER AROUND CHICAGO AND IN THE MID-ATLANTIC | src: s2 | Temporary cap=337.83 | Temporary cap lifted=594.48*]] When PJM lifted the temporary cap in its simulation, the price went from 337 dollars and 83 cents to 594 dollars and 48 cents, and higher around Chicago and in the Mid-Atlantic. [s2] [[page: s3 | hl: always included a maximum price]] That is a cap as well. The auction has always had one. [s3] [[page: s16 | hl: 1.15 * Gross CONE minus 75%]] It is a formula, and by our arithmetic it gives that price to the cent. [s16] PJM took off one cap, and the auction went straight to the next.
+
+[[fig: +$16.2B | FOR 499 MORE MEGAWATTS]] The total went up by 16.2 billion dollars, and what turned up was 499 megawatts. [s2] [[page: s2 | hl: PJM does not know how offers may have changed]] Without the cap, sellers might have offered differently. PJM says it does not know. [s2] [[chart: bars | What was left to buy | sub: MW | note: DECEMBER AUCTION | src: s2 | The gap=16,313 | Offered, not bought=2,067*]] On the offers it had, there was not much left to buy: 2,067 megawatts offered and not taken, most of it winter supply with no summer to match. [s2] Count every one, and PJM is still more than 14,000 short. [s2]
+
+## Thirty months
+
+[[page: s17 | hl: consumers could pay substantially more for little additional capacity]] Eight days before the results, the states' regulators had written to PJM's board, twelve of fourteen behind the letter. [s17] Consumers, it said, could pay substantially more for little additional capacity. [s17] Its first choice is to keep the temporary cap for the next capacity auction, in May. [s17] Under the current rules, December's was its last. [s2]
+
+[[footage#ironworkers: ironworkers on a beam, high over a power station going up | find: The Columbia (1949), archive.org]] The auction was held about 30 months before the year it covers. [s2] [[page: s11 | hl: less than two years | hl: five to seven years]] A big data centre campus can be built in less than two years, by PJM's account. [s11] A new power plant, built and connected, can take five to seven. [s11] [[card: THIRTY MONTHS AHEAD. FIVE TO SEVEN YEARS TO BUILD.]]

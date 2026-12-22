@@ -141,6 +141,7 @@ narration resumes after it, which is how a title drops.
 | `[[clip#id: who says what \| say: "the exact words" \| find: … \| 6s]]` on its own line | a person saying it, **with their sound**; the narration waits | owner |
 | `[[quote: s3 \| "exact words" \| NAME, ROLE, DATE \| hl: the words to highlight]]` | the quote typeset, the highlighter sweeping the key words | computed |
 | `[[map: Hsinchu 24.8,121.0 > Phoenix 33.4,-112.1 \| label]]` | the world in Bottle, the route drawn in Acid | computed |
+| `[[map: states PA, NJ, ... \| ALL OR PART OF 13 STATES AND DC]]` | those US states lit one after another in Malachite, by postal code; say "all or part of" when the region takes only part of one | computed |
 | `[[chart: bars \| Takeaway title \| src: s1, s2 \| unit: % \| Label=5.10 \| Label=9.75*]]` | a chart that builds up, the starred row last and in Acid, the source on screen | computed |
 | `[[fig: $18,214 \| PER RADIO]]` | a figure card | computed |
 | `[[card: SAME PHYSICS.]]` | a statement card | computed |

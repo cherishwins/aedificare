@@ -25,32 +25,31 @@ Last written: 22 Dec 2026.
   11 Dec, the 42 self captures shot again with their source links. Every
   insert looked at on contact sheets, two full size; nothing regressed
   against the review of 21 Dec. Nothing on YouTube.
-- **The PJM episode is rendered and filed** on the release
-  `film-ep-pjm-data-centres` (run 51043909919, 22 Dec): 5:44 in the
-  channel's voice (509 credits), nine of its twelve footage shots fetched
-  from public-domain archives and looked at frame by frame. Three are still
-  slates: `control-room`, `ferc-bowring` and `wh-pledge`. The Short shows
-  the `ferc-bowring` slate for about 17 s, so neither film can go up until
-  those clips arrive. Nothing is on YouTube. The voice is in the Actions
-  cache, so a render costs no credits while the cache lives (GitHub drops
-  an entry after 7 idle days, so until about 29 Dec).
+- **The PJM episode was rewritten on 22 Dec and is news.** PJM posted its
+  next auction that afternoon: 16,313 MW short, and its own rerun without
+  the temporary cap doubled the total for 499 MW more. The film filed that
+  morning called July's auction the latest, so the script was rebuilt
+  around December's (`source/episodes/pjm-data-centres.md`), every number
+  held to its source by the check, two skeptics' findings applied, every
+  shot fetched from public archives (no clips needed from the owner).
+  Dry-rendered whole with a silent voice before a credit was spent.
+- **The three titles are scored before publishing** for the first time
+  (`research/narrative-survival/titles-2026-12-22.csv`: A is title, B
+  title2, C title3); add the video id and later the views.
 
 ## Waiting on the owner (shortest first)
 
-1. **"Go" on the channel settings** (type "go"; no clicks).
-2. **Whether The Floor's re-cut replaces the public film**: watch it on
+1. **Watch the PJM film** on the release `film-ep-pjm-data-centres`, then
+   say "upload PJM": it is news, so sooner is better.
+2. **"Go" on the channel settings** (type "go"; no clicks).
+3. **Whether The Floor's re-cut replaces the public film**: watch it on
    the release `film-the-floor`, then say "replace" (it goes up private
    beside the old one, which stays public until you publish the new).
-3. **Enable the YouTube Analytics API**: one button (`docs/asks.md` 1).
-4. **Bing Webmaster Tools** import from Search Console (`docs/asks.md` 3b).
-5. **GitHub repo About → Website** (`docs/asks.md` 3c).
-6. The Studio checklist in `docs/channel-settings.md`, items 2 to 9.
-7. **fitforgov.com**: the owner's call outside this repo (`docs/asks.md` 2).
-8. **Three clips for the PJM episode**, attached to a published release
-   named `footage-pjm-data-centres`: `ferc-bowring-at-6300.mp4`,
-   `wh-pledge-at-100.mp4` and `control-room-at-<seconds>.mp4`. Where each
-   is and what to cut is in `source/episodes/pjm-data-centres-footage.md`.
-   They are on YouTube, which the builder does not download.
+4. **Enable the YouTube Analytics API**: one button (`docs/asks.md` 1).
+5. **Bing Webmaster Tools** import from Search Console (`docs/asks.md` 3b).
+6. **GitHub repo About → Website** (`docs/asks.md` 3c).
+7. The Studio checklist in `docs/channel-settings.md`, items 2 to 9.
+8. **fitforgov.com**: the owner's call outside this repo (`docs/asks.md` 2).
 
 ## The builder's next moves, in order
 
@@ -60,13 +59,14 @@ Last written: 22 Dec 2026.
 3. The Grade's sources (a draft, typed as tuples) get links with its check.
 4. Once Analytics is on: the retention curves pick which film to fix
    first. Then the Countersign pilot.
-5. **When the PJM clips arrive**: dispatch `episode.yml` with
-   `slug=pjm-data-centres` and `upload=no`, look at the three new shots
-   and the Short, and put it to the owner before anything is uploaded (the
-   `upload` input defaults to `film`). One weakness to fix first if it
-   bites again: `check --online` reads a 200 page that is not the article
-   (PR Newswire answered one once on 22 Dec, and one re-run passed) as
-   "quote not found", where it should call the source unverifiable.
-6. Older owner items still open: the Tie-In verdict list, The Night Pin's
+5. **On "upload PJM"**: first read again the three things the script's own
+   comment lists (FERC's ruling in ER27-454, the monitor's rerun of
+   December, the board's answer to the states), then `episode.yml` with
+   `slug=pjm-data-centres` and `upload=film`, which stages film and Short
+   as private. After 12 Jan 2027 the upload refuses until the sources are
+   read again (`read:` plus 21 days).
+6. `softbank-975` needs its sources read again before it can go out: it
+   tells 1 Oct 2026 as still to come, and the check now fails on it.
+7. Older owner items still open: the Tie-In verdict list, The Night Pin's
    View, title and NCSL counts, The Middleman's title, The Grade's sample
    audit, LOADOUT's full pass, NS-03 and Edition 12 (`docs/ledger.md`).

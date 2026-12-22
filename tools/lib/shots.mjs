@@ -56,6 +56,8 @@ export function shotContext({ S, short = false, dir, slug = S?.meta?.slug, pages
 export const fit = (C, value, base) => Math.min(base, Math.floor((C.W - 2 * C.M) / (Math.max(1, value.length) * 0.5)));
 
 /* ---- the tag ----------------------------------------------------------------- */
+const STATES = Object.fromEntries('AL Alabama|AK Alaska|AZ Arizona|AR Arkansas|CA California|CO Colorado|CT Connecticut|DE Delaware|DC District of Columbia|FL Florida|GA Georgia|HI Hawaii|ID Idaho|IL Illinois|IN Indiana|IA Iowa|KS Kansas|KY Kentucky|LA Louisiana|ME Maine|MD Maryland|MA Massachusetts|MI Michigan|MN Minnesota|MS Mississippi|MO Missouri|MT Montana|NE Nebraska|NV Nevada|NH New Hampshire|NJ New Jersey|NM New Mexico|NY New York|NC North Carolina|ND North Dakota|OH Ohio|OK Oklahoma|OR Oregon|PA Pennsylvania|RI Rhode Island|SC South Carolina|SD South Dakota|TN Tennessee|TX Texas|UT Utah|VT Vermont|VA Virginia|WA Washington|WV West Virginia|WI Wisconsin|WY Wyoming'
+  .split('|').map((s) => [s.slice(0, 2), s.slice(3)]));
 export function parseTag(inner) {
   const m = /^(\w+)(?:#([\w-]+))?\s*:\s*([\s\S]*)$/.exec(inner.trim());
   if (!m || !KINDS.includes(m[1])) return { bad: inner };
@@ -74,6 +76,9 @@ export function parseTag(inner) {
   if (tag.kind === 'map') {
     tag.stops = (args[0] || '').split('>').map((s) => { const q = /^(.*?)\s+(-?[\d.]+)\s*,\s*(-?[\d.]+)$/.exec(s.trim()); return q ? { name: q[1], lat: +q[2], lon: +q[3] } : null; });
     tag.label = args[1] || '';
+    // `[[map: states DE, IL, ... | ALL OR PART OF ...]]`: US states lit by postal code, in the order given, on the land round them.
+    const st = /^states\s+([A-Za-z,\s]+)$/.exec(args[0] || '');
+    if (st) { tag.stops = []; tag.states = st[1].split(',').map((x) => x.trim().toUpperCase()).filter(Boolean); tag.badStates = tag.states.filter((x) => !STATES[x]); }
   }
   if (tag.kind === 'fig' || tag.kind === 'over') { tag.value = args[0] || ''; tag.label = args[1] || ''; }
   if (tag.kind === 'card' || tag.kind === 'title') { tag.text = args[0] || ''; tag.label = args[1] || ''; }
@@ -258,7 +263,45 @@ export async function world() {
   return WORLD;
 }
 
+/**
+ * US states, lit one after another in Malachite over 900 ms on the Bottle land round them. The states' own outlines, so
+ * a region that takes part of a state is said to in the label ("ALL OR PART OF"), never drawn as if it took all of it.
+ * No Acid on it: nothing on a map of where is the point.
+ */
+async function statesHtml(C, tag) {
+  const { W, H } = C;
+  const cache = path.join('brand/youtube/.cache/states-10m.json');
+  if (!fs.existsSync(cache)) {
+    fs.mkdirSync(path.dirname(cache), { recursive: true });
+    // US Census Bureau outlines (public domain) via the us-atlas package, pinned.
+    const r = await fetch('https://cdn.jsdelivr.net/npm/us-atlas@3.0.1/states-10m.json');
+    if (!r.ok) { console.error('episode: could not fetch the state outlines', r.status); process.exit(1); }
+    fs.writeFileSync(cache, Buffer.from(await r.arrayBuffer()));
+  }
+  const t = JSON.parse(fs.readFileSync(cache, 'utf8'));
+  const { scale: [sx, sy], translate: [tx, ty] } = t.transform;
+  const arcs = t.arcs.map((a) => { let x = 0, y = 0; return a.map(([dx, dy]) => { x += dx; y += dy; return [x * sx + tx, y * sy + ty]; }); });
+  const arc = (i) => (i >= 0 ? arcs[i] : arcs[~i].slice().reverse());
+  const ring = (idx) => idx.flatMap((i, k) => (k ? arc(i).slice(1) : arc(i)));
+  const rings = (g) => (g.type === 'Polygon' ? [g.arcs] : g.type === 'MultiPolygon' ? g.arcs : []).flatMap((p) => p.map(ring));
+  const shapes = new Map(t.objects.states.geometries.map((g) => [g.properties.name, rings(g)]));
+  const my = (lat) => (180 / Math.PI) * Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360));
+  const lit = tag.states.map((s) => shapes.get(STATES[s]));
+  const all = lit.flat(2), xs = all.map((q) => q[0]), ys = all.map((q) => my(q[1]));
+  const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+  // The states fill the frame less its margins; the label stands top left, where maps carry theirs.
+  const k = Math.min((W - 2 * C.M) / (x1 - x0), (H - 2 * C.M - 40) / (y1 - y0)), cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+  const d = (rs) => rs.map((r) => 'M' + r.map(([lon, lat]) => `${(W / 2 + (lon - cx) * k).toFixed(1)},${(H / 2 - 20 - (my(lat) - cy) * k).toFixed(1)}`).join('L') + 'Z').join('');
+  const rest = [...shapes].filter(([n]) => !tag.states.some((s) => STATES[s] === n) && n !== 'Alaska' && n !== 'Hawaii').map(([, rs]) => d(rs)).join('');
+  const html = page(C, `<svg class="map" viewBox="0 0 ${W} ${H}"><path d="${rest}" fill="${BOTTLE}" stroke="${VOID}" stroke-width="2"/>
+${lit.map((rs) => `<path class="st" d="${d(rs)}" fill="${MAL}" stroke="${VOID}" stroke-width="2.5"/>`).join('')}</svg>
+${tag.label ? `<div class="maplabel mono">${esc(tag.label)}</div>` : ''}
+<script>const st=[...document.querySelectorAll('.st')];window.__frame=(ms)=>{const n=Math.ceil(st.length*Math.min(1,ms/900));st.forEach((p,i)=>{p.setAttribute('fill',i<n?'${MAL}':'${BOTTLE}');});};window.__frame(0);window.__ready=true;</script>`);
+  return { html, anim: true, live: true };
+}
+
 export async function mapHtml(C, tag) {
+  if (tag.states) return statesHtml(C, tag);
   const { W, H } = C;
   const polys = await world();
   const stops = tag.stops.map((s) => ({ ...s }));

@@ -241,6 +241,7 @@ async function check(S, { quiet = false } = {}) {
           for (const [a, b] of h.overlap) warnings.push(`chart "${e.tag.title}": in ${f.name}, ${a} and ${b} would overlap at the places the earlier flows gave them, so it is laid out evenly there, not as the flow before it; rename, reorder or split`);
         }
       }
+      if (e.tag.kind === 'map' && e.tag.badStates?.length) issues.push(`map: no US state with the postal code ${e.tag.badStates.join(', ')}`);
       if (e.tag.kind === 'map' && e.tag.stops.some((x) => !x)) issues.push(`map stops must be "Name lat,lon > Name lat,lon": ${e.tag.args[0]}`);
       // A pop is one to three words and no exclamation mark (the parser holds both); a page shot's capture is read here,
       // so a render never stops an hour in for a tag nobody shot.
@@ -550,6 +551,16 @@ function shortPlan(T) {
   return kept;
 }
 
+/** Shots cut from one film share its credit line, their ids in front: "meter, turbine-hall: The Power to Serve ...". */
+function foldCredits(lines) {
+  const by = new Map();
+  for (const l of lines) {
+    const m = /^([^:]+):\s*(.+)$/.exec(l), key = m ? m[2] : l;
+    by.set(key, [...(by.get(key) || []), ...(m ? [m[1].trim()] : [])]);
+  }
+  return [...by].map(([credit, ids]) => (ids.length ? `${ids.join(', ')}: ${credit}` : credit));
+}
+
 /**
  * The upload's description: the hook, the chapters, every source, the footage credits, the voice, the music.
  * Written once here so it can be measured before a frame is rendered: YouTube takes 5,000 bytes and the first
@@ -585,7 +596,7 @@ function describe(T, bedLine) {
     'Sources:',
     ...sources,
     '',
-    ...(credits.length ? ['Footage:', ...credits, ''] : []),
+    ...(credits.length ? ['Footage:', ...foldCredits(credits), ''] : []),
     `Voice: synthetic, ${T.N.model} ${T.N.voice}. Quotes are the speakers' own words, cited above.`,
     bedLine,
     SITE.origin,

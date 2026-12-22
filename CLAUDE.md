@@ -1307,6 +1307,11 @@ for a shortlist for bios and cards, which is a separate deliverable.
   It cannot see a true number put to the wrong use, so a skeptic still
   reads the script. `tools/test-sources.mjs` holds the number forms in
   `verify.yml`.
+  **A map can light US states** (22 Dec 2026): `[[map: states PA, NJ, ... |
+  label]]`, by postal code, one after another in Malachite on Bottle, from
+  the Census Bureau's outlines (us-atlas, pinned, fetched like the world
+  map); no Acid, and the label says "all or part of" where a region takes
+  only part of a state, because the outline is the whole of it.
   **`tools/capture.mjs` shoots the pages a film shows** (2026-10-20), the
   capture half of the `page` shot: a cited source in Chromium, 1440 CSS px
   wide at twice the pixel density, under the honest agent
@@ -3810,6 +3815,31 @@ the four new probes (Acid, fonts, roses, reduced-motion stills).
   its work through a PR rather than leaving it on a branch, and keeps the
   owner's asks in chat to what can be done in one sitting. A human duty;
   nothing can fail a build on it.
+
+- **2026-12-22 · A filed film is held to the day it goes out.** The PJM
+  episode was filed that morning with July's auction as "the latest"; PJM
+  posted December's at the end of the same day, 16,313 MW short, with its
+  own rerun without the temporary cap: twice the total, 499 MW more. So the
+  script was rewritten around it, and the check now dates its reading
+  (`read:`, File map). A skeptic reopened every source before a credit was
+  spent and overturned the film's own premise: "no cap" was wrong, because
+  the demand curve has always carried a maximum price, and PJM's three
+  simulated prices are that formula to the cent (the builder rechecked it
+  on PJM's parameter table, a picture no machine reads, where the skeptic
+  had one digit wrong). The film says what is true and better: one cap came
+  off and the auction went straight to the next, and only 2,067 MW of
+  offers had been left unbought. A second skeptic over the changed lines
+  took seven of nineteen down to a smaller, truer wording. Three lines also moved off a named or
+  implied party: PJM's officer names no company, so nothing on screen or in
+  the voice ties one of the seven signers to an existing plant. Two habits
+  from the day: a **dry render** first (a stand-in for `uv` on the PATH that
+  writes a quiet tone and words at the voice's measured pace, so
+  `episode.mjs render` runs whole and nothing can speak), which found a
+  Short past its cap, a chart too tall and three static shots at no cost;
+  and every shot fetched from an archive, so no film waits on a download
+  (`source/episodes/pjm-data-centres-footage.md` says what was passed over
+  and why, the White House's own photograph among it, whose embedded notice
+  contradicts its published licence).
 
 ## Open
 
