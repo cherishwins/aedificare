@@ -26,8 +26,12 @@ below: the Saturn V's ignition is at 13 s, not 20 (`saturn-v-at-13.mov`);
 the clock hang is at 2:25 in the Public Domain Mark excerpt, not 7:30
 (`safety-last-at-145.mp4`); and no reel of "Power and the Land" shows a
 meter (reels 3 and 4 were read every 3 s), so `electric-meter` became
-`first-light`, the farmhouse's first lamp switched on at reel 3 8:18
-(`first-light-at-498.mp4`: the pull, the lamp, her face). The Landsat
+`first-light`, the farmhouse's first lamp switched on in reel 3
+(`first-light-at-496.9-to-504.7.mp4`, 8:16.9 to 8:24.7: he crosses to the
+switch and points up, the lamp comes on, she looks up; the reel's own cuts
+are at 8:21.21 and 8:23.63). The first render took it from 8:18 with no
+out-point, and its second piece came from the reel's last seconds and
+closed on the reel's "End of Reel 3" card (21 Dec 2026). The Landsat
 frame is 16 Sep 2026 (the 11 Oct 2024 granule leaves a no-data wedge), the
 night map is cropped to Chicago through Washington, and the power plant is
 Highsmith's Point Pleasant at 2208 px, with Keystone as its fallback. A file
