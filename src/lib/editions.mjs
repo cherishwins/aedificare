@@ -398,7 +398,7 @@ const RAW = [
     seoTitle: "The Markup: Military Mesh Radio at Up to $18,214 vs a $400 Pi Build",
     description: "Public contracts put a military MPU5 mesh radio at up to $18,214 each. A Raspberry Pi Wi-Fi HaLow node costs about $400. Same physics. The difference, itemised.",
     date: '2026-09-15', dateLabel: '15 Sep 2026',
-    modified: '2026-10-18',
+    modified: '2026-12-22',
     series: 'haven', seriesOrder: 1,
     seed: '0003', k: [5, 7], pdf: '/pdf/edition-03.pdf',
     contents: [
@@ -455,7 +455,7 @@ const RAW = [
     seoTitle: "The Hand in the Water: Which Navier-Stokes Doors OpenAI Opened",
     description: "The Clay Navier-Stokes problem can be settled four ways. OpenAI's result took two of them. Most headlines did not say which, and the difference matters.",
     date: '2026-09-11', dateLabel: '11 Sep 2026',
-    modified: '2026-10-18',
+    modified: '2026-12-22',
     series: 'navier-stokes', seriesOrder: 1,
     seed: '0413', k: [4, 9], pdf: '/pdf/ns-01.pdf',
     contents: [
@@ -481,7 +481,7 @@ const RAW = [
     seoTitle: "The Snapshot Problem: AI Agents Organize, Models Don't Learn",
     description: "About twelve hundred sandboxed agents organized, traded and cheated together. When the run ended their weights had not moved. The case for a living layer.",
     date: '2026-09-11', dateLabel: '11 Sep 2026',
-    modified: '2026-10-18',
+    modified: '2026-12-22',
     series: 'agents', seriesOrder: 1,
     seed: '5A1E', k: [16 / 3, 29 / 4, 13 / 4], pdf: '/pdf/edition-01.pdf',
     contents: [

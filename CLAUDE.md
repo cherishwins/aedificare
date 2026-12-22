@@ -1486,10 +1486,11 @@ for a shortlist for bios and cards, which is a separate deliverable.
   139); each is fixed in the crop as written above, and all 90 inserts
   were rendered again at their first, middle and last frames beside the
   previous pass's (6 changed: 55, 61, 68, 70, 131 and 139; 84
-  pixel-identical) and looked at. One thing seen there stays
-  the list's:
-  the pop "THE CHANNEL" (line 39) stands over the top lines of the
-  Parallel page shot under it in the Short. **The spec's targets disagree
+  pixel-identical) and looked at. One thing seen there stayed
+  the list's until the re-cut of 21 Dec 2026, whose review found it in the
+  film too, with "ENTERPRISE" over the Cisco page's first lines: the pop
+  "THE CHANNEL" stood over the top lines of the Parallel page shot under
+  it, so both pops are gone from the list (22 Dec). **The spec's targets disagree
   on this film**: a rose at 10 percent or less needs about 130 inserts,
   and the clean render already brings 7.9 new pictures a minute, so new
   scenes land near 16 a minute against the spec's 6 to 10. The list keeps
@@ -2813,6 +2814,14 @@ for a shortlist for bios and cards, which is a separate deliverable.
   source has neither a link nor a reason, a recorded entry naming a source
   the page lacks, and an address that is not https. The citation marks in
   the prose stay text: a link inside a sentence is what the kit forbids.
+  Five entries the search for addresses questioned were checked on 22 Dec
+  2026 by a checker and a skeptic each: The Supply Cabinet's "91-page" holds
+  (`file` reads an inner page count and printed 8); The Hand in the Water
+  [24] is dated 8 Sep, its issue's own date; The Snapshot Problem [06]
+  names v3, the version read, since v4 of 16 Nov changed its figures; The
+  Markup [03] names the spec sheet's Rev. S, and [12] the vendor's public
+  GitHub pages that list the Haven 2 parts, where a "none" had said no
+  public document did. A negative is the claim most likely to be wrong.
   The Grade, a draft whose sources are typed as tuples, is left until its
   check.
 - `src/pages/llms.txt.ts` is generated from the editions list, llmstxt.org
