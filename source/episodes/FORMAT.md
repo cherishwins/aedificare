@@ -224,7 +224,13 @@ the id is the first five words of the description. `raw` on a footage tag
   header states none (a stream dump, a cut-off download) has its frames
   counted instead, and a clip with no length by any route, or whose `-at-`
   number is past its end, is refused by name before a frame renders; the
-  same in-point on footage is a warning and the file plays from its start. A file shorter
+  same in-point on footage is a warning and the file plays from its start.
+  A long footage shot is cut into pieces from later moments of the file,
+  as far as its end; on a whole archive reel that is wherever the reel
+  ends, so name the stretch you watched with an out-point as well,
+  `first-light-at-496.9-to-504.7.mp4`: it then plays as one piece, its own
+  cuts in place, and the render stops before a frame if the shot outgrows
+  it, because what follows was never looked at. A file shorter
   than its shot repeats, and the sheet says so once it knows the shot's
   length. Shoot your own footage landscape for the wide film: a portrait
   picture there is pillarboxed on Void, not cropped. A clip's sound is

@@ -70,7 +70,7 @@ import { CHART_TYPES, findPoint, hasPoint, findSaid, rowPhrase } from './lib/cha
 import { pageFacts, facts, numbersIn, missingNumbers } from './lib/facts.mjs';
 // The shots themselves (the tag, the computed cards, the footage cut, one shot to one segment) live in
 // tools/lib/shots.mjs, so the edition films' cut lists build them the same way.
-import { FPS, CUTS, OWNER, ACID_KINDS, GRADE, shotContext, fit, parseTag, page, footageFile, hasAudio, overEnd, popEnd, pageSource, pageView, namesAuthor, ff, warnOnce, renderSegment, renderOverlay, renderPop, chartHtml } from './lib/shots.mjs';
+import { FPS, CUTS, OWNER, ACID_KINDS, GRADE, shotContext, fit, parseTag, page, footageFile, pastOutPoint, hasAudio, overEnd, popEnd, pageSource, pageView, namesAuthor, ff, warnOnce, renderSegment, renderOverlay, renderPop, chartHtml } from './lib/shots.mjs';
 // A page tag's capture is found by the name tools/capture.mjs gave it, from the tag it parsed.
 import { parsePage, shotName } from './capture.mjs';
 
@@ -376,7 +376,8 @@ function timeline() {
         if (f.inPoint >= f.len) { console.error(`episode: ${path.basename(f.file)} starts at ${f.inPoint} s but the file runs ${f.len.toFixed(1)} s`); process.exit(1); }
       }
       // A still named as a clip is a card held while its words are said, not one frame.
-      const dur = b.tag.dur || (f && !f.still ? Math.max(1 / FPS, Math.min(12, f.len - f.inPoint)) : Math.max(3, (b.tag.say || '').split(' ').length / 2.6));
+      // A clip runs to its out-point where its file names one, else to its end, twelve seconds at most.
+      const dur = b.tag.dur || (f && !f.still ? Math.max(1 / FPS, Math.min(12, (f.outPoint ?? f.len) - f.inPoint)) : Math.max(3, (b.tag.say || '').split(' ').length / 2.6));
       const t = nb.start + shift;
       for (const c of chapters) if (c.t === undefined) c.t = t;
       clips.push({ at: nb.start, t, dur, tag: b.tag, f });
@@ -431,7 +432,7 @@ function sheet(T) {
   }
   const mmss = (x) => `${Math.floor(x / 60)}:${String(Math.floor(x % 60)).padStart(2, '0')}`;
   const lines = [`# Footage for "${S.meta.title}"`, '',
-    `Name each file exactly as below (any video extension, or a still: jpg, png) and attach it to the GitHub Release \`footage-${SLUG}\` (or drop it in \`${FOOT}/\` on your own machine). To start a clip partway in, add -at-seconds: \`${want[0]?.tag.id || 'id'}-at-72.5.mp4\`.`,
+    `Name each file exactly as below (any video extension, or a still: jpg, png) and attach it to the GitHub Release \`footage-${SLUG}\` (or drop it in \`${FOOT}/\` on your own machine). To start a clip partway in, add -at-seconds: \`${want[0]?.tag.id || 'id'}-at-72.5.mp4\`; to name where the stretch you watched ends, add -to-seconds as well: \`${want[0]?.tag.id || 'id'}-at-72.5-to-80.mp4\` plays 72.5 to 80 s as one piece, its own cuts in place, and the render stops if the shot outgrows it.`,
     'Footage and gags are graded to the channel look and play silent; clips play WITH their sound and the narration waits for them.',
     'Missing files render as a slate, so you can render at any point and see what is still needed.', ''];
   for (const kind of ['clip', 'footage', 'gag']) {
@@ -442,7 +443,9 @@ function sheet(T) {
       const have = footageFile(C, tag.id);
       lines.push(`- [${have ? 'x' : ' '}] **${tag.id}**${dur ? ` · ${dur.toFixed(1)} s` : ''}${t !== null && t !== undefined ? ` · at ${mmss(t)}` : ''}`);
       lines.push(`  ${tag.desc}`);
+      const past = dur ? pastOutPoint(have, dur) : null;
       if (have && !have.still && have.inPoint >= have.len) lines.push(`  In hand, but ${path.basename(have.file)} starts at ${have.inPoint} s and the file runs ${have.len.toFixed(1)} s: lower the -at- number.`);
+      else if (past) lines.push(`  In hand, but ${past}.`);
       else if (have && !have.still && tag.kind !== 'clip' && dur && have.len - have.inPoint < dur) lines.push(`  In hand, ${(have.len - have.inPoint).toFixed(1)} s from its in-point for a ${dur.toFixed(1)} s shot, so it repeats; a longer file or an earlier -at-.`);
       if (tag.say) lines.push(`  Says: "${tag.say}"`);
       if (tag.find) lines.push(`  Find: ${tag.find}`);
@@ -567,6 +570,12 @@ async function render() {
   const work = path.join(DIR, SHORT ? 'work-short' : 'work'); fs.rmSync(work, { recursive: true, force: true }); fs.mkdirSync(work, { recursive: true });
   const t0 = Date.now();
 
+  // Footage past a named out-point was never looked at: stop here, before the first frame, not at that shot.
+  for (const s of T.shots) {
+    if (!OWNER.includes(s.tag.kind)) continue;
+    const past = pastOutPoint(footageFile(C, s.tag.id), Math.max(1, Math.round(s.end * FPS) - Math.round(s.t * FPS)) / FPS);
+    if (past) { console.error(`episode: ${past}`); process.exit(1); }
+  }
   // Brand check over every computed surface we typed; quoted words are someone else's and are checked by --online, not by the kit.
   const b = await browser();
   const { ctx, page: pg, show, shot } = await openContext(b, C.F, { frame: 'png' });

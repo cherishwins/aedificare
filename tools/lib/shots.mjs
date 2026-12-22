@@ -106,12 +106,32 @@ export function footageFile(C, id) {
   const nid = normName(id);
   const f = fs.readdirSync(C.FOOT).find((x) => /\.(mp4|mov|webm|mkv|m4v|mpe?g|ogv|avi|ts|mts|wmv|flv|gif|jpe?g|png|webp|tiff?)$/i.test(x) && [`${nid}.`, `${nid}@`, `${nid}-at-`].some((p) => normName(x).startsWith(p)));
   if (!f) return null;
-  const at = /(?:@|-at-)([\dm.]+?)\.[a-z0-9]+$/i.exec(f);
-  const inPoint = at ? (at[1].includes('m') ? (+at[1].split('m')[0] * 60 + +(at[1].split('m')[1] || 0)) : +at[1]) : 0;
+  // <id>-at-496.9-to-504.7.mp4 also names an out-point, where the stretch someone watched ends (pastOutPoint).
+  const at = /(?:@|-at-)([\dm.]+?)(?:-to-([\dm.]+?))?\.[a-z0-9]+$/i.exec(f);
+  const secs = (v) => (v.includes('m') ? +v.split('m')[0] * 60 + +(v.split('m')[1] || 0) : +v);
+  const inPoint = at ? secs(at[1]) : 0;
+  const outPoint = at && at[2] ? secs(at[2]) : undefined;
   // A still (a Library of Congress or DOE photograph, a Landsat frame) is held and panned like footage.
   const still = /\.(jpe?g|png|webp|tiff?)$/i.test(f);
   const file = path.join(C.FOOT, f);
-  return { file, inPoint, still, len: still ? 0 : probeDur(file), ...(still ? {} : probeDims(file)) };
+  return { file, inPoint, outPoint, still, len: still ? 0 : probeDur(file), ...(still ? {} : probeDims(file)) };
+}
+
+/**
+ * Why a shot of `d` seconds cannot play this file's named stretch, or null. An out-point says where the stretch
+ * someone watched ends: the shot plays it as one piece, the source's own cuts in place, and anything after it was
+ * never looked at, so a shot that outgrows it stops the render rather than show it. Without one, a long footage shot
+ * spreads its pieces to the end of the file, which on a whole archive reel is wherever the reel ends: the PJM
+ * episode's lamp (Power and the Land, reel 3, from 8:18) took its second piece from the reel's last four seconds
+ * and closed on "End of Reel 3" (2026-12-21).
+ */
+export function pastOutPoint(f, d) {
+  if (!f || f.still || f.outPoint === undefined) return null;
+  const name = path.basename(f.file);
+  if (!(f.outPoint > f.inPoint)) return `${name} ends at ${f.outPoint} s, not after its in-point, ${f.inPoint} s`;
+  if (f.len && f.outPoint > f.len + 0.5 / FPS) return `${name} ends at ${f.outPoint} s but the file runs ${f.len.toFixed(1)} s`;
+  const over = d - (f.outPoint - f.inPoint);
+  return over > 0.5 / FPS ? `${name} runs ${(f.outPoint - f.inPoint).toFixed(2)} s for a ${d.toFixed(2)} s shot, ${over.toFixed(2)} s past what was watched; choose the stretch again by eye` : null;
 }
 const probeCache = new Map();
 const probe = (file, args) => spawnSync('ffprobe', ['-v', 'error', ...args, '-of', 'default=noprint_wrappers=1', file], { encoding: 'utf8' }).stdout;
@@ -1758,8 +1778,11 @@ export async function renderSegment(C, R, s, i) {
   if (f) {
     // B-roll cuts every four beats: a footage shot longer than six beats is cut into pieces of about 3.6 s,
     // each from a later moment of the same file, panning the other way. One clip becomes a sequence.
+    const past = pastOutPoint(f, d);
+    if (past) { console.error(`episode: ${past}`); process.exit(1); }
     const look = s.tag.kind === 'gag' || s.tag.raw ? 'eq=contrast=1.05' : GRADE;
-    const n = s.tag.kind === 'footage' && d > 5.4 ? Math.round(d / 3.6) : 1;
+    // A named stretch plays whole: its source's own cuts are the sequence, and a piece from later would be unwatched.
+    const n = s.tag.kind === 'footage' && d > 5.4 && f.outPoint === undefined ? Math.round(d / 3.6) : 1;
     const len = f.len;
     // `-ss` past the end with `-stream_loop -1` wraps to the start without a word; say so. A file shorter than its
     // shot repeats, and its sub-cuts would all start at 0; say that too, and the sheet says it before the render.
@@ -1771,7 +1794,9 @@ export async function renderSegment(C, R, s, i) {
     const pieces = [];
     for (let k = 0; k < n; k++) {
       const dk = (Math.round(((k + 1) * frames) / n) - Math.round((k * frames) / n)) / FPS;
-      const spread = Math.max(0, len - f.inPoint - dk);
+      // A frame short of the end: a last piece cut to end on the file's last frame never decodes that frame, and
+      // -stream_loop fills it with a frame from elsewhere in the file, one frame of flash (found 2026-12-21).
+      const spread = Math.max(0, len - f.inPoint - dk - 1 / FPS);
       const from = f.inPoint + (n > 1 ? (spread * k) / (n - 1) : 0);
       const pan = (i + k) % 2 ? `(in_w-out_w)*t/${dk}` : `(in_w-out_w)*(1-t/${dk})`;
       const fit = tall ? `scale=-2:${H},pad=${W}:${H}:(ow-iw)/2:0:color=${VOID}` : `scale=${Math.round(W * 1.1)}:${Math.round(H * 1.1)}:force_original_aspect_ratio=increase,crop=${W}:${H}:x='${pan}':y='(in_h-out_h)/2'`;
