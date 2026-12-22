@@ -1,4 +1,5 @@
 ---
+import Source from '../components/Source.astro';
 import Base from '../layouts/Base.astro';
 import Masthead from '../components/Masthead.astro';
 import RoseField from '../components/RoseField.astro';
@@ -231,7 +232,7 @@ const graph = articleGraph(ed, { alternativeHeadline: `Printed as ${ed.print}`, 
         <p class="mono">Read in September 2026; every source that could still be found opened again and the page corrected on 18 Oct 2026. The 43.3 Mbps figure and the line on Canada's point-to-point allowance stay as printed, because The Floor answers them; the print is left as issued.</p>
       </div>
       <ol class="c-full sources">
-        {sources.map((s, i) => (<li><span class="mono-b n">{String(i + 1).padStart(2, '0')}</span><span>{s}</span></li>))}
+        {sources.map((s, i) => <Source slug="edition-03" n={i + 1} text={s} />)}
       </ol>
     </Section>
 

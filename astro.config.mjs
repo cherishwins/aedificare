@@ -14,7 +14,7 @@ const drafts = EDITIONS.filter((e) => e.draft).map((e) => e.path);
 // every page shares, a dated constant bumped by hand in the commit that makes one (a human duty, CLAUDE.md). A watch
 // page follows its film's `linked` and MARKUP, never YouTube's upload time, which came days before the film was
 // public and before the page existed (1 Nov 2026).
-const MARKUP = new Date('2026-11-01T06:51:00Z'); // the structured data held to Google's own pages (Decisions log)
+const MARKUP = new Date('2026-12-21T19:17:00Z'); // every source a link (src/components/Source.astro, 21 Dec 2026)
 const filmOf = new Map(films().map((f) => [f.slug, new Date(f.linked)]));
 const dropOf = filmDrops();
 const later = (...ds) => new Date(Math.max(...ds.filter(Boolean).map(Number)));

@@ -29,9 +29,11 @@ hold: 5.4
 - 16 | https://youtu.be/-soMNhNqEVc | never fetched | pub: Data Slayer | date: 18 Jan 2026
 
 ## The number
-<!-- The lede is covered, not read off a paragraph: The Markup's own ledger row, then the press's 15 Mbps. -->
+<!-- The lede is covered, not read off a paragraph: The Markup's own ledger row, then the press's 15 Mbps as this edition's sources list dates it.
+     21 Dec 2026: Geeky Gadgets rewrote its article and Seeed moved its price, and Morse Micro reworded its chips page, so
+     the shots of those pages became shots of this page, where the edition carries the same words with the day it read them. -->
 @ "The Markup quoted the datasheet" -0.32 | over: base      [[page: self 11 | in: #ledger | hl: 43.3 Mbps at the physical layer on an 8 MHz channel.]]
-@ "The builder had measured" | over: base | hold: 5.2        [[page: 02 | hl: up to 15 Mbps]]
+@ "The builder had measured" | over: base | hold: 5.2        [[page: self #sources | hl: covering the same video: $106.23, up to 15 Mbps]]
 @ "from a datasheet" #1                                      [[pop: DATASHEET]]
 @ "at the physical layer" #1                                 [[page: 07 | hl: Peak throughput (PHY) 43.3 Mbps]]
 @ "It had no measurement"                                    [[card: NO MEASUREMENT.]]
@@ -48,7 +50,7 @@ hold: 5.4
 @ "a printed case"                                           [[pop: PRINTED CASE]]
 @ "It did not quote"                                         [[card: NOT A FIELD.]]
 @ "Tim the builder behind"                                   [[page: self #missing | hl: Tim, Parallel, Salient Ventures LLC.]]
-@ "had already published one"                                [[page: 02 | hl: built for $106.23 instead of $20,000]]
+@ "had already published one"                                [[page: self #sources | hl: I Built a $20,000 Military Router for $106.23]]
 @ "is the first Haven"                                       [[page: 03 | hl: Haven 1 is based around:]]
 @ "HaLow chip on a fifteen-dollar"                           [[page: 06 | hl: powered by the Quectel FGH100M-H]]
 @ "two cells and a dongle"                                   [[card: TWO CELLS. NO CASE.]]
@@ -64,7 +66,7 @@ hold: 5.4
 @ "because his repository says" | hold: 7                    [[page: 04 | url: https://github.com/buildwithparallel/haven-manet-ip-mesh-radio/blob/main/docs/reference/pi5-notes.md | hl: same issue applies if using the Seeed WM-WM6108 SPI HAT on a Pi 5]]
 @ "A HAT for a"                                              [[page: self #build | hl: Mini PCIe HAT | hl: about $20]]
 @ "The card about fifteen"                                   [[page: self #build | hl: The HaLow radio, MM6108 inside. | hl: about $15]]
-@ "Seeed listed the Wio-WM6108"                              [[page: 06 | hl: $14.99]]
+@ "Seeed listed the Wio-WM6108"                              [[page: self #sources | hl: product page read 18 Oct 2026: $14.99]]
 @ "antenna on an SMA"                                        [[page: self #build | hl: Sub-gigahertz, SMA to U.FL.]]
 @ "any Meshtastic antenna will"                              [[page: 06 | hl: Operating in the 902-928 MHz frequency band]]
 @ "A Waveshare battery hat"                                  [[page: self #build | hl: Waveshare, two 21700 cells, 10,000 mAh.]]
@@ -112,10 +114,10 @@ hold: 5.4
 ## The field
 @ "Then he takes it"                                         [[card: OFF THE GRID.]]
 @ "A stretch of coast"                                       [[card: COAST. NO FIBRE.]]
-@ "A Starlink dish into"                                     [[page: 02 | hl: internet access via uplinks like Starlink]]
+@ "A Starlink dish into"                                     [[page: self #field | hl: A Starlink dish into node one]]
 @ "Node two goes for"                                        [[card: NODE TWO WALKS.]]
 @ "Far out he guesses"                                       [[page: self #field | hl: YouTube still playing, under 1 Mbps down, almost 3 up]]
-@ "in the voice-over he"                                     [[page: 02 | hl: a range of up to 2,000 feet]]
+@ "in the voice-over he"                                     [[page: self #field | hl: in the voice-over he puts the same spot at two thousand feet]]
 @ "just under a megabit"                                     [[fig: UNDER 1 MBPS | DOWN AT 2,000 FEET · ALMOST 3 UP]]
 @ "The KAUST team with" | over: base | hold: 10.54           [[page: 08 | hl: up to 814 m in single-hop | hl: 0.15 Mbps at the farthest point]]
 @ "the paper's single hop" | over: base | hold: 7.625        [[chart: bars | About half a megabit | sub: MBPS · THE PAPER'S SINGLE HOP, LINE OF SIGHT | 569 m=0.53* | 626 m=0.47 | 814 m=0.15 | src: 08]]
@@ -142,7 +144,7 @@ hold: 5.4
 
 ## What it carried
 @ "Over the link he"                                         [[card: WHAT IT EXISTS FOR.]]
-@ "ATAK the Android"                                         [[page: 02 | hl: support for tactical tools like ATAK]]
+@ "ATAK the Android"                                         [[page: self #carried | hl: ATAK, the Android situational-awareness app]]
 @ "from one node to"                                         [[chart: flow | No server between them | Node one > Node two=Multicast, no server* | src: 01]]
 @ "Mumble for push-to-talk"                                  [[page: self #carried | hl: Mumble, push to talk, low latency, through a public server.]]
 @ "at low latency"                                           [[card: LOW LATENCY.]]
@@ -161,13 +163,13 @@ hold: 5.4
 @ "for the chip The"                                         [[page: self 11 | in: #ledger | hl: 43.3 Mbps at the physical layer on an 8 MHz channel.]]
 @ "up to 30 for"                                             [[page: 15 | hl: MM8108 EKH05 SDIO 24 30]]
 @ "about 19 down on"                                         [[fig: 19 MBPS DOWN | THE BUILDER'S OWN TEST · MM8108]]
-@ "15 on his bench"                                          [[page: 02 | hl: up to 15 Mbps]]
+@ "15 on his bench"                                          [[page: self #stands | hl: 15 on his bench for the chip that came before it]]
 @ "about one down at"                                        [[page: self #field | hl: YouTube still playing, under 1 Mbps down, almost 3 up]]
 @ "The chipmaker says as" | over: base | until: "not the data rate"   [[page: 07 | hl: Peak throughput (PHY) 43.3 Mbps]]
-@ "not the data rate"                                        [[quote: 07 | "These are PHY rates, not the data rate your application will receive." | MORSE MICRO, CHIPS PAGE | hl: not the data rate your application will receive]]
+@ "not the data rate"                                        [[page: self #sources | hl: These are PHY rates, not the data rate your application will receive.]]
 @ "Its release notes of"                                     [[page: 15 | hl: 02 Sep 2026]]
 @ "MM8108 at 8 MHz" | over: base | until: "Over TCP it read"   [[page: 15 | hl: MM8108 EKH05 SDIO 24 | hl: 30 8.5 10 | hl: MM6108 EKH05 SDIO 22 22]]
-@ "a microcontroller at one"                                 [[page: 15 | hl: MM-IoT-SDK 2.13 STA | hl: Linux AP with 2.0 drivers/firmware]]
+@ "a microcontroller at one"                                 [[page: 15 | hl: MM-IoT-SDK 2.15 STA | hl: Linux AP with 2.2 drivers/firmware]]
 @ "The builder had tested"                                   [[card: HE TESTED IT TOO.]]
 @ "the internet reaching the"                                [[card: ONLY OVER HALOW.]]
 @ "The older chip gave"                                      [[quote: 16 | "on a good day is 15 up, 15 down" | DATA SLAYER | hl: 15 up, 15 down]]
@@ -182,7 +184,7 @@ hold: 5.4
 @ "The vendor had written"                                   [[page: 04 | hl: Real-world throughput is typically 40–60% of PHY rate]]
 @ "a rough real-world figure"                                [[page: 12 | hl: about 1–2 Mbps real-world throughput]]
 @ "the chipmaker had published"                              [[page: 15 | hl: MM8108 EKH05 SDIO 24 30]]
-@ "and he had filmed"                                        [[page: 02 | hl: up to 15 Mbps]]
+@ "and he had filmed"                                        [[page: self #sources | hl: up to 15 Mbps, ranges to 2,000 feet]]
 @ "One sentence about Canada"                                [[page: self 11 | hl: Point-to-point links may run higher e.i.r.p. under the same document.]]
 @ "Point-to-point links at" | over: base | until: "higher e.i.r.p. under RSS-247"   [[page: 14 | hl: For DTS operating in the band 902-928 MHz, the maximum peak conducted output power shall not exceed 1W, and the e.i.r.p. shall not exceed 4 W.]]
 @ "higher e.i.r.p. under RSS-247"                            [[page: 14 | hl: FPTP systems in the bands 2400-2483.5 MHz and 5725-5850 MHz]]

@@ -26,6 +26,7 @@
  * and every entry it offered, by job, with its verdict, tier and note), and
  * its default selection, the shortlist, is summed once at build.
  */
+import Source from '../components/Source.astro';
 import Base from '../layouts/Base.astro';
 import Masthead from '../components/Masthead.astro';
 import RoseField from '../components/RoseField.astro';
@@ -526,7 +527,7 @@ const graph = articleGraph(ed, { alternativeHeadline: `Printed as ${ed.print}`, 
         <p class="mono">01 to 22 as the map lists them, read in October 2026; 23 to 35 added by the sample audit of 1 Nov 2026</p>
       </div>
       <ol class="c-full sources">
-        {sources.map((s, i) => (<li><span class="mono-b n">{String(i + 1).padStart(2, '0')}</span><span>{s}</span></li>))}
+        {sources.map((s, i) => <Source slug="loadout" n={i + 1} text={s} />)}
       </ol>
       <div class="c-full">
         <p class="mono">Sample audit, 1 Nov 2026: fifteen claims checked against their sources; lines changed where a source said less. The token counts are the owner's own measurement of 10 Oct, as corrected the same day. The print is left as issued, with the first count.</p>

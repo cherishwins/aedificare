@@ -81,6 +81,21 @@ const pick = (text) => {
 };
 export const urlOf = (text) => pick(text)?.[1] ?? null;
 
+/**
+ * The addresses of sources whose text prints none, by page and number (src/lib/source-links.json; CLAUDE.md,
+ * Discoverability, 21 Dec 2026): a URL, or {"none": reason} for a source with no single public document. Each was
+ * found by a researcher and reopened by a skeptic; the text the page prints is unchanged.
+ */
+const LINKS = JSON.parse(fs.readFileSync('src/lib/source-links.json', 'utf8'));
+export const sourceLinks = () => LINKS;
+/** A source's address: the one its text prints, else the one recorded for it, else null. */
+export const sourceLink = (slug, n, text) => {
+  const own = urlOf(text);
+  if (own) return own;
+  const v = LINKS[slug]?.[String(n)];
+  return typeof v === 'string' ? v : null;
+};
+
 const clean = (s) => s.replace(/^[\s.,;:·]+|[\s.,;:·]+$/g, '').trim();
 const cap = (s) => (s.length > 160 ? s.slice(0, s.lastIndexOf(' ', 157)) + '…' : s);
 
@@ -126,10 +141,10 @@ export const nameOf = (text) => {
 };
 
 /** A page's sources list as CreativeWorks: one per source that prints its own document's address, in the list's order. */
-export const citations = (sources = []) =>
+export const citations = (sources = [], slug) =>
   sources
     .map((s) => (Array.isArray(s) ? s.slice(1).join('. ') : String(s)))
-    .map((text) => ({ text, url: urlOf(text) }))
+    .map((text, i) => ({ text, url: slug ? sourceLink(slug, i + 1, text) : urlOf(text) }))
     .filter((s) => s.url)
     .map((s) => ({ '@type': 'CreativeWork', name: nameOf(s.text), url: s.url }));
 
@@ -182,7 +197,7 @@ export const articleGraph = (e, { alternativeHeadline, sources } = {}) => {
   };
   // The film, by reference only: its VideoObject lives on the watch page, whose main content it is.
   if (!e.draft && film(e.slug)) article.video = { '@id': `${abs(watchPath(e))}#video` };
-  const cited = citations(sources);
+  const cited = citations(sources, e.slug);
   if (cited.length) article.citation = cited;
   if (e.amends) article.isBasedOn = abs(edition(e.amends).path);
   if (e.series) article.isPartOf = { '@type': 'CreativeWorkSeries', name: SERIES[e.series] };

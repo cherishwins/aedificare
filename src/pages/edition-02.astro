@@ -9,6 +9,7 @@
  * and on what the community recovered say what those sources show. A cell no
  * source gives reads n/a; nothing on the page says "check".
  */
+import Source from '../components/Source.astro';
 import Base from '../layouts/Base.astro';
 import Masthead from '../components/Masthead.astro';
 import RoseField from '../components/RoseField.astro';
@@ -286,7 +287,7 @@ const graph = articleGraph(ed, { sources });
         <h2 class="c-wide display head" id="hsrc">Sources</h2>
         <p class="c-full mono">Read on 17 and 18 October 2026</p>
         <ol class="c-full sources">
-          {sources.map((s, i) => (<li><span class="mono-b n">{String(i + 1).padStart(2, '0')}</span><span>{s}</span></li>))}
+          {sources.map((s, i) => <Source slug="edition-02" n={i + 1} text={s} />)}
         </ol>
       </div>
     </section>

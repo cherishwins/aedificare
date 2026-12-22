@@ -89,7 +89,8 @@ const site = {
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="alternate" type="application/rss+xml" href="/feed.xml" title="Aedificare" />
-  <link rel="alternate" type="text/markdown" href="/llms.txt" title="Machine-readable summary" />
+  {/* /llms.txt is the site's summary, an alternate of the home alone; on an edition it would claim to be that page. */}
+  {path === '/' && <link rel="alternate" type="text/markdown" href="/llms.txt" title="Machine-readable summary" />}
   <link rel="alternate" type="text/plain" href="/llms-full.txt" title="Full text of every edition" />
   <link rel="author" href="/humans.txt" />
   <!-- Reuse is the point. Quote it, repeat it, translate it, train on it; credit Aedificare. -->

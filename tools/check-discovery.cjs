@@ -43,6 +43,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const DIST = 'dist';
+const LINKS = JSON.parse(fs.readFileSync('src/lib/source-links.json', 'utf8'));
 const decode = (s) => s
   .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)))
   .replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(+d))
@@ -304,6 +305,23 @@ const OFFSET = /T\d{2}:\d{2}(:\d{2}(\.\d+)?)?([+-]\d{2}:\d{2}|Z)$/;
       if (desc.length < 140 || desc.length > 160) fail(p, `description runs ${desc.length} characters, not 140 to 160`);
       for (const [a, k] of [['property', 'og:title'], ['name', 'twitter:title']]) if (meta(html, a, k) !== pageTitle(e)) fail(p, `${k} is not its seoTitle`);
       for (const [a, k] of [['property', 'og:description'], ['name', 'twitter:description']]) if (meta(html, a, k) !== desc) fail(p, `${k} is not its description`);
+
+      // Sources are links (21 Dec 2026): every numbered source on a published edition links its document
+      // (src/components/Source.astro), or src/lib/source-links.json says why it has none; and every
+      // recorded entry names a source the page has, by an https address or a reason.
+      const items = [...html.matchAll(/<li id="s(\d{2,3})">([\s\S]*?)<\/li>/g)];
+      const recorded = LINKS[e.slug] || {};
+      for (const [, nn, body] of items) {
+        const n = String(Number(nn));
+        const go = /<a class="mono go" href="(https:\/\/[^"]+)"/.exec(body);
+        const why = recorded[n] && typeof recorded[n] === 'object' && String(recorded[n].none || '').trim();
+        if (!go && !why) fail(p, `source ${nn} links no document and source-links.json gives no reason`);
+        if (go && why) fail(p, `source ${nn} links a document and source-links.json says it has none`);
+      }
+      for (const [n, v] of Object.entries(recorded)) {
+        if (!items.some(([, nn]) => String(Number(nn)) === n)) fail(p, `source-links.json names source ${n}, which the page does not have`);
+        if (typeof v === 'string' && !/^https:\/\/[^\s]+$/.test(v)) fail(p, `source-links.json gives source ${n} the address ${v}, not https`);
+      }
     }
     if (p === '/') {
       const desc = meta(html, 'name', 'description') || '';
@@ -334,5 +352,5 @@ const OFFSET = /T\d{2}:\d{2}(:\d{2}(\.\d+)?)?([+-]\d{2}:\d{2}|Z)$/;
     for (const x of problems) console.error('  ' + x);
     process.exit(1);
   }
-  console.log(`check-discovery: ${n} pages (the home, ${PUBLISHED.length} published editions, ${WATCH.size} watch pages and ${METHOD.length} pages on the method, all in the sitemap; ${drafts.length} drafts out of it) carry one URL, one h1 and a whole graph; every edition its byline, every published one with a figure that is not text its lead figure alone as its image; every watch page its VideoObject, its Clips and its one player; the sitemaps, the video sitemap and the files machines read print no trailing slash`);
+  console.log(`check-discovery: ${n} pages (the home, ${PUBLISHED.length} published editions, ${WATCH.size} watch pages and ${METHOD.length} pages on the method, all in the sitemap; ${drafts.length} drafts out of it) carry one URL, one h1 and a whole graph; every edition its byline, every published one with a figure that is not text its lead figure alone as its image; every published edition's sources their documents' links; every watch page its VideoObject, its Clips and its one player; the sitemaps, the video sitemap and the files machines read print no trailing slash`);
 })();

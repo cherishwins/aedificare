@@ -131,6 +131,11 @@ jobs:
           touch "$RUNNER_TEMP/mark"
           # A failed capture (words not on the page) fails the check next, with its reason.
           node tools/capture.mjs "$SLUG" "${args[@]}" || echo "::warning::a capture failed; the check names it"
+          # What a failed capture saw, from its record (no picture): the answer, the title and where it landed,
+          # so a page that changed is told apart from a page that walled the runner off.
+          while IFS= read -r j; do
+            jq -r 'select(.ok != true) | "capture record \(input_filename | split("/") | last): HTTP \(.status // "-") title \(.title // "-" | tostring | .[0:80]) at \(.finalUrl // .url // "-") \(if .refused then "REFUSED " + (.refusal // "") else "" end)\(.error // "")"' "$j" || true
+          done < <(find "$dir/pages" -name '*.json' -newer "$RUNNER_TEMP/mark")
           if ! gh release view "pages-$SLUG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             gh release create "pages-$SLUG" -R "$GITHUB_REPOSITORY" --title "Pages for $SLUG" --latest=false \
               --notes "The source pages the re-cut of /$SLUG shows, as tools/capture.mjs shot them: a PNG and its record per shot."

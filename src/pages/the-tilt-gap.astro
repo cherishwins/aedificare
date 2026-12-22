@@ -1,4 +1,5 @@
 ---
+import Source from '../components/Source.astro';
 import Base from '../layouts/Base.astro';
 import Masthead from '../components/Masthead.astro';
 import RoseField from '../components/RoseField.astro';
@@ -472,7 +473,7 @@ const graph = articleGraph(ed, { alternativeHeadline: `Printed as ${ed.print}`, 
         <p class="mono">Read in September and October 2026</p>
       </div>
       <ol class="c-full sources">
-        {sources.map((s, i) => (<li><span class="mono-b n">{String(i + 1).padStart(2, '0')}</span><span>{s}</span></li>))}
+        {sources.map((s, i) => <Source slug="the-tilt-gap" n={i + 1} text={s} />)}
       </ol>
       <div class="c-a prose">
         <p>Several 2026 figures rest on single sources or anonymous-source reporting, the Situational Awareness numbers in particular; they are reported, not established. The May 2026 BIPA complaints are filed, not decided. All unit economics are modelled assumptions. None of this is legal advice. <span class="mark" aria-label={MARK.I}>I</span></p>
