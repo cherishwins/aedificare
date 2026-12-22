@@ -587,8 +587,7 @@ for a shortlist for bios and cards, which is a separate deliverable.
   with no patched release, and `npm audit`'s only fix was astro 2; that
   release, 4.3.0, shipped and the entry was removed on 2026-10-06, the day
   a new source-map-js advisory turned CI red and `npm audit fix` took both
-  to patched versions, so the allowlist is empty and stays the place a
-  future exemption goes; on 2026-10-21 three advisories in the
+  to patched versions, so the allowlist was empty until 22 Dec 2026, below; on 2026-10-21 three advisories in the
   `launch-editor` that vite 8.3.0 bundles, one high, turned CI red the same
   way, and `npm audit fix` took vite to 8.3.4 with its rolldown, postcss and
   nanoid, the lockfile alone; on 2026-10-26 four more turned it red, two
@@ -604,7 +603,11 @@ for a shortlist for bios and cards, which is a separate deliverable.
   8.4.4, the lockfile alone; every page's text came out identical, the only
   change in the built HTML the minifier's packing of the same client script,
   1,828 B to 1,810, and four moderate advisories remain that only a breaking
-  upgrade clears, which the gate does not fail on),
+  upgrade clears, which the gate does not fail on; on 2026-12-22 six more
+  landed on `domutils`, two high, fixed only in 4.1, which svgo 4.1.0's
+  css-select 6 excludes, npm's only offer being astro 5.15.9, so they are
+  allowlisted until 2027-01-21: astro loads svgo only for its SVG
+  optimizer, which this site does not turn on, so the code never runs),
   `check-contents.cjs` (every contents entry in
   `src/lib/editions.mjs` must exist as an id and a heading in the built
   edition page, and every published page's meta description must run 100
