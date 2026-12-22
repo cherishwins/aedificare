@@ -2,6 +2,8 @@
 title: The $1 ChatGPT Deal Ends. Federal Agencies Now Pay by the Token
 slug: short-onegov
 date: 2026-09-30
+read: 2026-09-26
+ours: 0 (GSA says no platform fee; the zero is how a chart draws none)
 speed: 1.05
 short: The dollar
 hook: For one dollar, a federal agency got a year of ChatGPT Enterprise. GSA lists the offer as expiring on 30 September 2026; from 1 October, agencies pay per token at 50% off, with no platform fee.

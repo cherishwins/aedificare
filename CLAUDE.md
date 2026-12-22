@@ -1255,10 +1255,9 @@ for a shortlist for bios and cards, which is a separate deliverable.
   knows what the film will show before it renders. The description is
   unchanged: the sources list already carries the page's publisher,
   title, date and URL, and whether it should also name the page's
-  author, as a re-cut's does, is open. `episode.yml` has no capture step
-  yet, so a page tag renders only where someone has run
-  `tools/capture.mjs` on the script first (locally, or a step to add
-  that files the pages as `recut.yml` does). Tried on a scratch script
+  author, as a re-cut's does, is open. `episode.yml` shoots the pages
+  since 22 Dec 2026 and files them on the Release `pages-ep-<slug>`, as
+  `recut.yml` does (`episode.mjs pages` names what is not filed). Tried on a scratch script
   with one page tag on a Wikipedia article (its robots.txt allows the
   agent; four pictures painted out) and two pops: `check` named the
   missing capture, then passed with the two warnings above; built and
@@ -1283,6 +1282,28 @@ for a shortlist for bios and cards, which is a separate deliverable.
   scratch script against The Floor's built page. The review's aside, not
   this code: on the Wikipedia capture `pageCrop` kept the next heading
   below the words, which Wikipedia wraps in a `div.mw-heading`.
+  **A script is held to its sources, and to the calendar** (22 Dec
+  2026). The PJM film, filed that morning, called July's auction the
+  latest and told a September bid window as still to come; PJM posted the
+  next auction's results the same evening, and nothing here would have
+  said so. `check --online` had asked only that a number carry a mark, and
+  a quote be on its page. Now `tools/lib/sources.mjs` opens every source,
+  PDFs through `pdftotext` (most primaries are PDFs, and a quote on one
+  could never have passed), and a number spoken or shown that is on none
+  of the sources marked beside it fails with its line, at the precision
+  the script gives it; our own arithmetic is declared in `ours:` with how
+  it was made. `read:` is the day the sources were opened: 21 days on it
+  warns, on an uploading run it fails, and a timeline date that has come
+  since fails at any age. A source that answers with something else is
+  "not the document", a warning, where PR Newswire's one odd 200 had read
+  as an invented quote. Tried on seven planted faults (a digit swapped in
+  speech, on a chart and in dollars and cents, a wrong total, a word in a
+  quote, an old reading, a passed date), each named; over the five other
+  scripts it named only the sums they already called ours and one passed
+  date in softbank-975, which now fails until that script is read again.
+  It cannot see a true number put to the wrong use, so a skeptic still
+  reads the script. `tools/test-sources.mjs` holds the number forms in
+  `verify.yml`.
   **`tools/capture.mjs` shoots the pages a film shows** (2026-10-20), the
   capture half of the `page` shot: a cited source in Chromium, 1440 CSS px
   wide at twice the pixel density, under the honest agent
@@ -1338,6 +1359,18 @@ for a shortlist for bios and cards, which is a separate deliverable.
   them), because that PNG is what the film is cut from and what
   `recut.yml` files on a public release: no copy of a third-party
   photograph exists to publish (review, 20 Oct; spec 2.3, row 5).
+  **A PDF is a page too** (22 Dec 2026): Chromium downloads one rather than
+  drawing it, so the shot was refused, and the documents a film leans on
+  hardest (an auction report, a regulator's order) were the ones it could
+  not show. The URL is now asked for once more under the same rules, and
+  `tools/lib/pdf.mjs` finds the first page carrying every `hl:`, draws it
+  with poppler at the capture's own size and writes the record a web page
+  gets, so the crop, the highlighter and the label work unchanged; the
+  label names the page as the file counts it ("PDF p. 20", where the
+  report prints 17). Pictures are painted out as on a web page, those under
+  32 px left (one on FERC's order was a speck beside the quoted line).
+  poppler names no rules or tinted cells, so a table is cropped by its
+  text; a scan with no text fails and is quoted on a card.
   Given an episode's script instead of an edition's slug (26 Oct 2026),
   it reads the script's `# Sources` lines for the URLs (a source is
   `s3`, not a number), shoots every `[[page: ...]]` tag in it (or the

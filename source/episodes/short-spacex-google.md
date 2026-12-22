@@ -2,6 +2,7 @@
 title: Google Will Pay SpaceX $920 Million a Month for GPUs
 slug: short-spacex-google
 date: 2026-10-01
+read: 2026-09-26
 speed: 1.05
 short: A month of GPUs
 hook: Google has agreed to pay SpaceX 920 million dollars a month from October 2026 for access to about 110,000 Nvidia GPUs, under an agreement SpaceX disclosed in an SEC filing on 5 June 2026. In the whole second quarter, SpaceX's rocket business brought in 962 million dollars.

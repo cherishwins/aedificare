@@ -2,6 +2,8 @@
 title: A Bitcoin Miner Borrowed $2.276 Billion to Build Meta a Data Centre
 slug: cleanspark-meta
 date: 2026-10-15
+read: 2026-09-26
+ours: 2.08 (175 MW at $11.9M) | 179.2 (7.875% of $2,276.0M) | 168 (23 + 39 + 48 + 58) | 0.168 (the same, in billions) | 440 (60.80 billion over the quarter's revenue)
 speed: 1.05
 short: Cold open, The ladder
 hook: CleanSpark, a bitcoin miner that took in 138.0 million dollars last quarter, sold 2.276 billion dollars of 7.875% notes to build a data centre in Georgia for a Meta subsidiary. Meta guarantees the rent. The indenture calls it a limited parent guarantee.

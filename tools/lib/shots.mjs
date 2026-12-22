@@ -1427,7 +1427,8 @@ export function pageSource(C, rec, tagBy = null) {
   const date = ed ? ed.dateLabel : gDate || dayLabel(rec.published) || `read ${dayLabel(rec.readAt)}`;
   const author = ed ? null : cleanAuthor(rec.author);
   const by = ed ? null : given.by || tagBy || (author && !namesAuthor(pub, author) ? author : null);
-  return { n, pub, date, by, author, own: ed ? ed.title : null };
+  // A document's page goes with its date, as the file counts it (a report's own numbering starts later): "22 Dec 2026, PDF p. 20".
+  return { n, pub, date: rec.pdf ? `${date}, PDF p. ${rec.pdf.page}` : date, by, author, own: ed ? ed.title : null };
 }
 /** A page shot's source as its label sets it: "[02] Julian Horsey, Geeky Gadgets". */
 const pageCredit = (ps) => `${ps.n ? `[${ps.n}] ` : ''}${ps.by ? `${ps.by}, ` : ''}${ps.pub}`;
