@@ -51,10 +51,10 @@ Last written: 22 Dec 2026.
 
 ## The builder's next moves, in order
 
-1. After the corrections merge: delete the stale self captures of The Floor
-   and The Markup from the release `pages-the-floor` (their pages changed),
-   then dispatch `recut.yml slug=the-floor`, which shoots them again, and
-   look at the new inserts before telling the owner it is ready.
+1. Dispatch `recut.yml slug=the-floor` on `main`. It now shoots again
+   every self capture whose page changed (all 42, since the source links),
+   so nothing needs deleting first (a session may not delete release
+   assets). Look at the new inserts before telling the owner it is ready.
 2. On "go": apply the channel settings, read them back.
 3. The Grade's sources (a draft, typed as tuples) get links with its check.
 4. Once Analytics is on: the retention curves pick which film to fix

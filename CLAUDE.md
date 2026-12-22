@@ -1662,7 +1662,9 @@ for a shortlist for bios and cards, which is a separate deliverable.
   captures only in an artifact or the cache, which expire and would make
   a later re-cut shoot the pages again and show something nobody
   checked, and over filing only the records, which would do the same;
-  our own pages are filed whole. No secret reaches
+  our own pages are filed whole, and one whose page has changed since
+  its capture (its record's sha256 against the page this run builds) is
+  shot again and filed over the old one (22 Dec 2026). No secret reaches
   it, it never runs `film.yml` or `tools/generate-film.mjs`, and nothing
   in it can speak, so it cannot spend a credit.
 - `.github/workflows/episode.yml`: manual dispatch, `slug` input. Checks
