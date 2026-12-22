@@ -119,6 +119,21 @@ jobs:
               gh release download "$rel-$SLUG" -R "$GITHUB_REPOSITORY" -D "$dir/$rel" --clobber
             fi
           done
+          # A capture of our own page whose page has changed since (its record's sha256 against the page as built
+          # in this run) is shot again: it is left out here, so the next step names it, captures it and files it
+          # over the old one. Found 22 Dec 2026, when every source became a link and The Floor's self shots went stale.
+          for j in "$dir"/pages/self-*.json; do
+            [ -e "$j" ] || continue
+            page=$(jq -r 'select(.self == true) | .page // empty' "$j")
+            want=$(jq -r '.built.sha256 // empty' "$j")
+            [ -n "$page" ] && [ -n "$want" ] || continue
+            f="dist/$page/index.html"
+            [ -f "$f" ] || continue
+            if [ "$(sha256sum "$f" | cut -d' ' -f1)" != "$want" ]; then
+              echo "our page $page changed since $(basename "$j" .json) was captured; it is shot again"
+              rm -f "$j" "${j%.json}.png"
+            fi
+          done
 
       - name: Capture what is not filed
         run: |
