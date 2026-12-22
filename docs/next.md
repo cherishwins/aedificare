@@ -19,10 +19,12 @@ Last written: 22 Dec 2026.
   22 Dec. The four accounts the owner attached on 22 Dec (kjfamily, Panda,
   of8, Cherish/Jpanda) hold no Aedificare project.
 - **Channel**: 10 films linked, all public, few views.
-- **The Floor's re-cut**: filed 21 Dec on `film-the-floor`; the cut list
-  now drops two pops that stood over page shots and dates Morse Micro's
-  label to its 11 Dec revision. Needs `recut.yml` again (below). Nothing on
-  YouTube.
+- **The Floor's re-cut is ready to watch** on the release `film-the-floor`
+  (`recut.yml` run 51050887519, 22 Dec, on `main` f2c15b92): 146 inserts in
+  the film, 12 in the Short, the two pops gone, Morse Micro's label dated
+  11 Dec, the 42 self captures shot again with their source links. Every
+  insert looked at on contact sheets, two full size; nothing regressed
+  against the review of 21 Dec. Nothing on YouTube.
 - **The PJM episode is rendered and filed** on the release
   `film-ep-pjm-data-centres` (run 51043909919, 22 Dec): 5:44 in the
   channel's voice (509 credits), nine of its twelve footage shots fetched
@@ -36,8 +38,9 @@ Last written: 22 Dec 2026.
 ## Waiting on the owner (shortest first)
 
 1. **"Go" on the channel settings** (type "go"; no clicks).
-2. **Whether The Floor's re-cut replaces the public film**, once the
-   builder says the new cut is filed.
+2. **Whether The Floor's re-cut replaces the public film**: watch it on
+   the release `film-the-floor`, then say "replace" (it goes up private
+   beside the old one, which stays public until you publish the new).
 3. **Enable the YouTube Analytics API**: one button (`docs/asks.md` 1).
 4. **Bing Webmaster Tools** import from Search Console (`docs/asks.md` 3b).
 5. **GitHub repo About → Website** (`docs/asks.md` 3c).
@@ -51,10 +54,8 @@ Last written: 22 Dec 2026.
 
 ## The builder's next moves, in order
 
-1. Dispatch `recut.yml slug=the-floor` on `main`. It now shoots again
-   every self capture whose page changed (all 42, since the source links),
-   so nothing needs deleting first (a session may not delete release
-   assets). Look at the new inserts before telling the owner it is ready.
+1. On "replace": `youtube.yml` with `upload --replace the-floor`, private,
+   then relink once the owner publishes it.
 2. On "go": apply the channel settings, read them back.
 3. The Grade's sources (a draft, typed as tuples) get links with its check.
 4. Once Analytics is on: the retention curves pick which film to fix
