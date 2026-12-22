@@ -24,8 +24,10 @@ import { SITE } from '../../src/config.mjs';
 // A declared agent naming the site: SEC.gov refuses anonymous scripts (fair-access policy) and accepts this.
 export const AGENT = `Mozilla/5.0 (compatible; Aedificare episode check; +${SITE.origin})`;
 const ENT = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', rsquo: '’', lsquo: '‘', rdquo: '”', ldquo: '“', ndash: '–', mdash: '—' };
+/** A character by its number, or a space for a number that names none: a page's typo is not this check's crash. */
+export const point = (n) => (n >= 0 && n <= 0x10ffff ? String.fromCodePoint(n) : ' ');
 const plain = (h) => h.replace(/<(script|style|template|svg)\b[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]+>/g, ' ')
-  .replace(/&(#x?[0-9a-f]+|[a-z]+);/gi, (m, e) => (e[0] === '#' ? String.fromCodePoint(e[1].toLowerCase() === 'x' ? parseInt(e.slice(2), 16) : +e.slice(1)) : ENT[e.toLowerCase()] ?? ' ')).replace(/\s+/g, ' ');
+  .replace(/&(#x?[0-9a-f]+|[a-z]+);/gi, (m, e) => (e[0] === '#' ? point(e[1].toLowerCase() === 'x' ? parseInt(e.slice(2), 16) : +e.slice(1)) : ENT[e.toLowerCase()] ?? ' ')).replace(/\s+/g, ' ');
 
 /** A PDF's text, or null where nothing here can read one. */
 function pdfText(buf) {

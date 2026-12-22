@@ -19,13 +19,14 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { spawnSync } from 'node:child_process';
 
+const point = (n) => (n >= 0 && n <= 0x10ffff ? String.fromCodePoint(n) : ' ');
 const run = (cmd, args) => {
   const r = spawnSync(cmd, args, { maxBuffer: 1 << 29 });
   if (r.error) throw new Error(`${cmd} is not here (poppler-utils): ${r.error.code}`);
   if (r.status !== 0) throw new Error(`${cmd}: ${String(r.stderr).trim().split('\n').pop().slice(0, 160)}`);
   return r.stdout;
 };
-const decode = (s) => s.replace(/&(#\d+|#x[0-9a-f]+|amp|lt|gt|quot|apos);/gi, (_, e) => (e[0] === '#' ? String.fromCodePoint(/^#x/i.test(e) ? parseInt(e.slice(2), 16) : +e.slice(1)) : { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'" }[e.toLowerCase()]));
+const decode = (s) => s.replace(/&(#\d+|#x[0-9a-f]+|amp|lt|gt|quot|apos);/gi, (_, e) => (e[0] === '#' ? point(/^#x/i.test(e) ? parseInt(e.slice(2), 16) : +e.slice(1)) : { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'" }[e.toLowerCase()]));
 const key = (w) => w.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '');
 const r1 = (v) => +v.toFixed(1);
 const box = (at) => { const g = (k) => +new RegExp(`${k}="([-\\d.]+)"`).exec(at)[1]; return { x0: g('xMin'), y0: g('yMin'), x1: g('xMax'), y1: g('yMax') }; };

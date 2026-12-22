@@ -862,6 +862,8 @@ async function document(ctx, rec, out, shot, refuse, polite, t0) {
   await polite();
   const res = await ctx.request.get(shot.url, { headers: { 'user-agent': UA }, timeout: 90000, failOnStatusCode: false, maxRedirects: 5 });
   Object.assign(rec, { finalUrl: res.url(), status: res.status(), contentType: res.headers()['content-type'] || null });
+  // The gate refuses such a host on every hop; the address it ended on is asked about again all the same.
+  if (neverFetched(res.url())) return refuse('policy', `the document's address leads to ${new URL(res.url()).hostname}`);
   if (!res.ok()) return refuse('wall', `HTTP ${res.status()}`, [`HTTP ${res.status()}`]);
   const body = await res.body();
   if (body.subarray(0, 5).toString() !== '%PDF-') return refuse('download', `the URL starts a download that is not a PDF (${rec.contentType || 'no type'})`);
