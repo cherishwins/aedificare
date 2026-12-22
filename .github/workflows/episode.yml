@@ -179,7 +179,7 @@ jobs:
           s=$?
           if [ "$s" -eq 75 ]; then
             echo "quota=true" >> "$GITHUB_OUTPUT"
-            echo "::warning::the voice's quota ran out (ElevenLabs: the month's credits; Gemini: the day's requests); the narration so far is cached and a rerun after the reset continues"
+            echo "::warning::NOTHING WAS FILED: the voice's quota ran out (ElevenLabs: the month's credits; Gemini: the day's requests), so the release still holds whatever an earlier run filed; the narration so far is cached and a rerun after the reset continues"
             exit 0
           fi
           exit "$s"

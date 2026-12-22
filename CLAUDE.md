@@ -163,7 +163,8 @@ that is a reference, not documentation.
    back to Kokoro. It speaks through
    `tools/narrate_eleven.py` (`NARRATOR=eleven:sacfsNbCahgH0qw7PIO8`) on
    eleven_v4_turbo, which costs about 0.2 credits a character (105 for
-   525, read twice), so the seven films are about 15,000 credits. The
+   525, read twice; 0.11 on 21 Dec 2026, 509 for 4,616), so the seven
+   films are about 15,000 credits. The
    Gemini engine stays in the repo, retired, because it works and
    because a voice is cheap to keep and expensive to rebuild.
 7. **The films get a voice of their own** (owner, 2026-09-24, later:

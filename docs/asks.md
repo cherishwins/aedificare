@@ -7,9 +7,23 @@ exact clicks, and asks for access to be taken away as readily as given.
 Every session reads this file with CLAUDE.md; an ask that is done or
 dropped leaves the list in the same commit, with one line under Done.
 
-Newest first within each group. Last read: 21 Dec 2026.
+Newest first within each group. Last read: 22 Dec 2026.
 
 ## Blocking
+
+0a. **Voice credits, for the PJM film** (22 Dec 2026). The ElevenLabs
+   account behind the repository secret `PLUTO` (pay as you go, 10,000
+   credits) had used 9,949 on 22 Dec; the film needs about 630 more, at the
+   0.11 a character the last render cost. Either top that account up
+   (elevenlabs.io, signed in to it, Subscription), or wait for its reset,
+   about 7 Jan. Between 21 Dec 19:00 and 22 Dec 11:21 UTC it lost 1,419
+   credits that no run in this repository spent, so something else uses
+   that account; its usage page says what. The longer fix: the Creator
+   account connected to Claude has about 109,000 credits left this month,
+   but not the channel's voice (searched, 22 Dec). Moving the pipeline
+   there needs the voice "aedificare-husky-american" shared to it, which
+   nobody has checked ElevenLabs allows, and a key from it stored as
+   `PLUTO`.
 
 0. **"Go" on the channel settings** (`docs/channel-settings.md`; the dry
    run of 21 Dec is clean): keywords, default language and four public

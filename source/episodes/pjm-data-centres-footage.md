@@ -20,7 +20,7 @@ burned-in text:
 | `rack-walk` 90.2 to 104.2, `server-aisle` 163.7 to 172.9 | NASA Ames b-roll, 21 Aug 2019, https://images.nasa.gov/details/ARC-20190821-AAV3214-ModularSupercomputer-BRollResource-NASAWeb | a man walks an aisle of racks; a technician lifts a board out. A supercomputer: never call it a data centre |
 | `blackout-before`, `blackout-after` | NASA Earth Observatory, https://science.nasa.gov/earth/earth-observatory/blackout-leaves-american-cities-in-the-dark-3719/ , Chris Elvidge, US Air Force | the August 2003 blackout from orbit, one registered crop. The page's editor's note doubts the two images' exact dates, so say the month only |
 | `white-house` | Carol M. Highsmith, Library of Congress, https://www.loc.gov/item/2011632156/ , no known restrictions | the White House at dusk |
-| `saturn-v-climb` 20.5 to 25.6 | the Saturn V montage below, a later stretch | the tower's arm falling away, then the rocket in the sky; it whites out from 25.7 |
+| `saturn-v-climb` 19.35 to 26.35 | the Saturn V montage below, a later stretch | the tower's arm falling away, then the rocket in the sky; the camera cuts in at 19.27 and a white flash starts at 26.43 |
 | `generator` 694.3 to 704.3 | "The Columbia", as the next row | a generator's shaft turning as the camera climbs it, then the machine from above; one cut at 700.2 |
 | `ironworkers` 573.3 to 581.0 | "The Columbia" (1949, Bonneville Power Administration, US Department of the Interior), https://archive.org/details/TheColumbiaRiver , Public Domain Mark | ironworkers on a beam over the Grand Coulee works; one cut at 576.48 |
 

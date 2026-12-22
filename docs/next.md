@@ -32,15 +32,20 @@ Last written: 22 Dec 2026.
   around December's (`source/episodes/pjm-data-centres.md`), every number
   held to its source by the check, two skeptics' findings applied, every
   shot fetched from public archives (no clips needed from the owner).
-  Dry-rendered whole with a silent voice before a credit was spent.
+  **It has no voice yet**: the pipeline's ElevenLabs account had 51
+  credits left and the narration needs about 670 (`episode.yml` run
+  51198645239, 22 Dec, stopped after 1 of 20 blocks, kept in the cache).
+  **The release `film-ep-pjm-data-centres` still holds the morning's
+  outdated film: do not upload it.** A green episode run is not a filed
+  film; read the release's asset times.
 - **The three titles are scored before publishing** for the first time
   (`research/narrative-survival/titles-2026-12-22.csv`: A is title, B
   title2, C title3); add the video id and later the views.
 
 ## Waiting on the owner (shortest first)
 
-1. **Watch the PJM film** on the release `film-ep-pjm-data-centres`, then
-   say "upload PJM": it is news, so sooner is better.
+1. **Voice credits for the PJM film** (`docs/asks.md` 0a). It is news, so
+   sooner is better; without them it waits for the reset, about 7 Jan.
 2. **"Go" on the channel settings** (type "go"; no clicks).
 3. **Whether The Floor's re-cut replaces the public film**: watch it on
    the release `film-the-floor`, then say "replace" (it goes up private
@@ -59,7 +64,9 @@ Last written: 22 Dec 2026.
 3. The Grade's sources (a draft, typed as tuples) get links with its check.
 4. Once Analytics is on: the retention curves pick which film to fix
    first. Then the Countersign pilot.
-5. **On "upload PJM"**: first read again the three things the script's own
+5. **When there are credits**: `episode.yml` with `slug=pjm-data-centres`
+   and `upload=no`, look at the film and the Short, and send them to the
+   owner. **On "upload PJM"** after that: first read again the three things the script's own
    comment lists (FERC's ruling in ER27-454, the monitor's rerun of
    December, the board's answer to the states), then `episode.yml` with
    `slug=pjm-data-centres` and `upload=film`, which stages film and Short
