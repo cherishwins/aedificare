@@ -74,9 +74,14 @@ Newest first within each group. Last read: 21 Dec 2026.
 
 ## Access the builder does not need
 
-Named here so it can be taken away: none yet. After the Vercel cleanup,
-the connector's Cherish at Central Park and Jpanda teams can be dropped
-from this repository's sessions unless work there is planned.
+- **The four Vercel accounts attached on 22 Dec 2026** (labelled kjfamily,
+  fitforgov (team Panda), waterworth (team of8) and cherish (teams Cherish
+  at Central Park and Jpanda)). None holds an Aedificare project: the site
+  is on the "solidarity" team, which the original Vercel connector reaches.
+  Keep any the owner wants for other work; for this repository they are
+  reach without a use, and each can buy domains or delete projects. To
+  remove one: claude.ai → Settings → Connectors → the Vercel entry with
+  that label → Disconnect.
 
 ## Done
 

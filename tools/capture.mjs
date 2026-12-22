@@ -672,7 +672,9 @@ export function sourcesOf(ed) {
   const f = distPage(ed);
   if (!fs.existsSync(f)) return null;
   const ol = /<ol[^>]*class="[^"]*\bsources\b[^"]*"[^>]*>([\s\S]*?)<\/ol>/.exec(fs.readFileSync(f, 'utf8'));
-  return ol ? [...ol[1].matchAll(/<li>([\s\S]*?)<\/li>/g)].map((m) => decode(m[1].replace(/^\s*<span class="[^"]*\bn\b[^"]*">[^<]*<\/span>/, ''))) : [];
+  // Each item is src/components/Source.astro: <li id="s01">, its number, its text, and the link to its document, which
+  // is not the source's text and is left out.
+  return ol ? [...ol[1].matchAll(/<li\b[^>]*>([\s\S]*?)<\/li>/g)].map((m) => decode(m[1].replace(/^\s*<span class="[^"]*\bn\b[^"]*">[^<]*<\/span>/, '').replace(/<a class="mono go"[^>]*>[\s\S]*?<\/a>/g, ''))) : [];
 }
 /** Our own source cites one of our pages as "<Title>, <date>, this site ...". */
 const ownEdition = (text) => (/\bthis site\b/.test(text) ? EDITIONS.find((e) => text.startsWith(`${e.title}, ${e.dateLabel}`)) : null) || null;

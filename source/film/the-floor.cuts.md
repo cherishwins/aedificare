@@ -25,7 +25,7 @@ hold: 5.4
 - 12 | https://buildwithparallel.com/blogs/news/how-far-can-reticulum-actually-go | read 2026-10-20 | pub: Parallel | date: 12 Apr 2026
 - 13 | https://www.cisco.com/c/en/us/products/collateral/wireless/catalyst-9100ax-access-points/wpa3-dep-guide-og.html | read 2026-10-20 | pub: Cisco, WPA3 Deployment Guide | date: 6 Oct 2025
 - 14 | https://ised-isde.canada.ca/site/spectrum-management-telecommunications/en/devices-and-equipment/radio-equipment-standards/radio-standards-specifications-rss/rss-247-digital-transmission-systems-dtss-frequency-hopping-systems-fhss-and-licence-exempt-local | read 2026-10-20 | pub: ISED Canada, RSS-247 Issue 4
-- 15 | https://docs.morsemicro.com/software-releases/mm-iot-sdk-software-release-notes | read 2026-10-20 | pub: Morse Micro, MM-IoT-SDK release notes | date: 2 Sep 2026
+- 15 | https://docs.morsemicro.com/software-releases/mm-iot-sdk-software-release-notes | read 2026-10-20 | pub: Morse Micro, MM-IoT-SDK release notes | date: revised 11 Dec 2026
 - 16 | https://youtu.be/-soMNhNqEVc | never fetched | pub: Data Slayer | date: 18 Jan 2026
 
 ## The number
@@ -37,8 +37,10 @@ hold: 5.4
 @ "from a datasheet" #1                                      [[pop: DATASHEET]]
 @ "at the physical layer" #1                                 [[page: 07 | hl: Peak throughput (PHY) 43.3 Mbps]]
 @ "It had no measurement"                                    [[card: NO MEASUREMENT.]]
+<!-- 22 Dec 2026: the pops THE CHANNEL (here) and ENTERPRISE (on the Cisco page) are gone. Both stood over the page
+     shot beneath them, on its label and on its first lines, in the review of the re-cut of 21 Dec. Source 15's label
+     carries the revision the capture shows (11 Dec 2026, the same figures as 2 Sep). -->
 @ "the vendor's product page" | hold: 6.2                    [[page: 03 | hl: approximately $208–$450 per node]]
-@ "channel does"                                             [[pop: THE CHANNEL]]
 @ "The Markup was written" #1 | until: "on a bench"          [[chart: timeline | A year before | 2025-09-03=The builder's video* | 2026-09-15=The Markup | 2026-10-18=The Floor | src: 01]]
 @ "on a bench"                                               [[pop: BENCH]]
 @ "on a beach"                                               [[pop: BEACH]]
@@ -154,7 +156,6 @@ hold: 5.4
 @ "He calls it the"                                          [[card: ENTERPRISE. END TO END. | WHAT HE CALLS IT]]
 @ "It is neither"                                            [[card: NEITHER.]]
 @ "SAE is the personal" | hold: 9.6                          [[page: 13 | hl: WPA3-Personal, which uses the Simultaneous Authentication of Equals (SAE) method | hl: for 802.1X security networks]]
-@ "enterprise WPA3 signs"                                    [[pop: ENTERPRISE]]
 @ "The encryption covers each" | hold: 10                    [[page: 04 | url: https://github.com/buildwithparallel/haven-manet-ip-mesh-radio | hl: WPA3 SAE (CCMP) - strongest WiFi encryption | hl: Reticulum Curve25519 + AES-128 end-to-end]]
 
 ## Where The Markup stands
