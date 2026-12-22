@@ -1486,10 +1486,11 @@ for a shortlist for bios and cards, which is a separate deliverable.
   139); each is fixed in the crop as written above, and all 90 inserts
   were rendered again at their first, middle and last frames beside the
   previous pass's (6 changed: 55, 61, 68, 70, 131 and 139; 84
-  pixel-identical) and looked at. One thing seen there stays
-  the list's:
-  the pop "THE CHANNEL" (line 39) stands over the top lines of the
-  Parallel page shot under it in the Short. **The spec's targets disagree
+  pixel-identical) and looked at. One thing seen there stayed
+  the list's until the re-cut of 21 Dec 2026, whose review found it in the
+  film too, with "ENTERPRISE" over the Cisco page's first lines: the pop
+  "THE CHANNEL" stood over the top lines of the Parallel page shot under
+  it, so both pops are gone from the list (22 Dec). **The spec's targets disagree
   on this film**: a rose at 10 percent or less needs about 130 inserts,
   and the clean render already brings 7.9 new pictures a minute, so new
   scenes land near 16 a minute against the spec's 6 to 10. The list keeps
