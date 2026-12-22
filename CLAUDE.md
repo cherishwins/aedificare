@@ -3480,6 +3480,19 @@ the four new probes (Acid, fonts, roses, reduced-motion stills).
   farmhouse's first lamp, at reel 3 8:18). The three left are the
   owner's: FERC's webcast and the White House roundtable (both on
   YouTube) and a control room.
+  **A footage file can name its out-point** (21 Dec 2026), found on the
+  first full render: a footage shot over six beats is cut into pieces
+  spread from its in-point to the end of the file, and on a whole archive
+  reel the end is the reel's end card, so the lamp's second piece showed
+  "End of Reel 3". `<id>-at-496.9-to-504.7.mp4` names the stretch someone
+  watched: it plays as one piece with the source's own cuts in place, a
+  clip runs to it, and a shot longer than it stops the render before the
+  first frame (`pastOutPoint` in `tools/lib/shots.mjs`), because footage
+  past it was never looked at. Files with no out-point spread as before,
+  less one frame: the last piece used to end on the file's last frame,
+  which never decodes, and `-stream_loop` filled it with a frame from
+  elsewhere in the file (a one-frame flash, invisible on this film's slow
+  shots, seen on a test clip with its time burned in).
 
 - **2026-10-30 · Two reversals for search, and the copy that explains
   the method.** The owner brought a discovery audit and two prompt packs
