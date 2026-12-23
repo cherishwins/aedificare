@@ -102,6 +102,7 @@ export function parseChart(type, parts) {
   for (const p of parts) {
     const star = /\*\s*$/.test(p);
     const body = p.replace(/\*\s*$/, '').trim();
+    if (/\*\s+@\s/.test(body)) { errors.push(`the star goes last, after the @ phrase, or it is printed on the chart: "${p}"`); continue; }
     const eq = body.indexOf('=');
     if (eq < 0) { errors.push(`chart data "${p}" has no =`); continue; }
     const key = body.slice(0, eq).trim();
@@ -554,25 +555,28 @@ export function chartBody({ type, title, sub, note, sourceLine, rows, fmt, W, H,
         steps.push({ id: e, kind: 'show', ...showAt(r, i, Math.ceil((900 * (x - X0)) / (X1 - X0))) });
       });
     } else {
-      const ax = X0 + 20, gapY = 110 + Math.round(Z.hot / 2);
+      // Two or three rows have the whole frame, so each is set half as large again (the SpaceX Short, 2026-12-23), as
+      // two or three bars are.
+      const big = sorted.length <= 3 ? 1.5 : 1, when2 = Math.round(Z.mono * big);
+      const ax = X0 + 20, gapY = Math.round((110 + Z.hot / 2) * big);
       const sy0 = (t) => top + 20 + ((bottom - top - 80) * (t - t0)) / span;
       // Same rule as the wide axis: room for a date and the point's label between neighbours (a second line of text
       // adds its height), pushed down, then pulled back up if the last would pass the end, which a second line of
       // the last row's text brings up by its height.
-      const room = X1 - ax - 44, size = (r) => (r.hot ? Z.hot : Z.label);
+      const room = X1 - ax - 44, size = (r) => Math.round((r.hot ? Z.hot : Z.label) * big);
       const wrapped = new Map(sorted.map((r) => [r, wrap(r.text, size(r), room)]));
       const extra = (r) => (wrapped.get(r).length - 1) * size(r) * 1.05;
       const need = (r) => gapY + extra(r);
       const ys = sorted.map((r) => sy0(r.t));
       for (let i = 1; i < ys.length; i++) ys[i] = Math.max(ys[i], ys[i - 1] + need(sorted[i - 1]));
-      const end = bottom - 90 - extra(sorted[sorted.length - 1]);
+      const end = bottom - 90 * big - extra(sorted[sorted.length - 1]);
       if (ys[ys.length - 1] > end) { ys[ys.length - 1] = end; for (let i = ys.length - 2; i >= 0; i--) ys[i] = Math.min(ys[i], ys[i + 1] - need(sorted[i])); }
       const at = new Map(sorted.map((r, i) => [r, ys[i]]));
       els.push(`<line id="${axis}" x1="${ax}" x2="${ax}" y1="${top}" y2="${bottom}" stroke="${MAL}" stroke-width="2" data-len="${bottom - top}"/>`);
       steps.push({ id: axis, kind: 'draw', at: 0, hot: false });
       rows.forEach((r, i) => {
         const y = at.get(r), e = nid(), colour = r.hot ? ACID : MAL, ls = wrapped.get(r);
-        els.push(`<g id="${e}"><circle cx="${ax}" cy="${y.toFixed(1)}" r="14" fill="${colour}" stroke="${VOID}" stroke-width="3"/>${text(ax + 44, y - 12, when(r), { cls: 'cm', fill: MAL, fit: room })}${ls.map((l, j) => text(ax + 44, y + 22 + size(r) * 0.72 + j * size(r) * 1.05, l, { size: size(r) !== Z.label && size(r), fit: room })).join('')}</g>`);
+        els.push(`<g id="${e}"><circle cx="${ax}" cy="${y.toFixed(1)}" r="14" fill="${colour}" stroke="${VOID}" stroke-width="3"/>${text(ax + 44, y + (big > 1 ? 14 : -12), when(r), { cls: 'cm', fill: MAL, size: big > 1 && when2, fit: room })}${ls.map((l, j) => text(ax + 44, y + (big > 1 ? 36 : 22) + size(r) * 0.72 + j * size(r) * 1.05, l, { size: size(r) !== Z.label && size(r), fit: room })).join('')}</g>`);
         steps.push({ id: e, kind: 'show', ...showAt(r, i, Math.ceil((900 * (y - top)) / (bottom - top))) });
       });
     }

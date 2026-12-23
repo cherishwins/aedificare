@@ -824,7 +824,12 @@ for a shortlist for bios and cards, which is a separate deliverable.
   all rendered to keep a quarter of them, and an overlay's still is read
   once and held, where it had been decoded again for every frame of the film
   and landed and left a frame early (24 frames a second against the still
-  input's own 25)). **Hardened
+  input's own 25)). **A Short can hold on its subject** (23 Dec 2026):
+  `| focus: 47` on a footage, gag or clip tag says how far across the
+  picture the subject stands, and the tall frame stays on it and drifts; a
+  wide picture with none is swept edge to edge, which showed a launch tower
+  for the SpaceX Short's first four seconds, and the render names it.
+  **Hardened
   against the owner's files** (2026-10-03, after a review that fed it
   synthetic footage and measured what came out): file names match
   case-blind with spaces and underscores as hyphens; a file whose header
@@ -1185,7 +1190,8 @@ for a shortlist for bios and cards, which is a separate deliverable.
   shot's width and 30 px source line, and two or three bars stand their
   numbers over them, each up to 128 px, the longest bar the width of the
   frame (`few` in `tools/lib/chart.mjs`; where a long source leaves a row
-  under 270 px the old layout stays). Four words at 62 px in the middle
+  under 270 px the old layout stays), and a timeline of three rows or
+  fewer is set half as large again. Four words at 62 px in the middle
   of a black tall frame had been the PJM Short's weakest pictures. Drawn
   over every script's 122 cards and 27 charts with no overrun and no
   overlap; the film's charts are pixel for pixel as they were, and its
@@ -1320,9 +1326,15 @@ for a shortlist for bios and cards, which is a separate deliverable.
   speech, on a chart and in dollars and cents, a wrong total, a word in a
   quote, an old reading, a passed date), each named; over the five other
   scripts it named only the sums they already called ours and one passed
-  date in softbank-975, which now fails until that script is read again.
+  date in softbank-975 (read again on 23 Dec).
   It cannot see a true number put to the wrong use, so a skeptic still
-  reads the script. `tools/test-sources.mjs` holds the number forms in
+  reads the script. **Since 23 Dec it also fails what used to stop a render
+  after the voice was paid for**: a description over YouTube's 5,000 bytes,
+  measured with the credit lines the fetch manifest will write (SoftBank's
+  ran 686 over, the Countersign pilot's 841), and a shot whose words, at 12
+  characters a second, clearly outrun the stretch of footage its file names
+  (`overlongShots`; SoftBank had four). The render still measures both, and
+  now names every overrun at once. `tools/test-sources.mjs` holds the number forms in
   `verify.yml`.
   **A map can light US states** (22 Dec 2026): `[[map: states PA, NJ, ... |
   label]]`, by postal code, one after another in Malachite on Bottle, from
@@ -1745,7 +1757,9 @@ for a shortlist for bios and cards, which is a separate deliverable.
   left a slate with a warning. Since 23 Dec 2026 a transfer that breaks is
   picked up where it stopped, up to six times (archive.org dropped five of
   the SoftBank film's in one afternoon, and one drop had been a slate), and a
-  `crop` works on a video as on a still, its times unmoved. Dispatch it with `upload=no` to review a
+  `crop` works on a video as on a still, its times unmoved; untyped bytes
+  (`octet-stream`, what DVIDS's host answers for its video) pass and must
+  still decode. Dispatch it with `upload=no` to review a
   render before anything reaches the channel; the input defaults to
   `film`.
 - `.github/workflows/film-meta.yml`: manual dispatch, `slugs` and `dry`

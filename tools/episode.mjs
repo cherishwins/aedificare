@@ -249,11 +249,15 @@ async function check(S, { quiet = false } = {}) {
         issues.push(...e.tag.errors);
         if (b.events.some((o) => o !== e && o.anchor === e.anchor && o.tag.kind === 'pop' && b.events.indexOf(o) > b.events.indexOf(e))) issues.push(`two pops on one word; they would land on each other: "${e.tag.text}"`);
       }
+      if (OWNER.includes(e.tag.kind) && e.tag.errors) issues.push(...e.tag.errors);
       if (e.tag.kind === 'page') checkPage(S, e, issues, warnings, used);
       if (['fig', 'over', 'pop'].includes(e.tag.kind) && /\d/.test(e.tag.value ?? e.tag.text) && !cites.length) issues.push(`figure "${e.tag.value ?? e.tag.text}" sits in a paragraph with no citation`);
     }
   }
   for (const id of Object.keys(S.sources)) if (!used.has(id)) issues.push(`${id} is listed but never cited`);
+  const bytes = measuredDescription();
+  if (bytes > 5000) issues.push(`the description will run about ${bytes.toLocaleString('en')} bytes and YouTube takes 5,000; shorten the source titles or the credit lines`);
+  for (const x of overlongShots()) (x.over > 0.1 ? issues : warnings).push(x.text);
   // An edition film's facts are the page's (override 7, the checker it promised): every number spoken, and every
   // number on a computed surface, is on the built page's text (tools/lib/facts.mjs), or the check fails and names
   // it with its line. Wording is free, so a spoken word off the page is nothing; a surface's word off the page is a
@@ -588,7 +592,6 @@ function describe(T, bedLine) {
   if (entries.length && entries.length < 3) warnOnce(`episode: ${entries.length} chapter(s); YouTube shows chapters from three, so the description lists none`);
   else if (brief.length) warnOnce(`episode: chapter(s) under ten seconds (${brief.map((c) => c.text).join(', ')}); YouTube then shows no chapters at all, so the description lists none; move or merge the heading`);
   else chapterLines = entries.map((c) => `${mmss(c.t)} ${c.text}`);
-  const sources = Object.values(S.sources).map((s, i) => `${i + 1}. ${s.pub}, ${s.title} (${s.date}) ${s.url}`);
   const creditsFile = path.join(FOOT, 'credits.txt');
   const credits = fs.existsSync(creditsFile) ? fs.readFileSync(creditsFile, 'utf8').trim().split('\n').filter(Boolean) : [];
   const bad = credits.filter((l) => /[<>]/.test(l));
@@ -597,24 +600,75 @@ function describe(T, bedLine) {
   const inUse = [...new Set(T.shots.filter((s) => OWNER.includes(s.tag.kind) && footageFile(C, s.tag.id)).map((s) => s.tag.id))];
   const uncredited = inUse.filter((id) => !credits.some((l) => l.toLowerCase().startsWith(`${id.toLowerCase()}:`)));
   if (uncredited.length) warnOnce(`episode: ${uncredited.length} file(s) in use with no line in footage/credits.txt ("id: source, licence"): ${uncredited.join(', ')}`);
+  const text = descriptionText({ chapterLines, credits, voice: `${T.N.model} ${T.N.voice}`, bedLine });
+  const bytes = Buffer.byteLength(text);
+  if (bytes > 5000) { console.error(`episode: the description runs ${bytes.toLocaleString('en')} bytes and YouTube takes 5,000; shorten the source titles or the credits lines`); process.exit(1); }
+  return text;
+}
+
+/** The description's own words, so `check` can measure them before a word is voiced (measuredDescription). */
+function descriptionText({ chapterLines, credits, voice, bedLine }) {
   const firstP = S.blocks.find((x) => x.kind === 'p');
-  const text = [
+  return [
     // An edition film's description opens with the edition's link, as the edition films' do (owner, 20 Oct 2026).
     ...(S.E ? [SITE.origin + S.E.path] : []),
     S.meta.hook || firstP.text,
     '',
     ...chapterLines, ...(chapterLines.length ? [''] : []),
     'Sources:',
-    ...sources,
+    ...Object.values(S.sources).map((s, i) => `${i + 1}. ${s.pub}, ${s.title} (${s.date}) ${s.url}`),
     '',
     ...(credits.length ? ['Footage:', ...foldCredits(credits), ''] : []),
-    `Voice: synthetic, ${T.N.model} ${T.N.voice}. Quotes are the speakers' own words, cited above.`,
+    `Voice: synthetic, ${voice}. Quotes are the speakers' own words, cited above.`,
     bedLine,
     SITE.origin,
   ].join('\n');
-  const bytes = Buffer.byteLength(text);
-  if (bytes > 5000) { console.error(`episode: the description runs ${bytes.toLocaleString('en')} bytes and YouTube takes 5,000; shorten the source titles or the credits lines`); process.exit(1); }
-  return text;
+}
+
+/**
+ * Shots whose words outrun the stretch of footage somebody watched, from the script alone. The render stops on one
+ * (pastOutPoint), but only after the voice is bought, and one at a time: the SoftBank film had four (2026-12-23).
+ * The stretch is the file's own name, on disk or in the fetch manifest; the length is the words at PACE, the
+ * channel's voice over four public films, 11.3 to 12.5 with their silences, so a near thing is a warning and only a
+ * clear overrun fails.
+ */
+const PACE = 12; // characters a second, spaces included
+function overlongShots() {
+  const manifest = FILE.replace(/\.md$/, '.fetch.json');
+  const named = fs.existsSync(manifest) ? JSON.parse(fs.readFileSync(manifest, 'utf8')).items || [] : [];
+  const cuts = []; let at = 0, waiting = [];
+  for (const b of S.blocks) {
+    if (b.kind === 'tags') { waiting.push(...b.events); continue; }
+    if (b.kind !== 'p') continue;
+    const events = [...waiting.map((e) => ({ ...e, anchor: 0 })), ...b.events]; waiting = [];
+    for (const e of events) if (CUTS.includes(e.tag.kind)) cuts.push({ tag: e.tag, at: at + b.tokens.slice(0, e.anchor).join(' ').length / PACE });
+    at += b.text.length / PACE + 0.55;
+  }
+  return cuts.flatMap(({ tag, at: t }, i) => {
+    const file = OWNER.includes(tag.kind) && (footageFile(C, tag.id)?.file || named.find((x) => x.id === tag.id)?.file);
+    const m = file && /-at-([\d.]+)-to-([\d.]+?)\.[a-z0-9]+$/i.exec(file);
+    if (!m) return [];
+    const has = m[2] - m[1], needs = (cuts[i + 1]?.at ?? at) - t;
+    return needs > has * 0.95 ? [{ over: needs / has - 1, text: `${tag.id}: its words run about ${needs.toFixed(1)} s and the stretch chosen is ${has.toFixed(1)} s; cut to something else sooner, or choose a longer stretch by eye` }] : [];
+  });
+}
+
+/**
+ * The description's size before anything is spoken: the render measures it too, but only once the voice is paid for,
+ * and the SoftBank script ran 686 bytes over when its fetched footage got its credit lines (2026-12-23). The credits
+ * are the ones on disk, or the first source's of every shot the fetch manifest names; the owner's own are unknown.
+ */
+function measuredDescription() {
+  const file = path.join(FOOT, 'credits.txt'), manifest = FILE.replace(/\.md$/, '.fetch.json');
+  const credits = fs.existsSync(file) ? fs.readFileSync(file, 'utf8').trim().split('\n').filter(Boolean) : [];
+  if (fs.existsSync(manifest)) for (const it of JSON.parse(fs.readFileSync(manifest, 'utf8')).items || []) {
+    if (it.sources?.[0]?.credit && !credits.some((l) => l.toLowerCase().startsWith(`${it.id.toLowerCase()}:`))) credits.push(`${it.id}: ${it.sources[0].credit}`);
+  }
+  const heads = S.blocks.filter((x) => x.kind === 'h2');
+  return Buffer.byteLength(descriptionText({
+    chapterLines: heads.length > 2 ? [...heads.map((h) => `00:00 ${h.text}`), ''] : [], credits,
+    voice: 'eleven_v4_turbo sacfsNbCahgH0qw7PIO8', bedLine: 'Music: computed from r = cos(kθ), seed 20261223; no third-party audio.',
+  }));
 }
 
 async function render() {
@@ -654,11 +708,10 @@ async function render() {
   const t0 = Date.now();
 
   // Footage past a named out-point was never looked at: stop here, before the first frame, not at that shot.
-  for (const s of T.shots) {
-    if (!OWNER.includes(s.tag.kind)) continue;
-    const past = pastOutPoint(footageFile(C, s.tag.id), Math.max(1, Math.round(s.end * FPS) - Math.round(s.t * FPS)) / FPS);
-    if (past) { console.error(`episode: ${past}`); process.exit(1); }
-  }
+  // Every one of them, so they are mended in one go.
+  const past = T.shots.filter((s) => OWNER.includes(s.tag.kind)).map((s) => [s, pastOutPoint(footageFile(C, s.tag.id), Math.max(1, Math.round(s.end * FPS) - Math.round(s.t * FPS)) / FPS)]).filter(([, p]) => p);
+  for (const [s, p] of past) console.error(`episode: at ${s.t.toFixed(1)} s, ${p}`);
+  if (past.length) process.exit(1);
   // Brand check over every computed surface we typed; quoted words are someone else's and are checked by --online, not by the kit.
   const b = await browser();
   const { ctx, page: pg, show, shot } = await openContext(b, C.F, { frame: 'png' });

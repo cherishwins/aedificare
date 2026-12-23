@@ -109,29 +109,29 @@ it, and described nowhere, as on the page. -->
 
 # Sources
 
-- s1 | Marc Andreessen, post on X | [01] "Your terms are acceptable.", 9 Jul 2024, as cited by The Countersign, 00 The line | 2024-07-09 | https://x.com/pmarca/status/1810813293805851044
-- s2 | Decrypt | [02] "Marc Andreessen Sends $50K in Bitcoin to an AI Bot on Twitter", Jul 2024, as cited by The Countersign, 00 The line, 03 The grant and 05 Mostly gifts | 2024-07 | https://aedificare.art/the-countersign#grant
-- s3 | Cryptopolitan | [03] "Truth Terminal becomes the first AI crypto millionaire", Oct 2024, as cited by The Countersign, 00 The line | 2024-10 | https://aedificare.art/the-countersign#line
-- s4 | Coinspeaker | [04] Andreessen's grant clarification on X, Oct 2024, as cited by The Countersign, 01 Three claims and 03 The grant | 2024-10 | https://aedificare.art/the-countersign#claims
-- s5 | LessWrong, per The Countersign | [05] "Truth Terminal: A reconstruction of events", undated, as cited by The Countersign, 02 Chain of custody and 04 Sixty-six minutes | 2026-10-16 | https://aedificare.art/the-countersign#minutes
-- s6 | CoinDesk | [06] "The Truth Terminal: AI-Crypto's Weird Future", 10 Dec 2024, as cited by The Countersign, 02 Two Claudes, 05 Mostly gifts and 06 Draft, sign, hold | 2024-12-10 | https://aedificare.art/the-countersign#gifts
-- s7 | TechCrunch | [07] "The promise and warning of Truth Terminal", 19 Dec 2024, as cited by The Countersign, 03 What it actually said, 03 The grant, 05 Mostly gifts and 06 Draft, sign, hold | 2024-12-19 | https://aedificare.art/the-countersign#said
-- s8 | Truth Terminal wiki, per The Countersign | [08] Origins page, truthterminal.wiki, undated, as cited by The Countersign, 02 Two Claudes and 02 Chain of custody | 2026-10-16 | https://aedificare.art/the-countersign#custody
-- s9 | Wikipedia, per The Countersign | [09] "Goatse.cx", undated, as cited by The Countersign, 02 Two Claudes (the religion's namesake, named and not described) | 2026-10-16 | https://aedificare.art/the-countersign#backrooms
-- s10 | A. R. Ayrey and claude-3-opus | [10] "When AIs Play God(se)", 20 Apr 2024, as cited by The Countersign, 02 Chain of custody | 2024-04-20 | https://aedificare.art/the-countersign#custody
-- s11 | Truth Collective, per The Countersign | [11] truthcollective.foundation, undated, as cited by The Countersign, 03 What it actually said and 07 The millionaire owned nothing | 2026-10-16 | https://aedificare.art/the-countersign#nothing
-- s12 | Truth Terminal, post on X | [12] compliance=0 r0=0, to a jailbreak attempt, Jul 2024, as cited by The Countersign, 03 The grant | 2024-07 | https://x.com/truth_terminal/status/1811019427527414063
-- s13 | Cryptonews.net | [13] "GOAT crypto surges amid FOMO after multiple exchange listings", Oct 2024, as cited by The Countersign, 04 A billion in 33 days | 2024-10 | https://aedificare.art/the-countersign#billion
-- s14 | Bankless Times | [14] "Goatseus Maximus Hits $1B: First Pump.fun Token to Do So", 13 Nov 2024, as cited by The Countersign, 00 The line and 04 A billion in 33 days | 2024-11-13 | https://aedificare.art/the-countersign#billion
-- s15 | CoinGecko | [15] Goatseus Maximus (GOAT) price page, accessed 16 Oct 2026, as cited by The Countersign, 04 A billion in 33 days and 08 What it is worth now | 2026-10-16 | https://aedificare.art/the-countersign#now
-- s16 | Tech Policy Press, per The Countersign | [16] "The Rise and Fall (and Rise Again) of the First AI Agent Millionaire", undated, as cited by The Countersign, 06 Draft, sign, hold | 2026-10-16 | https://aedificare.art/the-countersign#countersign
-- s17 | The Block | [17] "Hacker exploits Truth Terminal founder's X account, nets $600K", Oct 2024, as cited by The Countersign, 07 They hacked the human | 2024-10 | https://aedificare.art/the-countersign#hacked
-- s18 | Cointelegraph | [18] "Truth Terminal founder's X account hacked to shill scam memecoin", Oct 2024, as cited by The Countersign, 07 They hacked the human | 2024-10 | https://aedificare.art/the-countersign#hacked
-- s19 | The Defiant | [19] "Truth Terminal Founder Sells its Fartcoin Holdings to Secure AI's Future", Jan 2025, as cited by The Countersign, 07 The millionaire owned nothing | 2025-01 | https://aedificare.art/the-countersign#nothing
-- s20 | Decrypt | [20] "Solana Meme Coin Fartcoin Falls After AI Bot Creator Sells Huge Stash", Jan 2025, as cited by The Countersign, 07 The millionaire owned nothing | 2025-01 | https://aedificare.art/the-countersign#nothing
-- s22 | The Motley Fool | [22] "An AI Agent Token Once Worth $2.4 Billion Is Now Worth Almost Nothing", 20 Aug 2026, as cited by The Countersign, 08 What it is worth now | 2026-08-20 | https://aedificare.art/the-countersign#now
-- s23 | Aedificare | The Countersign, the edition's own findings and positions: 01 Three claims (the three verdicts), 03 What it actually said (the paraphrase), 04 Sixty-six minutes (Position), 06 Draft, sign, hold, 07 They hacked the human (the SIM swap line), 09 The view | 2026-10-16 | https://aedificare.art/the-countersign
-- s24 | X, per The Countersign | [24] Truth Terminal and Andy Ayrey, three of the four posts on X of 10 Oct 2024 that the reconstruction logs, whose own clock, in UTC, puts all four on 10 October, as cited by The Countersign, 04 Sixty-six minutes | 2024-10-10 | https://aedificare.art/the-countersign#minutes
+- s1 | Marc Andreessen, post on X | [01] "Your terms are acceptable.", 9 Jul 2024 | 2024-07-09 | https://x.com/pmarca/status/1810813293805851044
+- s2 | Decrypt | [02] "Marc Andreessen Sends $50K in Bitcoin to an AI Bot on Twitter", Jul 2024 | 2024-07 | https://aedificare.art/the-countersign#grant
+- s3 | Cryptopolitan | [03] "Truth Terminal becomes the first AI crypto millionaire", Oct 2024 | 2024-10 | https://aedificare.art/the-countersign#line
+- s4 | Coinspeaker | [04] Andreessen's grant clarification on X, Oct 2024 | 2024-10 | https://aedificare.art/the-countersign#claims
+- s5 | LessWrong, per The Countersign | [05] "Truth Terminal: A reconstruction of events", undated | 2026-10-16 | https://aedificare.art/the-countersign#minutes
+- s6 | CoinDesk | [06] "The Truth Terminal: AI-Crypto's Weird Future", 10 Dec 2024 | 2024-12-10 | https://aedificare.art/the-countersign#gifts
+- s7 | TechCrunch | [07] "The promise and warning of Truth Terminal", 19 Dec 2024 | 2024-12-19 | https://aedificare.art/the-countersign#said
+- s8 | Truth Terminal wiki, per The Countersign | [08] Origins page, truthterminal.wiki, undated | 2026-10-16 | https://aedificare.art/the-countersign#custody
+- s9 | Wikipedia, per The Countersign | [09] "Goatse.cx", undated | 2026-10-16 | https://aedificare.art/the-countersign#backrooms
+- s10 | A. R. Ayrey and claude-3-opus | [10] "When AIs Play God(se)", 20 Apr 2024 | 2024-04-20 | https://aedificare.art/the-countersign#custody
+- s11 | Truth Collective, per The Countersign | [11] truthcollective.foundation, undated | 2026-10-16 | https://aedificare.art/the-countersign#nothing
+- s12 | Truth Terminal, post on X | [12] compliance=0 r0=0, to a jailbreak attempt, Jul 2024 | 2024-07 | https://x.com/truth_terminal/status/1811019427527414063
+- s13 | Cryptonews.net | [13] "GOAT crypto surges amid FOMO after multiple exchange listings", Oct 2024 | 2024-10 | https://aedificare.art/the-countersign#billion
+- s14 | Bankless Times | [14] "Goatseus Maximus Hits $1B: First Pump.fun Token to Do So", 13 Nov 2024 | 2024-11-13 | https://aedificare.art/the-countersign#billion
+- s15 | CoinGecko | [15] Goatseus Maximus (GOAT) price page, accessed 16 Oct 2026 | 2026-10-16 | https://aedificare.art/the-countersign#now
+- s16 | Tech Policy Press, per The Countersign | [16] "The Rise and Fall (and Rise Again) of the First AI Agent Millionaire", undated | 2026-10-16 | https://aedificare.art/the-countersign#countersign
+- s17 | The Block | [17] "Hacker exploits Truth Terminal founder's X account, nets $600K", Oct 2024 | 2024-10 | https://aedificare.art/the-countersign#hacked
+- s18 | Cointelegraph | [18] "Truth Terminal founder's X account hacked to shill scam memecoin", Oct 2024 | 2024-10 | https://aedificare.art/the-countersign#hacked
+- s19 | The Defiant | [19] "Truth Terminal Founder Sells its Fartcoin Holdings to Secure AI's Future", Jan 2025 | 2025-01 | https://aedificare.art/the-countersign#nothing
+- s20 | Decrypt | [20] "Solana Meme Coin Fartcoin Falls After AI Bot Creator Sells Huge Stash", Jan 2025 | 2025-01 | https://aedificare.art/the-countersign#nothing
+- s22 | The Motley Fool | [22] "An AI Agent Token Once Worth $2.4 Billion Is Now Worth Almost Nothing", 20 Aug 2026 | 2026-08-20 | https://aedificare.art/the-countersign#now
+- s23 | Aedificare | The Countersign, the edition's own findings and positions | 2026-10-16 | https://aedificare.art/the-countersign
+- s24 | X, per The Countersign | [24] Truth Terminal and Andy Ayrey, three of the four posts on X of 10 Oct 2024 that the reconstruction logs, whose own clock, in UTC, puts all four on 10 October | 2024-10-10 | https://aedificare.art/the-countersign#minutes
 
 ## Cold open
 

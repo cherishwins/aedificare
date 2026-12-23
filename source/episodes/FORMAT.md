@@ -228,7 +228,11 @@ point keeps its size.
 
 `#id` names the file the owner supplies (`footage/<id>.mp4`); without one,
 the id is the first five words of the description. `raw` on a footage tag
-(`| raw: yes`) skips the grade.
+(`| raw: yes`) skips the grade. `focus` says how far across the picture its
+subject stands, in percent (`| focus: 47`): the Short's tall frame then
+holds on it and drifts, where without one it sweeps a wide picture from
+edge to edge, right for a skyline and wrong for a rocket. The film ignores
+it. The render names each wide shot in a Short that has none.
 
 ## What the owner supplies, and the rules for it
 

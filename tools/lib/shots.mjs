@@ -63,7 +63,7 @@ export function parseTag(inner) {
   if (!m || !KINDS.includes(m[1])) return { bad: inner };
   const parts = m[3].split('|').map((x) => x.trim()).filter(Boolean);
   const opts = {}, args = [];
-  for (const p of parts) { const kv = /^(find|at|hl|say|by|raw|hold|src|unit|prefix|note|sub|ref)\s*:\s*([\s\S]*)$/.exec(p); if (kv) opts[kv[1]] = kv[2].trim(); else args.push(p); }
+  for (const p of parts) { const kv = /^(find|at|hl|say|by|raw|focus|hold|src|unit|prefix|note|sub|ref)\s*:\s*([\s\S]*)$/.exec(p); if (kv) opts[kv[1]] = kv[2].trim(); else args.push(p); }
   const tag = { kind: m[1], args, ...opts };
   if (tag.say) tag.say = tag.say.replace(/^["“]|["”]$/g, '');
   if (OWNER.includes(tag.kind)) {
@@ -71,6 +71,11 @@ export function parseTag(inner) {
     const dur = args.find((a) => /^\d+(\.\d+)?s$/.test(a));
     if (dur) tag.dur = parseFloat(dur);
     tag.id = m[2] || slug(tag.desc);
+    if (tag.focus !== undefined) {
+      const f = /^(\d{1,3})\s*%?$/.exec(tag.focus);
+      tag.errors = f && +f[1] <= 100 ? [] : [`${tag.id}: focus: is how far across the picture its subject stands, 0 to 100, got "${tag.focus}"`];
+      tag.focus = f ? +f[1] / 100 : undefined;
+    }
   }
   if (tag.kind === 'quote') { tag.src = args[0]; tag.text = (args[1] || '').replace(/^["“]|["”]$/g, ''); tag.by = tag.by || args[2] || ''; }
   if (tag.kind === 'map') {
@@ -1873,7 +1878,12 @@ export async function renderSegment(C, R, s, i) {
       // -stream_loop fills it with a frame from elsewhere in the file, one frame of flash (found 2026-12-21).
       const spread = Math.max(0, len - f.inPoint - dk - 1 / FPS);
       const from = f.inPoint + (n > 1 ? (spread * k) / (n - 1) : 0);
-      const pan = (i + k) % 2 ? `(in_w-out_w)*t/${dk}` : `(in_w-out_w)*(1-t/${dk})`;
+      // A wide picture in the Short is 3.5 frames wide, so a sweep edge to edge has its subject on screen for a third of
+      // the shot: the SpaceX Short opened on a launch tower and found the rocket four seconds in (2026-12-23). `focus:`
+      // holds the frame on the subject and moves it a tenth of its width; the film's own 10 percent margin needs none.
+      const across = (i + k) % 2 ? `t/${dk}` : `(1-t/${dk})`;
+      const pan = SHORT && s.tag.focus !== undefined ? `clip(in_w*${s.tag.focus}-out_w/2+out_w*0.1*(${across}-0.5),0,in_w-out_w)` : `(in_w-out_w)*${across}`;
+      if (SHORT && f.w > f.h && s.tag.focus === undefined) warnOnce(`episode: ${s.tag.id} is wide, so the Short sweeps it edge to edge; "| focus: 50" would hold it on a subject standing half way across`);
       const fit = tall ? `scale=-2:${H},pad=${W}:${H}:(ow-iw)/2:0:color=${VOID}` : `scale=${Math.round(W * 1.1)}:${Math.round(H * 1.1)}:force_original_aspect_ratio=increase,crop=${W}:${H}:x='${pan}':y='(in_h-out_h)/2'`;
       const piece = n === 1 ? out : out.replace(/\.mp4$/, `-${k}.mp4`);
       ff([...(f.still ? ['-loop', '1', '-framerate', String(FPS)] : ['-ss', String(from), '-stream_loop', '-1']), '-i', f.file, '-t', String(dk), '-vf',

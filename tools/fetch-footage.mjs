@@ -109,7 +109,8 @@ function download(url, out) {
     if (r.error) return r.error;
     if (r.code >= 300 && r.code < 400 && r.next) { url = r.next; continue; }
     if (r.code !== 200) return `HTTP ${r.code}`;
-    if (!/^(image|video)\//i.test(r.type)) return `answered ${r.type || 'no content type'}, not an image or a video`;
+    // DVIDS's own host answers octet-stream for its video: untyped bytes pass here and must still decode below.
+    if (!/^(image|video)\/|^(application|binary)\/octet-stream/i.test(r.type)) return `answered ${r.type || 'no content type'}, not an image or a video`;
     got.set(asked, out);
     return null;
   }
