@@ -102,6 +102,7 @@ export function parseChart(type, parts) {
   for (const p of parts) {
     const star = /\*\s*$/.test(p);
     const body = p.replace(/\*\s*$/, '').trim();
+    if (/\*\s+@\s/.test(body)) { errors.push(`the star goes last, after the @ phrase, or it is printed on the chart: "${p}"`); continue; }
     const eq = body.indexOf('=');
     if (eq < 0) { errors.push(`chart data "${p}" has no =`); continue; }
     const key = body.slice(0, eq).trim();
@@ -364,6 +365,35 @@ function land(steps, landMs) {
 }
 
 /**
+ * A flow's labels, each at the place along its own arrow, on either side, that touches least: no box, no arrow's head, no other label,
+ * nothing outside `bounds` (the source line is under it), and as few arrows as may be. Placed at the apex and no
+ * further, they ran into each other wherever three arrows met one party: the Countersign pilot printed "THE COIN, 66
+ * MIN" over a box, two labels across one another and one over the source line (seen 26 Oct, left until 2026-12-23).
+ * The point's label is placed first, then the widest, on two lines (`narrow`) where that touches
+ * less; `edges` are changed in place.
+ */
+function placeLabels(edges, boxes, bounds) {
+  const at = (g, t) => [(1 - t) ** 2 * g.sx + 2 * t * (1 - t) * g.qx + t * t * g.ex, (1 - t) ** 2 * g.sy + 2 * t * (1 - t) * g.qy + t * t * g.ey];
+  const samples = edges.map((g) => Array.from({ length: 41 }, (_, k) => at(g, k / 40)));
+  const area = (p, q, m = 0) => Math.max(0, Math.min(p[2], q[2] + m) - Math.max(p[0], q[0] - m)) * Math.max(0, Math.min(p[3], q[3] + m) - Math.max(p[1], q[1] - m));
+  const heads = edges.map((g) => [g.ex - 22, g.ey - 22, g.ex + 22, g.ey + 22]); // a label's own ground would cover an arrow's head
+  const placed = [];
+  for (const g of edges.slice().sort((a, b) => (b.hot ? 1 : 0) - (a.hot ? 1 : 0) || b.tw - a.tw)) {
+    let best = null;
+    for (const form of [g, g.narrow].filter(Boolean)) for (const t of [0.5, 0.42, 0.58, 0.34, 0.66, 0.26, 0.74, 0.18, 0.82]) for (const side of [1, -1]) for (const extra of [0, 16, 40]) {
+      const [x, y] = at(g, t), dx = 2 * (1 - t) * (g.qx - g.sx) + 2 * t * (g.ex - g.qx), dy = 2 * (1 - t) * (g.qy - g.sy) + 2 * t * (g.ey - g.qy), n = Math.hypot(dx, dy) || 1;
+      const nx = (-dy / n) * side, ny = (dx / n) * side, clear = 14 + extra + Math.abs(nx) * form.tw / 2 + Math.abs(ny) * form.th / 2;
+      const mx = x + nx * clear, my = y + ny * clear, r = [mx - form.tw / 2, my - form.th / 2, mx + form.tw / 2, my + form.th / 2], own = form.tw * form.th;
+      const crossed = samples.reduce((k, pts) => k + pts.filter(([px, py]) => px > r[0] && px < r[2] && py > r[1] && py < r[3]).length, 0);
+      const cost = (x) => (x > 0.002 ? 15 + 60 * x : 0); // touching at all is worse than crossing an arrow
+      const score = [...boxes, ...heads, ...placed].reduce((k, q) => k + cost(area(r, q, 8) / own), 0) + cost(1 - area(r, bounds) / own) + crossed + 4 * Math.abs(t - 0.5) + (side < 0 ? 0.6 : 0) + extra / 40 + (form === g ? 0 : 3);
+      if (!best || score < best.score) best = { score, mx, my, r, form };
+    }
+    Object.assign(g, { mx: best.mx, my: best.my, ls: best.form.ls, tw: best.form.tw, th: best.form.th }); placed.push(best.r);
+  }
+}
+
+/**
  * The chart as a body fragment for the episode page: SVG plus the build-up script.
  * `fmt` formats a value (unit, prefix); `W`, `H`, `M` are the frame and margin;
  * `landMs`, when the narration says the point, is when it lands, in ms from the
@@ -376,7 +406,7 @@ function land(steps, landMs) {
  * angles and `overlap` the pairs of them whose boxes met at those places, so
  * the flow was laid out evenly instead (empty otherwise).
  */
-export function chartBody({ type, title, sub, note, sourceLine, rows, fmt, W, H, M, ref, landMs = null, held = [], spoken = [], ring = null }) {
+export function chartBody({ type, title, sub, note, sourceLine, rows, fmt, W, H, M, ref, landMs = null, held = [], spoken = [], ring = null, full = false }) {
   const tall = H > W;
   const Z = chartSizes(tall);
   // A Short's right edge sits under YouTube's buttons: nothing a tall chart draws comes within 120 px of it
@@ -424,18 +454,33 @@ export function chartBody({ type, title, sub, note, sourceLine, rows, fmt, W, H,
     // 23 Dec 2026), and the number took a third of the bar's room. Where a long source leaves a row under 270 px the
     // number would be smaller than its label, so it stays beside the bar.
     const few = tall && type === 'bars' && rows.length <= 3 && (bottom - top) / rows.length >= 270;
-    const max = few ? hi : Math.ceil(hi / step) * step;
+    // Where that leaves a Short's rows too short (four of them, or a long source under three), the label and its number
+    // share a line over the bar, the number at the right at up to 104 px, and the longest bar still runs the width.
+    // The number gives way to a long label, down to 52 px; past that the label keeps a line of its own, as before.
+    const lineV = Math.min(...rows.map((r) => (X1 - X0 - 28 - labelW(r.label, 44)) / (val(r).length * ADV.cv)));
+    const lined = full && tall && type === 'bars' && !few && (bottom - top) / rows.length >= 160 && lineV >= 52;
+    // The same in an episode's wide film (`full`): the label over its bar, the number beside it at up to 104 px, the rows
+    // sharing the height the title and the source leave them.
+    const roomy = full && !tall && type === 'bars' && rows.length <= 3;
+    const bigH = Math.min(270, (bottom - top) / rows.length), bigBar = Math.max(52, Math.min(120, bigH - 58 - 44));
+    const bigV = Math.min(104, bigBar, (0.32 * (X1 - X0)) / (Math.max(...rows.map((r) => val(r).length)) * ADV.cv));
+    // Four rows and more keep the label beside the bar, in a column, at the largest size up to 52 px that a third of the
+    // width holds; labels too long for that at the base size sit above their bars as before.
+    const wideLab = full && !tall && type === 'bars' && !roomy ? Math.min(52, Math.floor((0.33 * (X1 - X0)) / (Math.max(...rows.map((r) => r.label.length)) * 0.5))) : 0;
+    const rung = wideLab > Z.label;
+    const vsize = (r) => (roomy ? Math.round(r.hot ? bigV : bigV * 0.82) : rung ? (r.hot ? 72 : 58) : r.hot ? Z.hot : Z.value);
+    const max = few || lined || roomy ? hi : Math.ceil(hi / step) * step;
     const f = (v) => v / max;
     // Wide frames give short labels a column of their own (a range always has one), so five rows fit at full
     // size; long labels sit above their bar, where they have the width of the frame.
-    const longest = Math.max(...rows.map((r) => r.label.length * Z.label * 0.5));
-    const column = !tall && (type === 'range' || longest <= 0.24 * (X1 - X0));
-    const colW = column ? Math.min(Math.max(longest, 160), 0.3 * (X1 - X0)) + 40 : 0;
+    const colLab = rung ? wideLab : Z.label, longest = Math.max(...rows.map((r) => r.label.length * colLab * 0.5));
+    const column = rung || (!tall && !roomy && (type === 'range' || longest <= 0.24 * (X1 - X0)));
+    const colW = column ? Math.min(Math.max(longest, 160), (rung ? 0.33 : 0.3) * (X1 - X0)) + 40 : 0;
     // The scale leaves room for every value label inside the margins: a bar's value right of its end, a
     // range's low value left of its first dot (clear of the label column) and its high value right of its last.
     let px0 = X0 + colW, px1 = X1;
     for (let k = 0; k < 3; k++) for (const r of rows) {
-      if (few) continue;
+      if (few || lined) continue;
       if (type === 'bars') { if (f(r.a) > 0) px1 = Math.min(px1, px0 + (X1 - 18 - monoW(val(r), vsize(r)) - px0) / f(r.a)); continue; }
       const fa = f(r.a), fb = f(r.b);
       if (fb > 0) px1 = Math.min(px1, (X1 - 22 - monoW(val(r, 'b'), vsize(r)) - px0 * (1 - fb)) / fb);
@@ -443,17 +488,17 @@ export function chartBody({ type, title, sub, note, sourceLine, rows, fmt, W, H,
     }
     const sx = (v) => px0 + (px1 - px0) * f(v);
     const band = type === 'range' ? 60 : 0; // a range's tick labels run under its rows
-    const rowH = Math.min(few ? 350 : column ? 120 : tall ? 230 : 150, (bottom - top - band) / rows.length);
+    const rowH = Math.min(few ? 350 : lined ? 240 : roomy ? 270 : rung ? 150 : column ? 120 : tall ? 230 : 150, (bottom - top - band) / rows.length);
     // Tall frames centre the block in the space they have; wide frames hang it under the title.
     const ptop = tall ? blockTop(rowH * rows.length + band) : top;
-    const above = Z.label * 0.8 + 16; // a label above its mark: its baseline, then the gap to the mark
+    const lab = roomy ? 50 : Z.label, above = lab * 0.8 + (roomy ? 18 : 16); // a label above its mark: its baseline, then the gap to the mark
     // Gridlines: hairline, solid, Bottle; tick labels mono Malachite along the bottom. Bars show no grid (every value is labelled).
     if (type === 'range') {
       for (let v = 0; v <= max + 1e-9; v += step) {
         els.push(`<line x1="${sx(v).toFixed(1)}" x2="${sx(v).toFixed(1)}" y1="${ptop}" y2="${ptop + rowH * rows.length}" stroke="${BOTTLE}" stroke-width="1"/>`);
         els.push(text(sx(v), ptop + rowH * rows.length + 44, fmt(+trim(v)), { cls: 'cm', fill: MAL, anchor: 'middle' }));
       }
-    } else if (!few) els.push(`<line x1="${px0}" x2="${px0}" y1="${ptop - 10}" y2="${ptop + rowH * rows.length - 10}" stroke="${BOTTLE}" stroke-width="2"/>`);
+    } else if (!few && !lined && !roomy) els.push(`<line x1="${px0}" x2="${px0}" y1="${ptop - 10}" y2="${ptop + rowH * rows.length - 10}" stroke="${BOTTLE}" stroke-width="2"/>`);
     rows.forEach((r, i) => {
       const y = ptop + rowH * i;
       const colour = r.hot ? ACID : MAL;
@@ -469,11 +514,18 @@ export function chartBody({ type, title, sub, note, sourceLine, rows, fmt, W, H,
         els.push(`<g id="${v}">${text(px0, ny, val(r), { cls: 'cv', size: Math.round(vs) })}</g>`);
         els.push(`<rect id="${e}" x="${px0}" y="${by.toFixed(1)}" width="${len.toFixed(1)}" height="${bh.toFixed(0)}" rx="2" fill="${colour}" data-w="${len.toFixed(1)}"/>`);
         rowSteps(i, r, e, 'grow', v, at, 900, keep);
+      } else if (lined) {
+        const vs = Math.min(r.hot ? 104 : 84, (rowH - 116) / 0.72, lineV), base = y + vs * 0.72, bh = Math.max(40, Math.min(72, rowH - vs * 0.72 - 72));
+        const by = base + 26, len = sx(r.a) - px0, vw = monoW(val(r), vs);
+        els.push(text(px0, base, r.label, { fit: X1 - px0 - vw - 28, size: 44 }));
+        els.push(`<g id="${v}">${text(X1, base, val(r), { cls: 'cv', anchor: 'end', size: Math.round(vs) })}</g>`);
+        els.push(`<rect id="${e}" x="${px0}" y="${by.toFixed(1)}" width="${len.toFixed(1)}" height="${bh.toFixed(0)}" rx="2" fill="${colour}" data-w="${len.toFixed(1)}"/>`);
+        rowSteps(i, r, e, 'grow', v, at, 900, keep);
       } else if (type === 'bars') {
-        const bh = Math.max(24, Math.min(Z.bar, column ? rowH - 36 : rowH - above - 24));
+        const bh = roomy ? bigBar : rung ? Math.min(84, rowH - 36) : Math.max(24, Math.min(Z.bar, column ? rowH - 36 : rowH - above - 24));
         const by = column ? y + (rowH - bh) / 2 : y + above, len = sx(r.a) - px0;
-        if (column) els.push(text(X0, by + bh / 2 + Z.label * 0.35, r.label, { fit: colW - 24 }));
-        else els.push(text(px0, y + Z.label * 0.8, r.label, { fit: X1 - px0 }));
+        if (column) els.push(text(X0, by + bh / 2 + colLab * 0.35, r.label, { fit: colW - 24, size: rung && colLab }));
+        else els.push(text(px0, y + lab * 0.8, r.label, { fit: X1 - px0, size: roomy && lab }));
         els.push(`<rect id="${e}" x="${px0}" y="${by.toFixed(1)}" width="${len.toFixed(1)}" height="${bh}" rx="2" fill="${colour}" data-w="${len.toFixed(1)}"/>`);
         els.push(`<g id="${v}">${text(px0 + len + 18, by + bh / 2 + size * 0.36, val(r), { cls: 'cv', size: size !== Z.value && size })}</g>`);
         rowSteps(i, r, e, 'grow', v, at, 900, keep);
@@ -493,10 +545,12 @@ export function chartBody({ type, title, sub, note, sourceLine, rows, fmt, W, H,
 
   if (type === 'stack') {
     const total = rows.reduce((s, r) => s + r.a, 0);
-    const h = tall ? 120 : 96, gap = 2, key = Math.round(Z.label * 0.6);
+    // An episode's film has the room for two or three rows at half as large again (`full`).
+    const roomy = full && rows.length <= 3, lab = roomy ? (tall ? 54 : 60) : Z.label, vsize = (r) => (roomy ? (r.hot ? 84 : 60) : r.hot ? Z.hot : Z.value);
+    const h = roomy ? (tall ? 240 : 190) : tall ? 120 : 96, gap = 2, key = Math.round(lab * 0.6);
     // Labels under the bar as a list with a key mark, so a thin segment never clips its own label.
-    const first = h + 64 + Math.max(Z.label, Z.hot) * 0.72; // the bar's top to the list's first baseline
-    const ideal = Math.max(Z.label, Z.hot) + 40;
+    const first = h + 64 + Math.max(lab, roomy ? 84 : Z.hot) * 0.72; // the bar's top to the list's first baseline
+    const ideal = Math.max(lab, roomy ? 84 : Z.hot) + 40;
     const y = tall ? blockTop(first + ideal * (rows.length - 1) + 20) : top + 10;
     const sp = Math.min(ideal, (bottom - y - first) / Math.max(1, rows.length - 1));
     let x = X0;
@@ -506,7 +560,7 @@ export function chartBody({ type, title, sub, note, sourceLine, rows, fmt, W, H,
       const colour = r.hot ? ACID : MAL, op = r.hot ? 1 : i % 2 ? 0.62 : 1;
       els.push(`<rect id="${e}" x="${x.toFixed(1)}" y="${y}" width="${w.toFixed(1)}" height="${h}" rx="2" fill="${colour}" fill-opacity="${op}" data-w="${w.toFixed(1)}"/>`);
       const ly = y + first + i * sp, vw = monoW(val(r), size);
-      els.push(`<g id="${v}"><rect x="${X0}" y="${(ly - key).toFixed(1)}" width="${key}" height="${key}" rx="2" fill="${colour}" fill-opacity="${op}"/>${text(X0 + key + 18, ly, r.label, { fit: X1 - vw - 32 - (X0 + key + 18) })}${text(X1, ly, val(r), { cls: 'cv', anchor: 'end', size: size !== Z.value && size })}</g>`);
+      els.push(`<g id="${v}"><rect x="${X0}" y="${(ly - key).toFixed(1)}" width="${key}" height="${key}" rx="2" fill="${colour}" fill-opacity="${op}"/>${text(X0 + key + 18, ly, r.label, { fit: X1 - vw - 32 - (X0 + key + 18), size: roomy && lab })}${text(X1, ly, val(r), { cls: 'cv', anchor: 'end', size: size !== Z.value && size })}</g>`);
       const at = (i * 900) / rows.length;
       rowSteps(i, r, e, 'grow', v, r.hot ? hotAt : at, 450);
       x += w + gap;
@@ -533,7 +587,9 @@ export function chartBody({ type, title, sub, note, sourceLine, rows, fmt, W, H,
       return ms === null || ms === undefined ? { at: r.hot ? 900 + rows.length * 450 : 900 + i * 450, hot: r.hot } : { at: Math.max(ms, reach), hot: false, on: true };
     };
     if (!tall) {
-      const ay = top + (bottom - top) / 2, pad = 200;
+      // An episode's film (`full`) sets a timeline at half as large again: five dates stood adrift in a black frame.
+      const T = full ? { label: 54, hot: 60, mono: 34, drop: 14 } : { ...Z, drop: 0 };
+      const ay = top + (bottom - top) / 2, pad = full ? 230 : 200;
       const sx0 = (t) => X0 + pad + ((X1 - X0 - 2 * pad) * (t - t0)) / span;
       // Events days apart would touch: keep 90 px between neighbours, pushing later ones right (dates stay labelled, so no value is misread).
       const xs = new Map(); let prev = -Infinity;
@@ -544,35 +600,38 @@ export function chartBody({ type, title, sub, note, sourceLine, rows, fmt, W, H,
         // Above and below the axis in turn; a label may run as wide as the room to its same-side neighbours and the frame.
         const k = sorted.indexOf(r), x = xs.get(r), up = k % 2 === 0, e = nid();
         const room = Math.min(2 * (x - 0.8 * M), 2 * (W - 0.8 * M - x), ...[sorted[k - 2], sorted[k + 2]].filter(Boolean).map((o) => Math.abs(xs.get(o) - x) - 32));
-        const colour = r.hot ? ACID : MAL, size = r.hot ? Z.hot : Z.label;
+        const colour = r.hot ? ACID : MAL, size = r.hot ? T.hot : T.label;
         const ls = wrap(r.text, size, room), lh = size * 1.05;
         // The text's baseline (its last line's above the axis, its first below); the date sits on the far side of it.
-        const ty = up ? ay - 80 : ay + 84 + size * 0.95;
-        const dy = up ? ty - (ls.length - 1) * lh - size * 0.95 - 16 : ay + 76;
+        const ty = up ? ay - 80 : ay + 84 + T.drop + size * 0.95;
+        const dy = up ? ty - (ls.length - 1) * lh - size * 0.95 - 16 : ay + 76 + T.drop / 2;
         els.push(`<g id="${e}"><line x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="${ay}" y2="${up ? ay - 60 : ay + 44}" stroke="${colour}" stroke-width="2"/><circle cx="${x.toFixed(1)}" cy="${ay}" r="12" fill="${colour}" stroke="${VOID}" stroke-width="3"/>`
-          + `${text(x, dy, when(r), { cls: 'cm', fill: MAL, anchor: 'middle', fit: room })}${ls.map((l, j) => text(x, up ? ty - (ls.length - 1 - j) * lh : ty + j * lh, l, { anchor: 'middle', size: size !== Z.label && size, fit: room })).join('')}</g>`);
+          + `${text(x, dy, when(r), { cls: 'cm', fill: MAL, anchor: 'middle', size: full && T.mono, fit: room })}${ls.map((l, j) => text(x, up ? ty - (ls.length - 1 - j) * lh : ty + j * lh, l, { anchor: 'middle', size: (full || size !== Z.label) && size, fit: room })).join('')}</g>`);
         steps.push({ id: e, kind: 'show', ...showAt(r, i, Math.ceil((900 * (x - X0)) / (X1 - X0))) });
       });
     } else {
-      const ax = X0 + 20, gapY = 110 + Math.round(Z.hot / 2);
+      // Two or three rows have the whole frame, so each is set half as large again (the SpaceX Short, 2026-12-23), as
+      // two or three bars are.
+      const big = sorted.length <= 3 ? 1.5 : 1, when2 = Math.round(Z.mono * big);
+      const ax = X0 + 20, gapY = Math.round((110 + Z.hot / 2) * big);
       const sy0 = (t) => top + 20 + ((bottom - top - 80) * (t - t0)) / span;
       // Same rule as the wide axis: room for a date and the point's label between neighbours (a second line of text
       // adds its height), pushed down, then pulled back up if the last would pass the end, which a second line of
       // the last row's text brings up by its height.
-      const room = X1 - ax - 44, size = (r) => (r.hot ? Z.hot : Z.label);
+      const room = X1 - ax - 44, size = (r) => Math.round((r.hot ? Z.hot : Z.label) * big);
       const wrapped = new Map(sorted.map((r) => [r, wrap(r.text, size(r), room)]));
       const extra = (r) => (wrapped.get(r).length - 1) * size(r) * 1.05;
       const need = (r) => gapY + extra(r);
       const ys = sorted.map((r) => sy0(r.t));
       for (let i = 1; i < ys.length; i++) ys[i] = Math.max(ys[i], ys[i - 1] + need(sorted[i - 1]));
-      const end = bottom - 90 - extra(sorted[sorted.length - 1]);
+      const end = bottom - 90 * big - extra(sorted[sorted.length - 1]);
       if (ys[ys.length - 1] > end) { ys[ys.length - 1] = end; for (let i = ys.length - 2; i >= 0; i--) ys[i] = Math.min(ys[i], ys[i + 1] - need(sorted[i])); }
       const at = new Map(sorted.map((r, i) => [r, ys[i]]));
       els.push(`<line id="${axis}" x1="${ax}" x2="${ax}" y1="${top}" y2="${bottom}" stroke="${MAL}" stroke-width="2" data-len="${bottom - top}"/>`);
       steps.push({ id: axis, kind: 'draw', at: 0, hot: false });
       rows.forEach((r, i) => {
         const y = at.get(r), e = nid(), colour = r.hot ? ACID : MAL, ls = wrapped.get(r);
-        els.push(`<g id="${e}"><circle cx="${ax}" cy="${y.toFixed(1)}" r="14" fill="${colour}" stroke="${VOID}" stroke-width="3"/>${text(ax + 44, y - 12, when(r), { cls: 'cm', fill: MAL, fit: room })}${ls.map((l, j) => text(ax + 44, y + 22 + size(r) * 0.72 + j * size(r) * 1.05, l, { size: size(r) !== Z.label && size(r), fit: room })).join('')}</g>`);
+        els.push(`<g id="${e}"><circle cx="${ax}" cy="${y.toFixed(1)}" r="14" fill="${colour}" stroke="${VOID}" stroke-width="3"/>${text(ax + 44, y + (big > 1 ? 14 : -12), when(r), { cls: 'cm', fill: MAL, size: big > 1 && when2, fit: room })}${ls.map((l, j) => text(ax + 44, y + (big > 1 ? 36 : 22) + size(r) * 0.72 + j * size(r) * 1.05, l, { size: size(r) !== Z.label && size(r), fit: room })).join('')}</g>`);
         steps.push({ id: e, kind: 'show', ...showAt(r, i, Math.ceil((900 * (y - top)) / (bottom - top))) });
       });
     }
@@ -581,7 +640,17 @@ export function chartBody({ type, title, sub, note, sourceLine, rows, fmt, W, H,
   if (type === 'flow') {
     const names = [];
     for (const r of rows) for (const n of [r.from, r.to]) if (!names.includes(n)) names.push(n);
-    const boxW = (s) => Math.max(200, Math.round(s.length * Z.name * 0.5 + 64)), boxH = Math.round(Z.name * 1.9);
+    // Two or three parties in an episode's film have the room to be read from across one (`full`).
+    // In a Short, three run down the page, left, right, left, with their arrows between: on the narrow ellipse the lower
+    // two stood 30 px apart with an arrow in the gap (SoftBank's and CleanSpark's, 23 Dec 2026).
+    // The names shrink together until every box stands in the frame and each arrow has 40 px to run before it turns
+    // down; a label is never under 30 px in a Short, so past 32 the ellipse stays.
+    const runW = (n, size) => Math.max(200, Math.round(n.length * size * 0.5 + 64)), wide = X1 - X0;
+    const clears = (size) => { const [a, b, c] = names.map((n) => runW(n, size)); return Math.max(a, b, c) <= wide && Math.max(a, c) + b / 2 + 54 <= wide && b + Math.max(a, c) / 2 + 54 <= wide; };
+    const runName = full && tall && names.length === 3 ? [56, 52, 48, 44, 40, 36, 32].find(clears) : undefined;
+    const run = runName !== undefined;
+    const T = run ? { name: runName, hot: 66, mono: 38 } : !full || tall || names.length > 4 ? Z : names.length > 3 ? { name: 50, hot: 58, mono: 34 } : { name: 60, hot: 64, mono: 36 };
+    const boxW = (s) => Math.max(200, Math.round(s.length * T.name * 0.5 + 64)), boxH = Math.round(T.name * 1.9);
     const half = Math.max(...names.map(boxW)) / 2;
     // A flow has no subtitle band to keep clear: it takes the frame from under the title to above the source line.
     const ftop = top - (tall ? 60 : 40), cx = (X0 + X1) / 2, cy = ftop + (bottom - ftop) / 2;
@@ -596,42 +665,56 @@ export function chartBody({ type, title, sub, note, sourceLine, rows, fmt, W, H,
     let pos = names.map((n) => at(ringOut.get(n)));
     const box = (i) => { const [x, y] = pos[i], w = boxW(names[i]); return [x - w / 2, y - boxH / 2, x + w / 2, y + boxH / 2]; };
     const meets = (p, q) => p[0] < q[2] + 8 && q[0] < p[2] + 8 && p[1] < q[3] + 8 && q[1] < p[3] + 8;
-    if (ring && names.some((n) => ring.has(n))) {
+    if (run) pos = names.map((n, i) => [i === 1 ? X1 - boxW(n) / 2 : X0 + boxW(n) / 2, ftop + 40 + boxH / 2 + (i * (bottom - ftop - 40 - boxH)) / 2]);
+    else if (ring && names.some((n) => ring.has(n))) {
       for (let i = 0; i < names.length; i++) for (let j = i + 1; j < names.length; j++) if (meets(box(i), box(j))) overlap.push([names[i], names[j]]);
       if (overlap.length) { const order = names.slice().sort((a, b) => ringOut.get(a) - ringOut.get(b)); pos = names.map((n) => at((2 * Math.PI * order.indexOf(n)) / names.length)); }
     }
     names.forEach((n, i) => {
       const [x, y] = pos[i], w = boxW(n);
-      els.push(`<rect x="${(x - w / 2).toFixed(1)}" y="${(y - boxH / 2).toFixed(1)}" width="${w}" height="${boxH}" rx="2" fill="${VOID}" stroke="${FLASH}" stroke-width="2"/>${text(x, y + Z.name * 0.33, n, { cls: 'cn', anchor: 'middle', fit: w - 32 })}`);
+      els.push(`<rect x="${(x - w / 2).toFixed(1)}" y="${(y - boxH / 2).toFixed(1)}" width="${w}" height="${boxH}" rx="2" fill="${VOID}" stroke="${FLASH}" stroke-width="2"/>${text(x, y + T.name * 0.33, n, { cls: 'cn', anchor: 'middle', fit: w - 32, size: T !== Z && T.name })}`);
     });
     els.unshift(`<defs><marker id="ha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="${ACID}"/></marker><marker id="hm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="${MAL}"/></marker></defs>`);
     const edges = [];
-    rows.forEach((r, i) => {
+    const geo = rows.map((r) => {
       const a = pos[names.indexOf(r.from)], b = pos[names.indexOf(r.to)];
       const dx = b[0] - a[0], dy = b[1] - a[1], len = Math.hypot(dx, dy) || 1;
+      // Down the page (`run`) an arrow leaves its box by the side and lands square on the next one's top or bottom, so
+      // its head is never under a box; between the two at the left it runs straight, 40 px off centre each way.
+      const side = run && Math.abs(names.indexOf(r.from) - names.indexOf(r.to)) === 1, up = Math.sign(dy);
+      const shift = run && !side ? 40 * up : 0;
+      const elbow = side ? { sx: a[0] + (Math.sign(dx) * boxW(r.from)) / 2 + Math.sign(dx) * 14, sy: a[1], qx: b[0], qy: a[1], ex: b[0], ey: b[1] - up * (boxH / 2 + 16) }
+        : { sx: Math.min(a[0], b[0]) + shift, sy: a[1] + up * (boxH / 2 + 14), qx: Math.min(a[0], b[0]) + shift, qy: (a[1] + b[1]) / 2, ex: Math.min(a[0], b[0]) + shift, ey: b[1] - up * (boxH / 2 + 16) };
       // Leave the boxes: start and end short of the centres; bend to the left of travel so A>B and B>A never overlap.
       const ux = dx / len, uy = dy / len, nx = -uy, ny = ux;
       // Leave each box at its edge in the direction of travel (half its width going sideways, half its height going up or down).
       const exit = (name) => Math.min(boxW(name) / 2 / Math.max(1e-6, Math.abs(ux)), boxH / 2 / Math.max(1e-6, Math.abs(uy))) + 16;
       const off = (d) => Math.min(len / 3, exit(d === 'a' ? r.from : r.to));
       const bend = Math.min(170, Math.max(70, len * 0.24));
-      const sx = a[0] + ux * off('a') + nx * 22, sy = a[1] + uy * off('a') + ny * 22;
-      const ex = b[0] - ux * off('b') + nx * 22, ey = b[1] - uy * off('b') + ny * 22;
-      const qx = (a[0] + b[0]) / 2 + nx * bend, qy = (a[1] + b[1]) / 2 + ny * bend;
-      const e = nid(), l = nid(), colour = r.hot ? ACID : MAL;
+      const { sx, sy, ex, ey, qx, qy } = run ? elbow : { sx: a[0] + ux * off('a') + nx * 22, sy: a[1] + uy * off('a') + ny * 22,
+        ex: b[0] - ux * off('b') + nx * 22, ey: b[1] - uy * off('b') + ny * 22, qx: (a[0] + b[0]) / 2 + nx * bend, qy: (a[1] + b[1]) / 2 + ny * bend };
       // The point's label is a value, set large in mono; the others are small mono labels. A label wider than its
       // edge is long breaks onto two lines (lines()): the clear below is half the label's width along the normal,
       // and a wide label on a short edge stood 400 px off it, across another edge's label ("THE COIN, 66 MIN" on the
       // stranger's edge to X, review of 26 Oct).
-      const cls = r.hot ? 'cv' : 'cm', size = r.hot ? Z.hot : Z.mono;
+      const cls = r.hot ? 'cv' : 'cm', size = r.hot ? T.hot : T.mono;
       const ls = lines(r.text, (s) => monoW(s, size, cls), len), lh = size * 1.5;
       // The label sits just outside the curve's apex, on the side it bends to, so a pair of opposite edges never share a
       // label spot: clear of the curve by its own half-extent along the bend, and kept inside the frame's margins.
       const tw = Math.max(80, Math.max(...ls.map((s) => monoW(s, size, cls))) + 28), th = Math.round(lh * ls.length);
       const clear = 14 + Math.abs(nx) * tw / 2 + Math.abs(ny) * th / 2;
       const mx = Math.min(X1 - tw / 2, Math.max(X0 + tw / 2, 0.25 * sx + 0.5 * qx + 0.25 * ex + nx * clear)), my = 0.25 * sy + 0.5 * qy + 0.25 * ey + ny * clear;
+      const g = { sx, sy, qx, qy, ex, ey, cls, size, ls, lh, tw, th, mx, my, hot: r.hot };
+      const two = lines(r.text, (s) => monoW(s, size, cls), monoW(r.text, size, cls) * 0.62); // the same on two lines, if it has two words
+      if (two.length === 2 && ls.length === 1) g.narrow = { ls: two, tw: Math.max(80, Math.max(...two.map((s) => monoW(s, size, cls))) + 28), th: Math.round(lh * 2) };
+      return g;
+    });
+    if (full) placeLabels(geo, names.map((n, i) => box(i)), [X0, ftop - 10, X1, bottom + 30]);
+    rows.forEach((r, i) => {
+      const { sx, sy, qx, qy, ex, ey, cls, size, ls, lh, tw, th, mx, my } = geo[i];
+      const e = nid(), l = nid(), colour = r.hot ? ACID : MAL;
       edges.push(`<path id="${e}" d="M${sx.toFixed(1)},${sy.toFixed(1)}Q${qx.toFixed(1)},${qy.toFixed(1)} ${ex.toFixed(1)},${ey.toFixed(1)}" fill="none" stroke="${colour}" stroke-width="${r.hot ? 5 : 3}" marker-end="url(#${r.hot ? 'ha' : 'hm'})"/>`
-        + `<g id="${l}"><rect x="${(mx - tw / 2).toFixed(1)}" y="${(my - th / 2).toFixed(1)}" width="${tw.toFixed(1)}" height="${th}" rx="2" fill="${VOID}"/>${ls.map((s, j) => text(mx, my + (j - (ls.length - 1) / 2) * lh + size * 0.36, s, { cls, fill: r.hot ? ACID : FLASH, anchor: 'middle', size: r.hot && size })).join('')}</g>`);
+        + `<g id="${l}"><rect x="${(mx - tw / 2).toFixed(1)}" y="${(my - th / 2).toFixed(1)}" width="${tw.toFixed(1)}" height="${th}" rx="2" fill="${VOID}"/>${ls.map((s, j) => text(mx, my + (j - (ls.length - 1) / 2) * lh + size * 0.36, s, { cls, fill: r.hot ? ACID : FLASH, anchor: 'middle', size: (r.hot || T !== Z) && size })).join('')}</g>`);
       rowSteps(i, r, e, 'draw', l, r.hot ? 900 * rows.length : 900 * i);
     });
     // Edges under the boxes, so an arrow never crosses a name.

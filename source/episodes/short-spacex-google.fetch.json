@@ -1,0 +1,26 @@
+{
+  "about": "The two NASA pictures short-spacex-google.md shows, fetched by tools/fetch-footage.mjs. In-point, out-point and crop set by eye on 23 Dec 2026: the clip is the high-speed liftoff from ignition to the plume filling the frame; the photograph is cropped to the climbing rocket over pads 39A and 39B.",
+  "items": [
+    {
+      "id": "falcon-9",
+      "file": "falcon-9-at-24-to-44.mp4",
+      "sources": [
+        {
+          "url": "https://images-assets.nasa.gov/video/KSC-20260213-MH-CSH01-0001-CCP_SpaceX_Crew_12_Launch_Clips-M19013/KSC-20260213-MH-CSH01-0001-CCP_SpaceX_Crew_12_Launch_Clips-M19013~large.mp4",
+          "credit": "NASA/Cory S Huston, SpaceX Crew-12 launch, 13 February 2026, public domain"
+        }
+      ]
+    },
+    {
+      "id": "starlink-launch",
+      "file": "starlink-launch.jpg",
+      "crop": "2160:3840:1608:900",
+      "sources": [
+        {
+          "url": "https://images-assets.nasa.gov/image/KSC-20220421-PH-KLS01_0054/KSC-20220421-PH-KLS01_0054~orig.JPG",
+          "credit": "NASA/Kim Shiflett, a Falcon 9 with Starlink satellites, 21 April 2022, public domain"
+        }
+      ]
+    }
+  ]
+}

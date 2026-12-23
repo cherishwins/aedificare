@@ -184,7 +184,7 @@ async function check(S, { quiet = false } = {}) {
   const used = new Set();
   // The script's flows walked in both frames as the render walks them, each party keeping its place (chart.mjs,
   // flowRing), to say where two boxes would meet at those places and the flow is laid out evenly instead.
-  const frames = [false, true].map((short) => ({ C: shotContext({ S, short, dir: DIR }), ring: null, name: short ? 'the Short' : 'the film' }));
+  const frames = [false, true].map((short) => ({ C: shotContext({ S, short, dir: DIR, full: true }), ring: null, name: short ? 'the Short' : 'the film' }));
   // The words spoken while a cut tag's shot is on screen: from its word to the next cut, across paragraphs
   // (a tags-only line holds in silence and the next paragraph plays over it); a clip or a cutting tags line ends it.
   const onScreen = (bi, e) => {
@@ -249,11 +249,17 @@ async function check(S, { quiet = false } = {}) {
         issues.push(...e.tag.errors);
         if (b.events.some((o) => o !== e && o.anchor === e.anchor && o.tag.kind === 'pop' && b.events.indexOf(o) > b.events.indexOf(e))) issues.push(`two pops on one word; they would land on each other: "${e.tag.text}"`);
       }
+      if ((OWNER.includes(e.tag.kind) || e.tag.ground !== undefined) && e.tag.errors) issues.push(...e.tag.errors.filter((x) => !issues.includes(x)));
       if (e.tag.kind === 'page') checkPage(S, e, issues, warnings, used);
       if (['fig', 'over', 'pop'].includes(e.tag.kind) && /\d/.test(e.tag.value ?? e.tag.text) && !cites.length) issues.push(`figure "${e.tag.value ?? e.tag.text}" sits in a paragraph with no citation`);
     }
   }
   for (const id of Object.keys(S.sources)) if (!used.has(id)) issues.push(`${id} is listed but never cited`);
+  const slaps = S.blocks.flatMap((b) => b.events || []).filter((e) => e.tag.ground === 'flash');
+  if (slaps.length > 1) issues.push(`${slaps.length} cards on Flash; it is the one line a film turns on, so one a script ("${slaps[1].tag.args[0]}" is the second)`);
+  const bytes = measuredDescription();
+  if (bytes > 5000) issues.push(`the description will run about ${bytes.toLocaleString('en')} bytes and YouTube takes 5,000; shorten the source titles or the credit lines`);
+  for (const x of overlongShots()) (x.over > 0.1 ? issues : warnings).push(x.text);
   // An edition film's facts are the page's (override 7, the checker it promised): every number spoken, and every
   // number on a computed surface, is on the built page's text (tools/lib/facts.mjs), or the check fails and names
   // it with its line. Wording is free, so a spoken word off the page is nothing; a surface's word off the page is a
@@ -386,7 +392,7 @@ function checkPage(S, e, issues, warnings, used) {
   }
   if (rec.self && !rec.greyText) { issues.push(`${where}: our page ${rec.page}'s capture (${rec.readAt.slice(0, 10)}) predates grey text, so its type carries colours the kit does not have; capture it again (node tools/capture.mjs ${FILE} --page "${e.tag.body}")`); return; }
   for (const short of [false, true]) {
-    const v = pageView(shotContext({ S, short, dir: DIR, slug: SLUG, capture: FILE }), rec, shot);
+    const v = pageView(shotContext({ S, short, dir: DIR, slug: SLUG, capture: FILE, full: true }), rec, shot);
     if (v.error) issues.push(`${where}: ${v.error}`);
     else if (v.card) warnings.push(`${where}: the ${short ? 'Short' : 'film'} shows the shot's quote card (${CARD_WHY[v.card]})`);
   }
@@ -398,7 +404,7 @@ const SLUG = S.meta.slug || path.basename(FILE, '.md');
 const DIR = path.join('brand/youtube', `ep-${SLUG}`);
 // What every shot is built from: the script, the frame with its margins and type sizes, the footage folder, and the
 // pages tools/capture.mjs shot for this script (DIR/pages).
-const C = shotContext({ S, short: SHORT, dir: DIR, slug: SLUG, capture: FILE });
+const C = shotContext({ S, short: SHORT, dir: DIR, slug: SLUG, capture: FILE, full: true });
 const FOOT = C.FOOT;
 fs.mkdirSync(FOOT, { recursive: true });
 const SEED = (S.meta.date || '').replace(/-/g, '').slice(2) || '0';
@@ -555,14 +561,19 @@ function shortPlan(T) {
   return kept;
 }
 
-/** Shots cut from one film share its credit line, their ids in front: "meter, turbine-hall: The Power to Serve ...". */
+/** A shot the Short does not use: a plain field in Void, its exact frames long, encoded as every segment is. */
+function holdPlace(C, work, s, i) {
+  const n = Math.max(1, Math.round(s.end * FPS) - Math.round(s.t * FPS)), out = path.join(work, `${String(i).padStart(3, '0')}.mp4`);
+  ff(['-f', 'lavfi', '-i', `color=c=${VOID.replace('#', '0x')}:s=${C.W}x${C.H}:r=${FPS}`, '-frames:v', String(n), '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '16', '-pix_fmt', 'yuv420p', '-r', String(FPS), '-an', out], 'a place held');
+  return out;
+}
+
+/**
+ * The credits as a viewer needs them: each source once. credits.txt puts our shot ids in front ("board-floor: 'The Big
+ * Board' (1958), ..."), which mean nothing outside this repo and took a tenth of YouTube's 5,000 bytes (23 Dec 2026).
+ */
 function foldCredits(lines) {
-  const by = new Map();
-  for (const l of lines) {
-    const m = /^([^:]+):\s*(.+)$/.exec(l), key = m ? m[2] : l;
-    by.set(key, [...(by.get(key) || []), ...(m ? [m[1].trim()] : [])]);
-  }
-  return [...by].map(([credit, ids]) => (ids.length ? `${ids.join(', ')}: ${credit}` : credit));
+  return [...new Set(lines.map((l) => (/^[a-z0-9][a-z0-9-]*(?:, [a-z0-9-]+)*:\s*(.+)$/.exec(l) || [null, l])[1]))];
 }
 
 /**
@@ -581,7 +592,6 @@ function describe(T, bedLine) {
   if (entries.length && entries.length < 3) warnOnce(`episode: ${entries.length} chapter(s); YouTube shows chapters from three, so the description lists none`);
   else if (brief.length) warnOnce(`episode: chapter(s) under ten seconds (${brief.map((c) => c.text).join(', ')}); YouTube then shows no chapters at all, so the description lists none; move or merge the heading`);
   else chapterLines = entries.map((c) => `${mmss(c.t)} ${c.text}`);
-  const sources = Object.values(S.sources).map((s, i) => `${i + 1}. ${s.pub}, ${s.title} (${s.date}) ${s.url}`);
   const creditsFile = path.join(FOOT, 'credits.txt');
   const credits = fs.existsSync(creditsFile) ? fs.readFileSync(creditsFile, 'utf8').trim().split('\n').filter(Boolean) : [];
   const bad = credits.filter((l) => /[<>]/.test(l));
@@ -590,24 +600,78 @@ function describe(T, bedLine) {
   const inUse = [...new Set(T.shots.filter((s) => OWNER.includes(s.tag.kind) && footageFile(C, s.tag.id)).map((s) => s.tag.id))];
   const uncredited = inUse.filter((id) => !credits.some((l) => l.toLowerCase().startsWith(`${id.toLowerCase()}:`)));
   if (uncredited.length) warnOnce(`episode: ${uncredited.length} file(s) in use with no line in footage/credits.txt ("id: source, licence"): ${uncredited.join(', ')}`);
+  const text = descriptionText({ chapterLines, credits, voice: `${T.N.model} ${T.N.voice}`, bedLine });
+  const bytes = Buffer.byteLength(text);
+  if (bytes > 5000) { console.error(`episode: the description runs ${bytes.toLocaleString('en')} bytes and YouTube takes 5,000; shorten the source titles or the credits lines`); process.exit(1); }
+  return text;
+}
+
+/** The description's own words, so `check` can measure them before a word is voiced (measuredDescription). */
+function descriptionText({ chapterLines, credits, voice, bedLine }) {
   const firstP = S.blocks.find((x) => x.kind === 'p');
-  const text = [
+  return [
     // An edition film's description opens with the edition's link, as the edition films' do (owner, 20 Oct 2026).
     ...(S.E ? [SITE.origin + S.E.path] : []),
     S.meta.hook || firstP.text,
     '',
     ...chapterLines, ...(chapterLines.length ? [''] : []),
     'Sources:',
-    ...sources,
+    ...Object.values(S.sources).map((s, i) => `${i + 1}. ${s.pub}, ${s.title} (${s.date}) ${s.url}`),
     '',
     ...(credits.length ? ['Footage:', ...foldCredits(credits), ''] : []),
-    `Voice: synthetic, ${T.N.model} ${T.N.voice}. Quotes are the speakers' own words, cited above.`,
+    `Voice: synthetic, ${voice}. Quotes are the speakers' own words, cited above.`,
     bedLine,
     SITE.origin,
   ].join('\n');
-  const bytes = Buffer.byteLength(text);
-  if (bytes > 5000) { console.error(`episode: the description runs ${bytes.toLocaleString('en')} bytes and YouTube takes 5,000; shorten the source titles or the credits lines`); process.exit(1); }
-  return text;
+}
+
+/**
+ * Shots whose words outrun the stretch of footage somebody watched, from the script alone. The render stops on one
+ * (pastOutPoint), but only after the voice is bought, and one at a time: the SoftBank film had four (2026-12-23).
+ * The stretch is the file's own name, on disk or in the fetch manifest; the length is the words at PACE, the
+ * channel's voice over four public films, 11.3 to 12.5 with their silences, so a near thing is a warning and only a
+ * clear overrun fails.
+ */
+const PACE = 12; // characters a second, spaces included
+function overlongShots() {
+  const manifest = FILE.replace(/\.md$/, '.fetch.json');
+  const named = fs.existsSync(manifest) ? JSON.parse(fs.readFileSync(manifest, 'utf8')).items || [] : [];
+  const cuts = []; let at = 0, waiting = [];
+  for (const b of S.blocks) {
+    if (b.kind === 'tags') { waiting.push(...b.events); continue; }
+    if (b.kind === 'clip') { cuts.push({ tag: b.tag, at }); at += b.tag.dur || 6; cuts.push({ tag: { kind: 'after' }, at }); continue; }
+    if (b.kind !== 'p') continue;
+    const events = [...waiting.map((e) => ({ ...e, anchor: 0 })), ...b.events]; waiting = [];
+    for (const e of events) if (CUTS.includes(e.tag.kind)) cuts.push({ tag: e.tag, at: at + b.tokens.slice(0, e.anchor).join(' ').length / PACE });
+    at += b.text.length / PACE + 0.55;
+  }
+  return cuts.flatMap(({ tag, at: t }, i) => {
+    const file = ['footage', 'gag'].includes(tag.kind) && (footageFile(C, tag.id)?.file || named.find((x) => x.id === tag.id)?.file);
+    const m = file && /-at-([\d.]+)-to-([\d.]+?)\.[a-z0-9]+$/i.exec(file);
+    const needs = (cuts[i + 1]?.at ?? at) - t;
+    // Past six beats a shot with no out-point is cut into pieces from the whole rest of the file, watched or not.
+    if (!m) return tag.kind === 'footage' && file && needs > 5.4 && !/\.(jpe?g|png|webp|tiff?)$/i.test(file) ? [{ over: 0, text: `${tag.id}: its words run about ${needs.toFixed(1)} s and ${path.basename(file)} names no out-point, so later pieces come from anywhere in the rest of the file; name the stretch somebody watched (-at-A-to-B)` }] : [];
+    const has = m[2] - m[1];
+    return needs > has * 0.95 ? [{ over: needs / has - 1, text: `${tag.id}: its words run about ${needs.toFixed(1)} s and the stretch chosen is ${has.toFixed(1)} s; cut to something else sooner, or choose a longer stretch by eye` }] : [];
+  });
+}
+
+/**
+ * The description's size before anything is spoken: the render measures it too, but only once the voice is paid for,
+ * and the SoftBank script ran 686 bytes over when its fetched footage got its credit lines (2026-12-23). The credits
+ * are the ones on disk, or the first source's of every shot the fetch manifest names; the owner's own are unknown.
+ */
+function measuredDescription() {
+  const file = path.join(FOOT, 'credits.txt'), manifest = FILE.replace(/\.md$/, '.fetch.json');
+  const credits = fs.existsSync(file) ? fs.readFileSync(file, 'utf8').trim().split('\n').filter(Boolean) : [];
+  if (fs.existsSync(manifest)) for (const it of JSON.parse(fs.readFileSync(manifest, 'utf8')).items || []) {
+    if (it.sources?.[0]?.credit && !credits.some((l) => l.toLowerCase().startsWith(`${it.id.toLowerCase()}:`))) credits.push(`${it.id}: ${it.sources[0].credit}`);
+  }
+  const heads = S.blocks.filter((x) => x.kind === 'h2');
+  return Buffer.byteLength(descriptionText({
+    chapterLines: heads.length > 2 ? [...heads.map((h) => `00:00 ${h.text}`), ''] : [], credits,
+    voice: `eleven_v4_turbo ${NARRATE_AS.split(':').pop()}`, bedLine: 'Music: computed from r = cos(kθ), seed 20261223; no third-party audio.',
+  }));
 }
 
 async function render() {
@@ -622,7 +686,12 @@ async function render() {
   // Said before the first frame: the Short's plan, the description's length, the chapters YouTube will show, the credits.
   const music = arg('--music', 'bed');
   const bedLine = (bedFile) => bedFile === null ? 'Music: none.' : music === 'bed' ? `Music: computed from r = cos(kθ), seed ${SEED}; no third-party audio.` : `Music: ${path.basename(bedFile)} (add the licence credit here)`;
-  if (SHORT) shortPlan(T); else describe(T, bedLine(music === 'none' ? null : music));
+  const keep = SHORT ? shortPlan(T) : null;
+  // What the Short's chapters leave out is never drawn: 43 of the PJM film's 58 tall shots were rendered, graded and
+  // encoded to be thrown away (23 Dec 2026). A plain field of the same length holds each one's place, so every time in
+  // the film still means what it meant and the cut below is unchanged.
+  const wanted = (x) => !keep || keep.some(([a, b]) => x.t < b && x.end > a);
+  if (!SHORT) describe(T, bedLine(music === 'none' ? null : music));
   // The pops, planned before the first frame too. popEnd ends one at the next tag, so one left under half a second
   // before it cannot be read and stops the render, as the re-cut refuses it (tools/cuts.mjs MIN), and two at once (two
   // on one word, which the check names too) would land on each other; one over a shot or an overlay that spends Acid
@@ -642,11 +711,10 @@ async function render() {
   const t0 = Date.now();
 
   // Footage past a named out-point was never looked at: stop here, before the first frame, not at that shot.
-  for (const s of T.shots) {
-    if (!OWNER.includes(s.tag.kind)) continue;
-    const past = pastOutPoint(footageFile(C, s.tag.id), Math.max(1, Math.round(s.end * FPS) - Math.round(s.t * FPS)) / FPS);
-    if (past) { console.error(`episode: ${past}`); process.exit(1); }
-  }
+  // Every one of them, so they are mended in one go.
+  const past = T.shots.filter((s) => OWNER.includes(s.tag.kind)).map((s) => [s, pastOutPoint(footageFile(C, s.tag.id), Math.max(1, Math.round(s.end * FPS) - Math.round(s.t * FPS)) / FPS)]).filter(([, p]) => p);
+  for (const [s, p] of past) console.error(`episode: at ${s.t.toFixed(1)} s, ${p}`);
+  if (past.length) process.exit(1);
   // Brand check over every computed surface we typed; quoted words are someone else's and are checked by --online, not by the kit.
   const b = await browser();
   const { ctx, page: pg, show, shot } = await openContext(b, C.F, { frame: 'png' });
@@ -656,13 +724,13 @@ async function render() {
   const segs = [];
   const missing = new Set();
   const R = { work, brandDir, words: T.words, pg, show, shot, missing, lastChart: null, flowRing: null };
-  for (let i = 0; i < T.shots.length; i++) segs.push(...await renderSegment(C, R, T.shots[i], i));
+  for (let i = 0; i < T.shots.length; i++) segs.push(...(wanted(T.shots[i]) ? await renderSegment(C, R, T.shots[i], i) : [holdPlace(C, work, T.shots[i], i)]));
   // Overlays: one transparent still each, cut in and out on the word.
   const overs = [];
-  for (const [j, o] of T.overs.entries()) overs.push(await renderOverlay(C, R, o, j));
+  for (const [j, o] of T.overs.entries()) if (wanted(o)) overs.push(await renderOverlay(C, R, o, j));
   // Pops: four stills each, three landing and the landed word (tools/lib/shots.mjs renderPop), Acid or Flash as planned above.
   const pops = [];
-  for (const [j, o] of T.pops.entries()) pops.push(await renderPop(C, R, o, j));
+  for (const [j, o] of T.pops.entries()) if (wanted(o)) pops.push(await renderPop(C, R, o, j));
   // Thumbnails: a frame of the named shot, graded, with two lines of type. Up to three variants for YouTube's
   // Test & Compare (thumb/thumbframe, thumb2/thumbframe2, thumb3/thumbframe3; a variant without its own frame
   // uses the first one's): thumb.png, thumb-b.png, thumb-c.png.
@@ -742,10 +810,12 @@ async function render() {
   if (bedFile) fin.push('-i', bedFile);
   const ov = [];
   let last = '0:v';
+  // Each overlay's still is read once and its one frame held (overlay's eof_action is repeat), shown between its times.
+  // Looped, it was decoded again for every frame of the film: about 8 s of a minute's encode apiece (measured 26 Oct 2026).
   overs.forEach((o, j) => {
-    fin.push('-loop', '1', '-i', o.png);
+    fin.push('-i', o.png);
     const idx = 2 + (bedFile ? 1 : 0) + j;
-    ov.push(`[${last}][${idx}:v]overlay=0:0:enable='between(t,${o.t.toFixed(3)},${o.end.toFixed(3)})':shortest=1[o${j}]`);
+    ov.push(`[${last}][${idx}:v]overlay=0:0:enable='between(t,${o.t.toFixed(3)},${o.end.toFixed(3)})'[o${j}]`);
     last = `o${j}`;
   });
   // The pops as one sparse layer over everything (as tools/cuts.mjs composes them): each still one frame at its first
@@ -809,7 +879,7 @@ async function render() {
     fs.writeFileSync(path.join(DIR, 'sheet-short.txt'), `Title: ${S.meta.title}\n\nDescription:\n${description}\n\nCaptions: captions-short.srt (English). Licence: Standard YouTube Licence. YouTube files it as a Short by its shape and length.\n`);
     console.log(`episode: ${short} ${len.toFixed(1)} s from ${segs.length - 1} chapter(s) and the ${T.record ? 'record and the dove' : 'end card'}, ${Math.round(fs.statSync(short).size / 1048576)} MB, ${((Date.now() - t0) / 60000).toFixed(1)} min wall`);
     if (missing.size) console.log(`episode: ${missing.size} shot(s) still slates: ${[...missing].join(', ')}`);
-    longHolds(T);
+    longHolds({ shots: T.shots.filter(wanted) });
     return;
   }
   fs.writeFileSync(path.join(DIR, 'captions.srt'), srt(cues));

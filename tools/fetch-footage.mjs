@@ -15,7 +15,9 @@
  * The manifest, typed once per episode beside its script:
  *
  *   { "items": [ { "id": "pjm-night", "file": "pjm-night.jpg",
- *       "crop": "2320:1305:3990:1050",                       optional, a still only (ffmpeg w:h:x:y)
+ *       "crop": "2320:1305:3990:1050",                       optional (ffmpeg w:h:x:y); a video is encoded
+ *                                                            again, its times unmoved, so black bars baked
+ *                                                            into a file never reach the film
  *       "sources": [ { "url": "https://…", "credit": "NASA …, public domain" }, … ] } ] }
  *
  * What it holds to:
@@ -46,6 +48,11 @@ const ARCHIVES = [
   'tile.loc.gov',           // the Library of Congress
   'live.staticflickr.com',  // a government account's photographs (DOE posts as United States Government Work)
   'mediasvc.eurekalert.org',
+  'www.energy.gov',         // the Energy Department's own pages: its photographs are US government work (23 Dec 2026)
+  'imagery.nationalmap.gov', // the US Geological Survey's National Map: the NAIP aerials, public domain (23 Dec 2026)
+  'svs.gsfc.nasa.gov',      // NASA's Scientific Visualization Studio at Goddard
+  'voa-video-ns.akamaized.net', // where Voice of America, whose own video is public domain, keeps its programmes
+  'd34w7g4gy10iej.cloudfront.net', // where DVIDS, the military's public-domain library, keeps its video files
 ];
 const REFUSED = /(^|\.)(youtube\.com|youtu\.be|googlevideo\.com|ytimg\.com)$/i;
 const MAX = 1.5 * 2 ** 30;
@@ -71,12 +78,26 @@ function allowed(u) {
   return null;
 }
 
+/**
+ * One request, picked up where it broke. archive.org drops long transfers (four in one afternoon, 23 Dec 2026: a 1.4 GB
+ * reel stopped at 137 MB, a White House recording at 120), and a shot given up on the first drop is a slate in the film.
+ * Only a broken connection is asked again; an answer, a refusal included, is final.
+ */
+const BROKE = new Set([7, 16, 18, 28, 35, 52, 55, 56, 92]);
 function curl(url, out) {
-  const r = spawnSync('curl', ['-sS', '--proto', '=https', '--max-time', '1800', '--max-filesize', String(MAX),
-    '-o', out, '-w', '%{http_code}\t%{content_type}\t%{redirect_url}', url], { encoding: 'utf8' });
-  if (r.status !== 0) return { error: (r.stderr || `curl exited ${r.status}`).trim() };
-  const [code, type, next] = r.stdout.split('\t');
-  return { code: +code, type, next };
+  let error = '';
+  for (let go = 0; go < 6; go++) {
+    const have = go && fs.existsSync(out) ? fs.statSync(out).size : 0;
+    if (go) spawnSync('sleep', [String(2 ** go)]);
+    const r = spawnSync('curl', ['-sS', '--proto', '=https', '--max-time', '1800', '--max-filesize', String(MAX), ...(have ? ['-C', String(have)] : []),
+      '-o', out, '-w', '%{http_code}\t%{content_type}\t%{redirect_url}', url], { encoding: 'utf8' });
+    if (r.status === 0) { const [code, type, next] = r.stdout.split('\t'); return { code: +code === 206 ? 200 : +code, type, next }; }
+    error = (r.stderr || `curl exited ${r.status}`).trim();
+    // 33: the server cannot resume, so what came down is dropped and the next try starts again.
+    if (r.status === 33) { fs.rmSync(out, { force: true }); continue; }
+    if (!BROKE.has(r.status)) break;
+  }
+  return { error };
 }
 
 /** Follows redirects one hop at a time so that every hop is checked against the archives. */
@@ -91,7 +112,8 @@ function download(url, out) {
     if (r.error) return r.error;
     if (r.code >= 300 && r.code < 400 && r.next) { url = r.next; continue; }
     if (r.code !== 200) return `HTTP ${r.code}`;
-    if (!/^(image|video)\//i.test(r.type)) return `answered ${r.type || 'no content type'}, not an image or a video`;
+    // DVIDS's own host answers octet-stream for its video: untyped bytes pass here and must still decode below.
+    if (!/^(image|video)\/|^(application|binary)\/octet-stream/i.test(r.type)) return `answered ${r.type || 'no content type'}, not an image or a video`;
     got.set(asked, out);
     return null;
   }
@@ -106,6 +128,8 @@ const credits = path.join(dir, 'credits.txt');
 const credited = new Set((fs.existsSync(credits) ? fs.readFileSync(credits, 'utf8') : '').split('\n')
   .map((l) => norm(l.split(':')[0].trim())).filter(Boolean));
 let fetched = 0, kept = 0, missing = 0;
+const wholes = []; // the files crops were cut from, removed at the end
+const cut = new Map(); // url and crop -> the file already cut that way
 
 for (const it of manifest.items) {
   const id = norm(it.id);
@@ -123,9 +147,22 @@ for (const it of manifest.items) {
     if (!dims) { fs.rmSync(tmp, { force: true }); warn(`${it.id}: ${src.url} does not decode as a picture`); continue; }
     const out = path.join(dir, it.file);
     if (it.crop) {
-      const c = spawnSync('ffmpeg', ['-v', 'error', '-y', '-i', tmp, '-vf', `crop=${it.crop}`, '-q:v', '2', out]);
-      fs.rmSync(tmp, { force: true });
-      if (c.status !== 0) { warn(`${it.id}: the crop ${it.crop} failed on ${dims}`); continue; }
+      const key = `${src.url}|${it.crop}`;
+      const moving = !/\.(jpe?g|png|webp|tiff?)$/i.test(it.file);
+      if (moving && cut.has(key)) fs.copyFileSync(cut.get(key), out); // an earlier shot has cut this film to this crop already
+      else {
+        // Nothing past a named out-point is ever shown, so nothing past the last one this crop needs is encoded.
+        const stops = manifest.items.filter((o) => o.crop === it.crop && o.sources.some((x) => x.url === src.url)).map((o) => /-to-([\d.]+?)\.[a-z0-9]+$/i.exec(o.file));
+        const how = moving
+          ? [...(stops.every(Boolean) ? ['-t', String(Math.max(...stops.map((m) => +m[1])) + 1)] : []), '-map', '0:v:0', '-map', '0:a:0?', '-c:v', 'libx264', '-crf', '16', '-preset', 'fast', '-pix_fmt', 'yuv420p', '-c:a', 'copy']
+          : ['-q:v', '2'];
+        const c = spawnSync('ffmpeg', ['-v', 'error', '-y', '-i', tmp, '-vf', `crop=${it.crop}`, ...how, out]);
+        if (c.status !== 0) { fs.rmSync(tmp, { force: true }); fs.rmSync(out, { force: true }); warn(`${it.id}: the crop ${it.crop} failed on ${dims}`); continue; }
+        if (moving) cut.set(key, out);
+      }
+      // The whole file stays until the last shot is cut: four shots of the CleanSpark film come from one 635 MB
+      // programme, and each crop used to throw it away, ask the archive for it again and encode it again (23 Dec 2026).
+      if (got.get(src.url) === tmp) { const whole = path.join(dir, `.whole-${wholes.length}`); fs.renameSync(tmp, whole); wholes.push(whole); got.set(src.url, whole); } else fs.rmSync(tmp, { force: true });
     } else { fs.renameSync(tmp, out); got.set(src.url, out); }
     if (!credited.has(id)) fs.appendFileSync(credits, `${it.id}: ${src.credit}\n`);
     console.log(`${it.id}: ${it.file} (${dims.replace(',', ' x ')}${it.crop ? `, cropped ${it.crop}` : ''}) from ${new URL(src.url).hostname}`);
@@ -135,4 +172,5 @@ for (const it of manifest.items) {
   }
   if (!done) { warn(`${it.id}: no source supplied it, so it renders as a slate`); missing++; }
 }
+for (const w of wholes) fs.rmSync(w, { force: true });
 console.log(`fetch-footage: ${fetched} fetched, ${kept} the owner's, ${missing} still to find`);

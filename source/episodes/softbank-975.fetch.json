@@ -1,0 +1,150 @@
+{
+  "about": "The public-domain shots tools/fetch-footage.mjs fetches for softbank-975.md: all of them since 23 Dec 2026, so nothing waits on the owner. Each in-point, out-point and crop was set by eye from contact sheets of the file itself (softbank-975-footage.md says what is on screen and what was wrong with the in-points typed from thumbnails in October).",
+  "items": [
+    {
+      "id": "sb-tokyo",
+      "file": "sb-tokyo.jpg",
+      "sources": [
+        {
+          "url": "https://images-assets.nasa.gov/image/iss036e030793/iss036e030793~orig.jpg",
+          "credit": "NASA, ISS036-E-30793, 2013, public domain"
+        }
+      ]
+    },
+    {
+      "id": "sb-tokyo-2",
+      "file": "sb-tokyo-2.jpg",
+      "sources": [
+        {
+          "url": "https://eol.jsc.nasa.gov/DatabaseImages/ESC/large/ISS036/ISS036-E-30796.JPG",
+          "credit": "NASA, ISS036-E-30796, 2013, public domain"
+        }
+      ]
+    },
+    {
+      "id": "money-press",
+      "file": "money-press-at-321.7-to-330.8.mp4",
+      "crop": "984:554:143:90",
+      "sources": [
+        {
+          "url": "https://archive.org/download/WashingtonStoriesBureauOfEngravingAndPrintingEngraving/Washington%20Stories%20Bureau%20of%20Engraving%20and%20Printing--Engraving.mp4",
+          "credit": "National Archives, Bureau of Engraving and Printing, public domain"
+        }
+      ]
+    },
+    {
+      "id": "server-hall",
+      "file": "server-hall-at-74.6-to-87.8.mp4",
+      "sources": [
+        {
+          "url": "https://images-assets.nasa.gov/video/ARC-20190821-AAV3214-ModularSupercomputer-BRollResource-NASAWeb/ARC-20190821-AAV3214-ModularSupercomputer-BRollResource-NASAWeb~orig.mp4",
+          "credit": "NASA Ames, 2019, public domain"
+        }
+      ]
+    },
+    {
+      "id": "carousel",
+      "file": "carousel-at-421.8-to-424.4.mp4",
+      "crop": "640:360:0:12",
+      "sources": [
+        {
+          "url": "https://archive.org/download/ConeyIsl1940/ConeyIsl1940.mp4",
+          "credit": "Coney Island, 1940s, Prelinger, public domain"
+        }
+      ]
+    },
+    {
+      "id": "son-stargate",
+      "file": "son-stargate-at-402.5.mp4",
+      "sources": [
+        {
+          "url": "https://archive.org/download/youtube-X5gMiDnYEds/X5gMiDnYEds.mp4",
+          "credit": "The White House, 21 Jan 2025, public domain"
+        }
+      ]
+    },
+    {
+      "id": "son-roosevelt",
+      "file": "son-roosevelt-at-593-to-611.mp4",
+      "sources": [
+        {
+          "url": "https://archive.org/download/youtube-X5gMiDnYEds/X5gMiDnYEds.mp4",
+          "credit": "The White House, 21 Jan 2025, public domain"
+        }
+      ]
+    },
+    {
+      "id": "altman-listens",
+      "file": "altman-listens-at-641-to-661.mp4",
+      "sources": [
+        {
+          "url": "https://archive.org/download/youtube-X5gMiDnYEds/X5gMiDnYEds.mp4",
+          "credit": "The White House, 21 Jan 2025, public domain"
+        }
+      ]
+    },
+    {
+      "id": "wall-street",
+      "file": "wall-street.jpg",
+      "crop": "4351:2447:0:1300",
+      "sources": [
+        {
+          "url": "https://tile.loc.gov/image-services/iiif/service:pnp:highsm:12400:12451/full/pct:100/0/default.jpg",
+          "credit": "Carol M. Highsmith Archive, Library of Congress"
+        }
+      ]
+    },
+    {
+      "id": "tacoma-bridge",
+      "file": "tacoma-bridge-at-122.3-to-125.7.mpg",
+      "sources": [
+        {
+          "url": "https://archive.org/download/SF121/SF121.mpg",
+          "credit": "Tacoma Narrows Bridge, 1940, Prelinger, public domain"
+        }
+      ]
+    },
+    {
+      "id": "sandow-flex",
+      "file": "sandow-flex-at-21.9-to-25.4.mp4",
+      "crop": "1440:810:0:30",
+      "sources": [
+        {
+          "url": "https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00179292/00179292.mp4",
+          "credit": "Edison, Sandow, 1894, Library of Congress"
+        }
+      ]
+    },
+    {
+      "id": "tokyo-street",
+      "file": "tokyo-street-at-40.2-to-59.8.mp4",
+      "sources": [
+        {
+          "url": "https://d34w7g4gy10iej.cloudfront.net/video/2607/DOD_111860453/DOD_111860453.mp4",
+          "credit": "Amn Ethan Manalastas, DVIDS 1016037, 2026, public domain"
+        }
+      ]
+    },
+    {
+      "id": "piketon-site",
+      "file": "piketon-site.jpg",
+      "sources": [
+        {
+          "url": "https://www.energy.gov/sites/default/files/2025-01/PORTS%202024-10-17_10034.jpg",
+          "credit": "US Department of Energy, the Portsmouth Site, 2024"
+        }
+      ]
+    },
+    {
+      "id": "town-dog",
+      "file": "town-dog-at-151.7-to-154.6.mp4",
+      "crop": "620:460:10:8",
+      "sources": [
+        {
+          "url": "https://archive.org/download/tippy_our_town_dog/tippy_our_town_dog.mp4",
+          "credit": "Tippy, Our Town Dog, 1951, Prelinger, public domain"
+        }
+      ]
+    }
+  ]
+}

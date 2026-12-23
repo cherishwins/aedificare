@@ -1,25 +1,40 @@
 # Episode 3 footage: where each shot is
 
-For `cleanspark-meta.md`. Download each file, rename it exactly as the **file**
-column says (the `-at-N` part is where the shot starts, in seconds), and
-attach it to the GitHub Release `footage-cleanspark-meta`; then run the
-`episode` workflow with slug `cleanspark-meta`. A shot left out renders as a
-slate, so the film can go out with any of them missing. The renderer takes
-one file per shot, the first whose name starts with the shot's id, so where
-a report offers two or three frames the first is the file and the others are
-swaps, not extras. Two of the script's hints were wrong and the sheet
-corrects them: Meta's Prineville campus is west and south-west of the town
-(around 44.295 N, 120.885 W, beside the airport and the solar field), not
-east; and there is no Highsmith photograph of Washington County, Georgia, so
-the pine roads come from Harris and Banks counties.
+For `cleanspark-meta.md`. **Nothing here waits on the owner.** Since 23 Dec
+2026 the render fetches every shot itself from
+`cleanspark-meta.fetch.json`, each from a public archive, each looked at on
+contact sheets of the file before its in-point was typed, with the cuts
+inside each stretch measured. A file attached to the Release
+`footage-cleanspark-meta` under the same id still wins.
 
-Checked 3 Oct 2026: every link below answered a one-byte range request (200
-or 206) as the stated type, its licence was read on the item itself or on
-the publisher's own rule, and a thumbnail or frame was fetched and looked
-at; where a check could not be completed the row says so. "Public domain"
-here means a work of the US government (17 U.S.C. 105) or an item marked
-CC0 or Public Domain Mark by its archive. DVIDS search sat behind an AWS
-WAF challenge all day, so its items were reached by id, not by search.
+The film was rewritten that day, so the shot names below are October's and
+the fetch list is right where they differ. What looking changed:
+
+- **The mining hall** is one Voice of America programme cut four times
+  (`rigs-aisle`, `rigs-fans`, `rigs-crew`, `rigs-ladder`), cropped clear of
+  its burnt-in captions and its logo. It is Blockfusion's hall in Niagara
+  Falls, not CleanSpark's, and nothing on screen says otherwise.
+- **"The Big Board"** (1958) is worth more than the trading floor it was
+  picked for: a hand changing a posted price (`board-price`, on the 95.607
+  cents), a ticker, a red telephone being picked up, and a slow push in on a
+  blank engraved certificate.
+- **"Using the Bank"** (1947) has the vault's own brass plates, GOVERNMENT
+  BONDS, MUNICIPAL BONDS, MORTGAGES, for what the notes are secured on.
+- **The cannon in "The General" is not at the seconds October named**, and
+  no frame looked at from 1480 to 1712 s shows it. Keaton's blank
+  stare from the cab, 1488 to 1497 s, is there, and it is the better joke:
+  it lands on "the borrower, in good faith". The boot in "The Gold Rush" is
+  at 998 s in this copy, not 1104.
+- **Not used**: the bank towers (the file answers 404 at the size a film
+  needs), Meta's Oregon campus from the air (the map server returned an
+  error page twice), a data hall being built (never found).
+- **`crane-hook`** replaced the first satellite still, which was murky at the
+  size of a phone: a hook hanging idle in front of a steel frame, on "to
+  build Meta a data centre".
+- `substation` is new, from "The Power to Serve" (1956), a stretch the PJM
+  film does not use.
+
+The table is the search of 3 October, kept for its licences and its swaps.
 
 ## Found
 
