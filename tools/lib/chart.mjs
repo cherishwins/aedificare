@@ -643,8 +643,13 @@ export function chartBody({ type, title, sub, note, sourceLine, rows, fmt, W, H,
     // Two or three parties in an episode's film have the room to be read from across one (`full`).
     // In a Short, three run down the page, left, right, left, with their arrows between: on the narrow ellipse the lower
     // two stood 30 px apart with an arrow in the gap (SoftBank's and CleanSpark's, 23 Dec 2026).
-    const run = full && tall && names.length === 3;
-    const T = run ? { name: 56, hot: 66, mono: 38 } : !full || tall || names.length > 4 ? Z : names.length > 3 ? { name: 50, hot: 58, mono: 34 } : { name: 60, hot: 64, mono: 36 };
+    // The names shrink together until every box stands in the frame and each arrow has 40 px to run before it turns
+    // down; a label is never under 30 px in a Short, so past 32 the ellipse stays.
+    const runW = (n, size) => Math.max(200, Math.round(n.length * size * 0.5 + 64)), wide = X1 - X0;
+    const clears = (size) => { const [a, b, c] = names.map((n) => runW(n, size)); return Math.max(a, b, c) <= wide && Math.max(a, c) + b / 2 + 54 <= wide && b + Math.max(a, c) / 2 + 54 <= wide; };
+    const runName = full && tall && names.length === 3 ? [56, 52, 48, 44, 40, 36, 32].find(clears) : undefined;
+    const run = runName !== undefined;
+    const T = run ? { name: runName, hot: 66, mono: 38 } : !full || tall || names.length > 4 ? Z : names.length > 3 ? { name: 50, hot: 58, mono: 34 } : { name: 60, hot: 64, mono: 36 };
     const boxW = (s) => Math.max(200, Math.round(s.length * T.name * 0.5 + 64)), boxH = Math.round(T.name * 1.9);
     const half = Math.max(...names.map(boxW)) / 2;
     // A flow has no subtitle band to keep clear: it takes the frame from under the title to above the source line.

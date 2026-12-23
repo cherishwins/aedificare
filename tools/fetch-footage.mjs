@@ -157,7 +157,7 @@ for (const it of manifest.items) {
           ? [...(stops.every(Boolean) ? ['-t', String(Math.max(...stops.map((m) => +m[1])) + 1)] : []), '-map', '0:v:0', '-map', '0:a:0?', '-c:v', 'libx264', '-crf', '16', '-preset', 'fast', '-pix_fmt', 'yuv420p', '-c:a', 'copy']
           : ['-q:v', '2'];
         const c = spawnSync('ffmpeg', ['-v', 'error', '-y', '-i', tmp, '-vf', `crop=${it.crop}`, ...how, out]);
-        if (c.status !== 0) { fs.rmSync(tmp, { force: true }); warn(`${it.id}: the crop ${it.crop} failed on ${dims}`); continue; }
+        if (c.status !== 0) { fs.rmSync(tmp, { force: true }); fs.rmSync(out, { force: true }); warn(`${it.id}: the crop ${it.crop} failed on ${dims}`); continue; }
         if (moving) cut.set(key, out);
       }
       // The whole file stays until the last shot is cut: four shots of the CleanSpark film come from one 635 MB
