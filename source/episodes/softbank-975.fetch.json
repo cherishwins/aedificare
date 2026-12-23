@@ -45,6 +45,7 @@
     {
       "id": "carousel",
       "file": "carousel-at-421.8-to-424.4.mp4",
+      "crop": "640:360:0:12",
       "sources": [
         {
           "url": "https://archive.org/download/ConeyIsl1940/ConeyIsl1940.mp4",
@@ -106,6 +107,7 @@
     {
       "id": "sandow-flex",
       "file": "sandow-flex-at-21.9-to-25.4.mp4",
+      "crop": "1440:810:0:30",
       "sources": [
         {
           "url": "https://tile.loc.gov/storage-services/service/mbrs/ntscrm/00179292/00179292.mp4",
