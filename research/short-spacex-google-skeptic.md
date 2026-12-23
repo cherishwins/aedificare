@@ -1,6 +1,6 @@
 # Skeptic check: short-spacex-google.md
 
-Checked 23 Dec 2026 against: the Q3 10-Q (s2, plain text at /tmp/claude-0/s/691660488163/scratchpad/tenq.txt), the 5 Jun FWP (s1, fetched), and reports of SpaceX's 20 May S-1 and Anthropic's 26 Oct S-1. Stopped early at the coordinator's instruction. Untested items are marked **not tested**.
+Checked 23 Dec 2026 against: the Q3 10-Q (s2), the 5 Jun FWP (s1, fetched), and reports of SpaceX's 20 May S-1 and Anthropic's 26 Oct S-1. Stopped early at the coordinator's instruction. Untested items are marked **not tested**.
 
 **Primaries I could not read:** SpaceX's S-1 and 424(b)(4) (s3), and Anthropic's S-1 (https://www.sec.gov/Archives/edgar/data/0002130357/000162828026067168/anthropicpbc-sx1.htm, 14.2 MB, files dated 2026-10-26) and S-1/A no. 3 (https://www.sec.gov/Archives/edgar/data/0002130357/000162828026074338/anthropicpbc-sx1ax3.htm). Each one is over the fetch tool's 10 MB limit. I did not try any other route to them. So I have not seen the s3 wording on Anthropic myself, and the Anthropic S-1 terms below come from press reports of the filing. **FLAG FOR OWNER:** every Anthropic item below is reported as the sources wrote it, neither softened nor sharpened. Before upload, read Anthropic's S-1 directly, from a machine that can open a 14 MB page.
 

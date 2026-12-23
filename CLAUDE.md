@@ -2643,7 +2643,7 @@ for a shortlist for bios and cards, which is a separate deliverable.
 
 0m. **The Grade, checked, and its thesis turned (2026-12-23).** The sample
    of fifteen came back worse than any before it, so the rest followed the
-   same day: seven lanes, a researcher on Haiku and a skeptic on Opus each,
+   same day: seven lanes, a researcher and a skeptic each,
    the main thread settling them, then a second skeptic over the rewritten
    page. Forty numbered claims and one the inventory missed: 10 stand, 27
    amended, 4 wrong (`research/the-grade/VERDICTS.md` has every row). Fourteen
