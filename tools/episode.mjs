@@ -467,8 +467,12 @@ function timeline() {
   if (!cuts.length || cuts[0].t > 2) cuts.unshift({ t: 0, tag: { kind: 'blank' } });
   cuts[0].t = 0;
   if (record) cuts.push({ t: record.t, tag: { kind: 'record', E: S.E, sections: S.E.contents.length, sources: S.built.sources } }, { t: record.end + 0.6, tag: { kind: 'dove' } });
-  const shots = cuts.map((c, i) => ({ ...c, end: i + 1 < cuts.length ? cuts[i + 1].t : end }));
+  // The last cut ends where the body does and the end card takes over. From 26 Oct to 23 Dec 2026 it ran on to the
+  // film's end instead, which laid the end card past the last frame: the PJM film rendered in between had none.
+  const shots = cuts.map((c, i) => ({ ...c, end: i + 1 < cuts.length ? cuts[i + 1].t : record ? end : total }));
   if (!record) shots.push({ t: total, end, tag: { kind: 'end' } });
+  const gap = shots.findIndex((s, i) => Math.abs(s.end - (shots[i + 1]?.t ?? end)) > 0.5 / FPS);
+  if (gap >= 0) { console.error(`episode: the ${shots[gap].tag.kind} at ${shots[gap].t.toFixed(2)} s ends at ${shots[gap].end.toFixed(2)} s, not where the next shot starts`); process.exit(1); }
   const all = events.map((e) => e.t).concat([total]);
   const next = (e) => Math.min(...all.filter((x) => x > e.t + 0.01));
   const overs = events.filter((e) => e.tag.kind === 'over').map((e) => ({ ...e, end: overEnd(e, next(e), words) }));
