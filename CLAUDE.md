@@ -1218,7 +1218,8 @@ for a shortlist for bios and cards, which is a separate deliverable.
   four rows and more put the label and its number on one line over a bar
   that runs the width (`lined`), and three parties of a diagram run down the
   page, their arrows leaving by the side and landing square, because on the
-  narrow ellipse two boxes stood 30 px apart with an arrow in the gap. A block that cannot be read whole at that size gives way to the
+  narrow ellipse two boxes stood 30 px apart with an arrow in the gap. A figure over footage
+  stands in a Void field, as a pop does. A block that cannot be read whole at that size gives way to the
   cells that hold the words, with the row's label (its first cell) and
   everything between them, because a figure is not shown without the
   name of its row (The Markup's ledger showed its 43.3 cell with no
