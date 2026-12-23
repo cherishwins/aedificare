@@ -1172,9 +1172,19 @@ for a shortlist for bios and cards, which is a separate deliverable.
   wrapping inside the card; the card's words are 84 and 62 px, and in
   the Short they wrap as the source line does, inside the panel's
   width, clear of the right 120 px where the Shorts buttons stand (The
-  Markup's ledger card set "an 8" out to x 1,014.5 until 20 Oct). An
-  episode's quote card is not a page shot and keeps its 22 px source
-  line and its width. A block that cannot be read whole at that size gives way to the
+  Markup's ledger card set "an 8" out to x 1,014.5 until 20 Oct). **Since 23 Dec 2026 a
+  Short's cards and charts fill the frame**: a quote's words are as large
+  as fits in a third of its height, 62 to 132 px (`quoteSize`, from the
+  face's own measured advances), an episode's quote card keeps the page
+  shot's width and 30 px source line, and two or three bars stand their
+  numbers over them, each up to 128 px, the longest bar the width of the
+  frame (`few` in `tools/lib/chart.mjs`; where a long source leaves a row
+  under 270 px the old layout stays). Four words at 62 px in the middle
+  of a black tall frame had been the PJM Short's weakest pictures. Drawn
+  over every script's 122 cards and 27 charts with no overrun and no
+  overlap; the film's charts are pixel for pixel as they were, and its
+  quote cards change only where a lit phrase opens the quote: the bar no
+  longer covers part of the quotation mark. A block that cannot be read whole at that size gives way to the
   cells that hold the words, with the row's label (its first cell) and
   everything between them, because a figure is not shown without the
   name of its row (The Markup's ledger showed its 43.3 cell with no
