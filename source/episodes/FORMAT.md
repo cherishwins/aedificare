@@ -239,7 +239,9 @@ allow, so the fewer the better: `$2.08B` reads across a room, `$2,082,500,000`
 does not. A label under a figure is one line of plain facts, at most twelve
 words with the figure. Two typed shots in a row take the two dark grounds in
 turn by themselves. Write dates in tags as ISO or as "4 Sep 2026"; the
-screen always shows the second.
+screen always shows the second. Chart labels of twenty characters or fewer
+keep the large layouts, in the film and the Short; a diagram of three parties
+reads better than one of four.
 
 ## What the owner supplies, and the rules for it
 
@@ -276,7 +278,7 @@ screen always shows the second.
 
 `footage/credits.txt`, one line per file: `id: source, licence`, attached
 to the same Release as the files. The description carries them under
-"Footage:", and the render names every file in use that has no line.
+"Footage:", each source once and without the ids, and the render names every file in use that has no line.
 YouTube's limits are checked before anything renders or uploads: a title
 runs 100 characters at most, a description 5,000 bytes, and neither may
 hold `<` or `>`. Chapters are listed only when YouTube would show them

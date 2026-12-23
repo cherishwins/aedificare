@@ -9,8 +9,8 @@ short: Cold open, The next one
 hook: CleanSpark, a bitcoin miner that lost 987.1 million dollars last year, has borrowed 2.276 billion to build a data centre in Georgia for a Meta subsidiary. Meta guarantees the rent. It does not guarantee the notes. In December, another borrower with Meta behind the rent paid more.
 thumb: $2.276B / BITCOIN MINER
 thumbframe: rigs-aisle
-title2: Meta Borrows at 4.55%. Its Bitcoin-Miner Landlord Pays 7.875%
-thumb2: META 4.55% / MINER 7.875%
+title2: Meta Borrows at 5.85%. Its Bitcoin-Miner Landlord Pays 7.875%
+thumb2: META 5.85% / MINER 7.875%
 thumbframe2: sandersville-aerial
 title3: Two Data Centres for Meta, Two Prices: 8.25% in September, 9.6% in December
 thumb3: SEPT 8.25% / DEC 9.6%
@@ -34,10 +34,16 @@ Bloomberg story that now answers 404 (the old s14): the orders are cut, and
 the yield is our arithmetic from the coupon and the price (s3), which gives
 the same 8.25%.
 
+**Meta's own notes moved after this script's first draft.** 4.550% on 30 Apr
+at 53 basis points over (s10), 5.850% on 3 Nov at 110 (s22, S&P's outlook by
+then negative). So the ladder says "In April", and the last chapter says
+what happened next. The film gives no cause for the move, because neither
+term sheet does.
+
 **The chapter that is new.** On 8 Dec, Applied Digital sold notes due 2031
-for a data centre leased to another Meta subsidiary, whose payments Meta
-guarantees (s19 for the notes; s20, Fortune, for Meta, because Applied
-Digital's release names no tenant). At 95.607 cents they yield about 9.6%,
+for a data centre leased to another Meta subsidiary, with a guaranty from
+Meta (s21, the indenture, which names both; s19, the release of the 8th,
+names neither). At 95.607 cents they yield about 9.6%,
 against 8.25% in September, with the five-year Treasury at 4.86% then and
 4.85% on 8 Dec (s12). Both yields are ours, worked at five full years, twice
 a year, ignoring early repayment and calls. **The first draft called that
@@ -89,12 +95,14 @@ script and the chart say so. The coverage-ratio amortization is s3 and s4. -->
 - s18 | Meta | Third quarter 2026 | 2026-10-21 | https://www.sec.gov/Archives/edgar/data/1326801/000162828026066700/meta-09302026xexhibit991.htm
 - s19 | Applied Digital | Pricing of $1.49 billion of notes | 2026-12-08 | https://www.sec.gov/Archives/edgar/data/1144879/000149315226055870/ex99-1.htm
 - s20 | Fortune | A data center for Meta, on $1.49 billion of debt | 2026-12-10 | https://fortune.com/2026/12/10/meta-ai-data-center-developer-louisiana-debt/
+- s21 | Applied Digital | Indenture for the December notes | 2026-12-14 | https://www.sec.gov/Archives/edgar/data/1144879/000149315226056589/ex4-1.htm
+- s22 | Meta | Term sheet, November notes due 2031 | 2026-11-03 | https://www.sec.gov/Archives/edgar/data/0001326801/000119312526445646/d186765dfwp.htm
 
 ## Cold open
 
 [[footage#sandersville-landsat: Washington County, Georgia, from orbit: the town of Sandersville, pine forest and the white kaolin pits around it]] [[over: $2,276,000,000 | 7.875% · DUE 1 OCT 2031]] A bitcoin miner has borrowed 2.276 billion dollars to build Meta a data centre. [s2, s1] [[footage#rigs-aisle: an aisle of bitcoin mining machines, orange cables, fans at the far end]] The miner is CleanSpark. Last year it took in 576.5 million dollars, [[fig: -$987.1M | CLEANSPARK · THE YEAR TO SEPTEMBER 2026]] all of it from mining bitcoin, and lost 987.1 million. [s17] [[footage#vault-wheel: a guard spinning the wheel of a Federal Reserve vault door, 1989]] CleanSpark does not guarantee the notes. [s16] Neither does Meta. [s16, s1] [[card: META GUARANTEES THE RENT.]] What Meta guarantees is the rent, [[footage#dozer-near: a bulldozer coming straight at the camera over broken ground]] on a building that is not finished. [s1, s17]
 
-[[footage#notes-press: engraved sheets of money coming off a flatbed press, a 1950s government film]] The lenders get 7.875% a year for that. [s3] In December, for another data centre leased to Meta, lenders wanted more. [s19, s20]
+[[footage#notes-press: engraved sheets of money coming off a flatbed press, a 1950s government film]] The lenders get 7.875% a year for that. [s3] In December, for another data centre leased to Meta, lenders wanted more. [s19, s21]
 
 [[title: A Bitcoin Miner Borrowed $2.276 Billion to Build Meta a Data Centre]]
 
@@ -152,16 +160,18 @@ script and the chart say so. The coverage-ratio amortization is s3 and s4. -->
 
 ## The next one
 
-[[footage#board-ring: a red telephone ringing on a stand, The Big Board, 1958]] In December, somebody else tried. [s19] [[fig: $1.49B | APPLIED DIGITAL · NOTES DUE 2031 · PRICED 8 DEC 2026]] Applied Digital's subsidiary sold 1.49 billion dollars of notes, for a data centre in Boyce, Louisiana. [s19] They are due in 2031, too. [s19] [[chart: flow | Another building, the same guarantor | src: s20, s19 | Meta > Its subsidiary=GUARANTEE* | Its subsidiary > Applied Digital=RENT]] The tenant is another Meta subsidiary, and Meta guarantees its payments, Fortune reported. [s20] [[footage#board-phones: a broker on a red telephone, The Big Board, 1958]] The coupon is 8.5%. [s19] [[footage#board-price: a hand changing the prices posted on a board, The Big Board, 1958]] And investors would pay only 95.607 cents on the dollar. [s19]
+[[footage#board-ring: a red telephone ringing on a stand, The Big Board, 1958]] In December, somebody else tried. [s19] [[fig: $1.49B | APPLIED DIGITAL · NOTES DUE 2031 · PRICED 8 DEC 2026]] Applied Digital's subsidiary sold 1.49 billion dollars of notes, for a data centre in Boyce, Louisiana. [s19] They are due in 2031, too. [s19] [[chart: flow | Another building, the same guarantor | src: s21 | Meta > Its subsidiary=GUARANTEE* | Its subsidiary > Applied Digital=RENT]] The tenant is another Meta subsidiary, and the guarantee is Meta's. [s21] [[footage#board-phones: a broker on a red telephone, The Big Board, 1958]] The coupon is 8.5%. [s19] [[footage#board-price: a hand changing the prices posted on a board, The Big Board, 1958]] Investors paid only 95.607 cents on the dollar. [s19]
 
 [[chart: bars | 81 days later, the second building paid more | sub: YIELD TO 2031 AT THE ISSUE PRICE · OUR ARITHMETIC | unit: % | src: s3, s19, s12 | note: FIVE-YEAR TREASURY: 4.86% ON 18 SEP, 4.85% ON 8 DEC | CleanSpark, 18 Sep=8.25 | Applied Digital, 8 Dec=9.6* | 5-year Treasury, 8 Dec=4.85]] In September, CleanSpark's notes yielded about 8.25%. [s3] In December, Applied Digital's yielded about 9.6%, by our arithmetic. [s19] The five-year Treasury had hardly moved: 4.86% then, 4.85% now. [s12]
 
 [[chart: bars | One Meta lease below SoftBank, one above | sub: YIELD AT ISSUE · SOFTBANK'S NOTES, SOLD AT PAR ON 23 SEP · THE OTHERS OUR ARITHMETIC | unit: % | src: s3, s11, s19 | CleanSpark, September=8.25 | SoftBank, 3.5 years=8.625 | SoftBank, 5.5 years=9.25 | Applied Digital, December=9.6*]] In September, CleanSpark paid less than SoftBank's shortest note. [s3, s11] In December, Applied Digital paid more than the 9.25% SoftBank had paid in September. [s19, s11]
 
-[[footage#substation: a slow pan across the insulators of a 1957 substation against the sky]] They are not the same building. Fitch, Fortune reported, pointed to power: a substation, a transmission line, a contract the regulator has yet to approve. [s20] [[fig: $989M | IN ESCROW UNTIL THE POWER CONTRACT IS APPROVED · FITCH, IN FORTUNE]] Until it is, 989 million dollars of the money sits in escrow. [s20] If it is not approved by June 2027, the notes must be repaid. [s20] [[footage#tower: looking up inside a transmission tower, blue sky through the steel]] Meta's guarantee pays the rent. [s20] [[card: RENT PROMISED. POWER PENDING. | ground: flash]] It does not switch on the power.
+[[footage#substation: a slow pan across the insulators of a 1957 substation against the sky]] They are not the same building. Fitch, Fortune reported, pointed to power: a substation, a transmission line, a contract the regulator has yet to approve. [s20] [[fig: $989M | IN ESCROW UNTIL LOUISIANA APPROVES THE POWER CONTRACT]] Until it is, 989 million dollars of the money sits in escrow. [s21] If it is not approved by 30 June 2027, the notes must be repaid. [s21] [[footage#tower: looking up inside a transmission tower, blue sky through the steel]] A guarantee can pay the rent. [[card: RENT PROMISED. POWER PENDING. | ground: flash]] It does not switch on the power.
 
 ## The rung
 
 [[footage#server-close: cable and status lights on a supercomputer rack, close]] So look at the guarantor. [[chart: bars | Meta spent more than its business brought in | sub: $ BILLION · JULY TO SEPTEMBER 2026 | prefix: $ | unit: B | src: s18 | Cash from the business=32.79 | Capital spending=34.91*]] In the quarter to September, Meta's business brought in 32.79 billion dollars of cash. [s18] It spent 34.91 billion on capital. [s18] [[fig: -$2.12B | META FREE CASH FLOW · JULY TO SEPTEMBER 2026]] Its free cash flow was minus 2.12 billion. [s18] It expects to spend at least 135 billion this year. [s18]
+
+[[chart: bars | What Meta itself pays over the Treasury | sub: ITS OWN NOTES DUE 2031 · BASIS POINTS OVER THE TREASURY NOTE | src: s10, s22 | April 2026=53 | November 2026=110*]] And that 4.55% was April. [s10] In November, Meta sold more notes, due the same year, at 5.85%. [s22] In April, lenders had asked 53 hundredths of a point over the Treasury. [s10] In November, 110. [s22]
 
 [[footage#rigs-ladder: a technician on an orange ladder beside a stack of exhaust fans]] At Sandersville, the power now running bitcoin machines goes to the data centre. [s16] [[card: THE MINING STOPS.]] By February 2028, the mining there stops. [s16] [[footage#sandersville-landsat-2: Sandersville, Georgia, from orbit again, closer]] The rent, by then, should have started. [s16] [[card: FIRST INTEREST: APRIL 2027.]] The first interest is due in April 2027. [s3]

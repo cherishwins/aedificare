@@ -568,14 +568,12 @@ function holdPlace(C, work, s, i) {
   return out;
 }
 
-/** Shots cut from one film share its credit line, their ids in front: "meter, turbine-hall: The Power to Serve ...". */
+/**
+ * The credits as a viewer needs them: each source once. credits.txt puts our shot ids in front ("board-floor: 'The Big
+ * Board' (1958), ..."), which mean nothing outside this repo and took a tenth of YouTube's 5,000 bytes (23 Dec 2026).
+ */
 function foldCredits(lines) {
-  const by = new Map();
-  for (const l of lines) {
-    const m = /^([^:]+):\s*(.+)$/.exec(l), key = m ? m[2] : l;
-    by.set(key, [...(by.get(key) || []), ...(m ? [m[1].trim()] : [])]);
-  }
-  return [...by].map(([credit, ids]) => (ids.length ? `${ids.join(', ')}: ${credit}` : credit));
+  return [...new Set(lines.map((l) => (/^[a-z0-9][a-z0-9-]*(?:, [a-z0-9-]+)*:\s*(.+)$/.exec(l) || [null, l])[1]))];
 }
 
 /**

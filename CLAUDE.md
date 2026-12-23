@@ -1214,7 +1214,11 @@ for a shortlist for bios and cards, which is a separate deliverable.
   each tries the length of its arrow on both sides, on one line or two, and
   takes what touches no box, no arrow's head, no other label and not the
   source line; at the apex and nowhere else, as before, the Countersign
-  pilot's ran over boxes and one another. A block that cannot be read whole at that size gives way to the
+  pilot's ran over boxes and one another. **A Short's charts got the same**:
+  four rows and more put the label and its number on one line over a bar
+  that runs the width (`lined`), and three parties of a diagram run down the
+  page, their arrows leaving by the side and landing square, because on the
+  narrow ellipse two boxes stood 30 px apart with an arrow in the gap. A block that cannot be read whole at that size gives way to the
   cells that hold the words, with the row's label (its first cell) and
   everything between them, because a figure is not shown without the
   name of its row (The Markup's ledger showed its 43.3 cell with no
@@ -3955,7 +3959,10 @@ the four new probes (Acid, fonts, roses, reduced-motion stills).
   names a power contract that, unapproved by June 2027, sends the notes
   back, with 989 million dollars in escrow until then. Two true numbers side
   by side make a claim of their own, and that claim needs a source too. The
-  chapter now ends on what a guarantee of the rent leaves out. **A source that dies takes its claims with it**: the Bloomberg
+  chapter now ends on what a guarantee of the rent leaves out. The same
+  skeptic found the indenture (Fortune had stood in for it) and Meta's notes
+  of 3 November: the "Meta borrows at 4.55%" in the title was April's, and
+  the film now ends on what happened to that number. **A source that dies takes its claims with it**: the Bloomberg
   story behind the order book and the yield answers 404, so the orders are
   out and the yield is worked out from the filing.
 
