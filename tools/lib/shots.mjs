@@ -153,8 +153,11 @@ const field = (out, k) => { const m = new RegExp(`^${k}=(.*)$`, 'm').exec(out); 
  */
 export function probeDur(file) {
   if (probeCache.has(file)) return probeCache.get(file);
-  let d = +field(probe(file, ['-show_entries', 'format=duration']), 'duration') || 0;
-  if (!(d > 0)) d = +field(probe(file, ['-select_streams', 'v:0', '-show_entries', 'stream=duration']), 'duration') || 0;
+  // Where the picture stops before the sound, the picture's length: a piece cut to the container's end ran off the
+  // video, looped and decoded a 46-minute broadcast to fill its last frames (2026-12-23).
+  const all = +field(probe(file, ['-show_entries', 'format=duration']), 'duration') || 0;
+  const pic = +field(probe(file, ['-select_streams', 'v:0', '-show_entries', 'stream=duration']), 'duration') || 0;
+  let d = all && pic ? Math.min(all, pic) : all || pic;
   if (!(d > 0)) {
     const out = probe(file, ['-select_streams', 'v:0', '-count_frames', '-show_entries', 'stream=nb_read_frames,r_frame_rate']);
     const [num, den = 1] = field(out, 'r_frame_rate').split('/').map(Number);
@@ -1884,9 +1887,12 @@ export async function renderSegment(C, R, s, i) {
       const across = (i + k) % 2 ? `t/${dk}` : `(1-t/${dk})`;
       const pan = SHORT && s.tag.focus !== undefined ? `clip(in_w*${s.tag.focus}-out_w/2+out_w*0.1*(${across}-0.5),0,in_w-out_w)` : `(in_w-out_w)*${across}`;
       if (SHORT && f.w > f.h && s.tag.focus === undefined) warnOnce(`episode: ${s.tag.id} is wide, so the Short sweeps it edge to edge; "| focus: 50" would hold it on a subject standing half way across`);
-      const fit = tall ? `scale=-2:${H},pad=${W}:${H}:(ow-iw)/2:0:color=${VOID}` : `scale=${Math.round(W * 1.1)}:${Math.round(H * 1.1)}:force_original_aspect_ratio=increase,crop=${W}:${H}:x='${pan}':y='(in_h-out_h)/2'`;
+      // A still is decoded and scaled once and that frame repeated: `-loop 1` did both again for every frame, a minute
+      // and more for three seconds of a 24-megapixel photograph (2026-12-23; the frames are identical).
+      const held = f.still ? 'loop=loop=-1:size=1:start=0,' : '';
+      const fit = tall ? `scale=-2:${H},${held}pad=${W}:${H}:(ow-iw)/2:0:color=${VOID}` : `scale=${Math.round(W * 1.1)}:${Math.round(H * 1.1)}:force_original_aspect_ratio=increase,${held}crop=${W}:${H}:x='${pan}':y='(in_h-out_h)/2'`;
       const piece = n === 1 ? out : out.replace(/\.mp4$/, `-${k}.mp4`);
-      ff([...(f.still ? ['-loop', '1', '-framerate', String(FPS)] : ['-ss', String(from), '-stream_loop', '-1']), '-i', f.file, '-t', String(dk), '-vf',
+      ff([...(f.still ? ['-framerate', String(FPS)] : ['-ss', String(from), '-stream_loop', '-1']), '-i', f.file, '-t', String(dk), '-vf',
         `${fit},${look},fps=${FPS},format=yuv420p`,
         '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '16', '-pix_fmt', 'yuv420p', '-r', String(FPS), '-an', piece], s.tag.id);
       if (n > 1) pieces.push(piece);

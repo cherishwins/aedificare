@@ -1,5 +1,7 @@
 ---
 title: SpaceX Takes In More From AI Than Rockets and Starlink
+title2: A Third of SpaceX's Last Quarter Came From One Unnamed Customer
+title3: SpaceX's AI Arm Spent Twice What It Took In Last Quarter
 slug: short-spacex-google
 date: 2026-12-23
 read: 2026-12-23

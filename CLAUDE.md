@@ -1334,7 +1334,12 @@ for a shortlist for bios and cards, which is a separate deliverable.
   ran 686 over, the Countersign pilot's 841), and a shot whose words, at 12
   characters a second, clearly outrun the stretch of footage its file names
   (`overlongShots`; SoftBank had four). The render still measures both, and
-  now names every overrun at once. `tools/test-sources.mjs` holds the number forms in
+  now names every overrun at once. A footage shot over 5.4 s whose file
+  names no out-point is a warning, because its later pieces come from
+  anywhere in the rest of the file: one was cut from 46 minutes into a White
+  House broadcast nobody had watched. A still is decoded once and its frame
+  held, not read again for every frame (a third of the time, the same
+  picture). `tools/test-sources.mjs` holds the number forms in
   `verify.yml`.
   **A map can light US states** (22 Dec 2026): `[[map: states PA, NJ, ... |
   label]]`, by postal code, one after another in Malachite on Bottle, from

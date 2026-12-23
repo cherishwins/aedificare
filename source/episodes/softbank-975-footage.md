@@ -1,26 +1,37 @@
 # Episode 1 footage: where each shot is
 
-For `softbank-975.md`. Download each file, rename it exactly as the **file**
-column says (the `-at-N` part is where the shot starts, in seconds), and
-attach it to the GitHub Release `footage-softbank-975`; then run the
-`episode` workflow with slug `softbank-975`. A shot left out renders as a
-slate, so the film can go out with any of them missing.
+For `softbank-975.md`. **Nothing here waits on the owner.** Since 23 Dec
+2026 the render fetches every shot itself from
+`softbank-975.fetch.json`, each from a public archive, each looked at on
+contact sheets of the file before its in-point was typed. A file attached
+to the Release `footage-softbank-975` under the same id still wins, so a
+better copy (the White House's 1080p, say) can be dropped in at any time.
 
-Checked 1 Oct 2026, and the six rows added on 3 Oct 2026 checked that day
-from the build sandbox: every link below answered, its licence was read on
-the item itself or the rule that covers it, each media URL answered a
-one-byte range request with the stated type, and a poster frame or
-thumbnail was looked at. No video was downloaded, so where an in-point
-rests on thumbnails the Notes say so. "Public domain" here means a work of
-the US government (17 U.S.C. 105) or an item marked CC0 or Public Domain
-Mark by its archive.
+What looking changed. The October in-points came from archive thumbnails,
+and five of the nine moved: the bridge still stood at 120 s (it
+twists from 122.3), Sandow's first second is a title card (21.9 is the
+flex), the carousel is 421.8, the server aisle 74.6, and the Tokyo street
+at 15 s ran into bowls of ramen (40.2 is the crowd). Two sources were
+replaced. `money-press` was "The Treasury Story" at 440 s, a 1.4 GB file
+that would not come down whole here; the National Archives' engraving short, the
+swap already named below, has sheets of one-dollar bills leaving the
+press at 321.7 s, its black side bars cropped off. `white-dog` was
+Chaplin's "A Dog's Life", in profile, from a restored transfer that draws
+claims; it is now `town-dog`, a terrier panting straight into the lens in
+"Tippy, Our Town Dog" (Encyclopaedia Britannica Films, 1951, Prelinger
+Archives, public domain mark, https://archive.org/details/tippy_our_town_dog,
+151.7 to 154.6 s). The tote bag the owner was to photograph is gone: the
+film shows the page of SoftBank's release that offers it instead.
+
+The table is the search of 1 and 3 October, kept for its licences and its
+swaps. Where a file name or an in-point differs, the fetch list is right.
 
 ## Found
 
 | Shot | File | Item | Licence, as the item states it | Notes |
 |---|---|---|---|---|
 | son-stargate (clip, sound on, 5.2 s) | `son-stargate-at-402.5.mp4` | White House livestream, 21 Jan 2025, "President Trump Gives Remarks Regarding U.S. Infrastructure Investment": https://www.whitehouse.gov/videos/president-trump-gives-remarks-regarding-u-s-infrastructure-investment/ (YouTube `X5gMiDnYEds`; one-click 360p mirror https://archive.org/download/youtube-X5gMiDnYEds/X5gMiDnYEds.mp4) | whitehouse.gov/copyright: "government-produced materials appearing on this site are not copyright protected" | From 402.5 s: "go for 200", then "Now I came back with 500." ending 407.6 s, before the President speaks at 409.6 s. The White House caption track has the line at 6:46.08; he says no "dollars". Prefer the 1080p download; the 360p mirror is soft. A network may claim the pool picture; dispute with the White House copyright page. |
-| son-roosevelt (29 s) | `son-roosevelt-at-552.mp4` | the same livestream file | as above | A wide of the room from 552 s; silent. |
+| son-roosevelt | `son-roosevelt-at-593-to-611.mp4` | the same livestream file | as above | A wide of the room, Altman at the lectern with Son beside, no papers across the lens; silent. |
 | sb-tokyo (10 s, thumbnail C) | `sb-tokyo.jpg` | NASA ISS036-E-30793, Tokyo at night: https://images-assets.nasa.gov/image/iss036e030793/iss036e030793~orig.jpg | NASA photograph, public domain | A still; the renderer pans it. |
 | sb-tokyo-2 (9 s) | `sb-tokyo-2.jpg` | NASA ISS036-E-30796, the same pass: https://eol.jsc.nasa.gov/DatabaseImages/ESC/large/ISS036/ISS036-E-30796.JPG | NASA photograph, public domain | |
 | tokyo-street (29 s) | `tokyo-street-at-15.mp4` | DVIDS 1016037, "Yamanote Line Tokyo", Amn Ethan Manalastas, 13 Jul 2026: https://www.dvidshub.net/video/1016037 (file https://d34w7g4gy10iej.cloudfront.net/video/2607/DOD_111860453/DOD_111860453.mp4) | DVIDS: "Public Domain" | Tokyo Station and the streets along the Yamanote Line; 90 s, so it runs past the shot. |
@@ -35,19 +46,11 @@ Mark by its archive.
 
 ## Credits and the file names
 
-Beside the files, attach `credits.txt` to the same Release: one line per
-file, `id: source, licence`, in the order above (for example
+The fetch writes `credits.txt` itself. For a file of your own, attach a
+`credits.txt` beside it: one line per file, `id: source, licence`, in the order above (for example
 `son-stargate: White House livestream, 21 Jan 2025, public domain`). The
 film's description carries them under "Footage:", and the render names
 every file in use that has no line. Names are matched case-blind, with
 spaces and underscores read as hyphens, so `Son Stargate-at-402.5.MP4`
 still lands; a file whose `-at-` number is past its own end is refused for
 a clip and played from its start for footage, and the render says so.
-Shoot the tote bag landscape: a portrait picture in the wide film sits
-between two black bars rather than filling the frame.
-
-## Still to find
-
-- **tote-bag**: your own photograph of a plain tote bag, released CC0. It is thumbnail A's frame.
-
-The search for the rest finished on 3 Oct 2026.

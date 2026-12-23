@@ -48,7 +48,7 @@ chapter is also a week of the channel.
 | **I** | **What goes in** | | |
 | 1 | The radar that isn't there | drop 3 (gallium, 6G) | to research; the pilot |
 | 2 | The Subtraction | edition, live | done |
-| 3 | The Grade | edition, draft | sources to open |
+| 3 | The Grade | edition, held | checked 23 Dec 2026; the owner's yes on ten lines |
 | **II** | **The loop** | | |
 | 4 | The round trip | drop 4 (surpluses into US AI) | to research |
 | 5 | The Middleman | edition, draft; drop 6 for what moved since | owner's two calls |

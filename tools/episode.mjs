@@ -639,16 +639,19 @@ function overlongShots() {
   const cuts = []; let at = 0, waiting = [];
   for (const b of S.blocks) {
     if (b.kind === 'tags') { waiting.push(...b.events); continue; }
+    if (b.kind === 'clip') { cuts.push({ tag: b.tag, at }); at += b.tag.dur || 6; cuts.push({ tag: { kind: 'after' }, at }); continue; }
     if (b.kind !== 'p') continue;
     const events = [...waiting.map((e) => ({ ...e, anchor: 0 })), ...b.events]; waiting = [];
     for (const e of events) if (CUTS.includes(e.tag.kind)) cuts.push({ tag: e.tag, at: at + b.tokens.slice(0, e.anchor).join(' ').length / PACE });
     at += b.text.length / PACE + 0.55;
   }
   return cuts.flatMap(({ tag, at: t }, i) => {
-    const file = OWNER.includes(tag.kind) && (footageFile(C, tag.id)?.file || named.find((x) => x.id === tag.id)?.file);
+    const file = ['footage', 'gag'].includes(tag.kind) && (footageFile(C, tag.id)?.file || named.find((x) => x.id === tag.id)?.file);
     const m = file && /-at-([\d.]+)-to-([\d.]+?)\.[a-z0-9]+$/i.exec(file);
-    if (!m) return [];
-    const has = m[2] - m[1], needs = (cuts[i + 1]?.at ?? at) - t;
+    const needs = (cuts[i + 1]?.at ?? at) - t;
+    // Past six beats a shot with no out-point is cut into pieces from the whole rest of the file, watched or not.
+    if (!m) return tag.kind === 'footage' && file && needs > 5.4 && !/\.(jpe?g|png|webp|tiff?)$/i.test(file) ? [{ over: 0, text: `${tag.id}: its words run about ${needs.toFixed(1)} s and ${path.basename(file)} names no out-point, so later pieces come from anywhere in the rest of the file; name the stretch somebody watched (-at-A-to-B)` }] : [];
+    const has = m[2] - m[1];
     return needs > has * 0.95 ? [{ over: needs / has - 1, text: `${tag.id}: its words run about ${needs.toFixed(1)} s and the stretch chosen is ${has.toFixed(1)} s; cut to something else sooner, or choose a longer stretch by eye` }] : [];
   });
 }

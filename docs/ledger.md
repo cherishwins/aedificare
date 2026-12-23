@@ -38,7 +38,7 @@ edition's sources are opened first (Decisions log, 11 Oct 2026).
 | Date | Title | Print | Waits on |
 |---|---|---|---|
 | 15 Oct 2026 | Waiting for the Tie-In | Edition 08 | the owner's list at the top of `research/waiting-for-the-tie-in/VERDICTS.md`: each line that could not be opened is read by the owner or cut, and the heading "Move the numbers." kept or retitled (checked 1 Nov 2026, Findings 0l) |
-| 22 Oct 2026 | The Grade | Edition 10 | a sample audit of its sources (Decisions log, 1 Nov 2026; Findings 0i: Chinese-language press, a 63 or 66 conflict) |
+| 22 Oct 2026 | The Grade | Edition 10 | checked 23 Dec 2026 (Findings 0m): the owner's yes on ten reworded lines, `research/the-grade/VERDICTS.md` |
 | 27 Oct 2026 | The Middleman | none (from a deck) | the owner's yes on its title and lede (Findings 0j) |
 | 30 Oct 2026 | The Night Pin | Edition 11 | the owner's yes on the View, the title and NCSL's counts (`docs/release-the-night-pin.md`) |
 
