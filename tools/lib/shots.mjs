@@ -170,15 +170,45 @@ export function probeDims(file) {
 export const hasAudio = (file) => spawnSync('ffprobe', ['-v', 'error', '-select_streams', 'a', '-show_entries', 'stream=index', '-of', 'csv=p=0', file], { encoding: 'utf8' }).stdout.trim() !== '';
 
 /* ---- the computed shots ---------------------------------------------------- */
+/** A quote card's width: in the Short it stops short of the right 120 px, where YouTube's buttons stand. */
+const quoteWidth = (C) => (C.SHORT ? C.W - C.M - 120 : C.W - 2 * C.M - 240);
+/**
+ * The quote face's advance per character (Bricolage Grotesque, opsz 48, wdth 100, wght 500), in hundredths of an em,
+ * space to tilde, then the marks a quote sets beyond them, measured in Chromium (2026-12-23) as chart.mjs measures its
+ * label face; a sentence's sum is its width to within half a percent.
+ */
+const QUOTE_ADV = '23 25 30 60 60 93 72 15 29 28 39 50 16 32 19 34 63 30 56 58 59 58 62 48 63 62 20 18 50 50 50 41 92 65 63 65 66 57 55 68 67 25 34 64 48 86 71 69 60 69 63 61 53 68 64 93 62 58 55 30 34 29 53 58 28 55 59 54 59 55 36 57 58 23 24 54 23 88 58 59 59 59 39 52 36 57 53 81 52 56 48 34 23 33 50'.split(' ').map((n) => +n / 100);
+const QUOTE_MARKS = { '·': 0.19, '‘': 0.12, '’': 0.13, '“': 0.28, '”': 0.28, '–': 0.51, '…': 0.66 };
+const quoteW = (s) => [...s].reduce((w, c) => w + (QUOTE_ADV[c.charCodeAt(0) - 32] ?? QUOTE_MARKS[c] ?? 0.93), 0) * 1.01;
+/**
+ * A quote's type in the Short: as large as fits, between the 62 px every card had and 132, under the statement card's
+ * 170. Four words at 62 px stood in the middle of a black 1080 by 1920 frame (the PJM Short, 2026-12-23), the weakest
+ * picture in the format that has the least time to hold anyone. A card's words take at most a third of the frame's
+ * height, so they stay clear of the lower quarter where the title and the caption sit. The film's 84 px is unchanged.
+ */
+export function quoteSize(C, text, width = quoteWidth(C)) {
+  const { quote } = C.TY;
+  if (!C.SHORT) return quote;
+  const words = `“${text}”`.split(/\s+/).filter(Boolean).map(quoteW), gap = quoteW(' ');
+  for (let size = 132; size > quote; size -= 2) {
+    const room = width / size - 0.08; // the lit bar's own overhang (.h padding)
+    let lines = 1, x = 0;
+    for (const w of words) { if (x && x + gap + w > room) { lines++; x = w; } else x += (x ? gap : 0) + w; }
+    if (Math.max(...words) <= room && lines * 1.12 * size <= C.H / 3) return size;
+  }
+  return quote;
+}
+const quoteType = (C, text, width) => { const n = quoteSize(C, text, width); return n === C.TY.quote ? '' : `.q .t{font-size:${n}px}`; };
 export const page = (C, body, ground = VOID, extra = '') => {
   const { F, W, H, M, TY, SHORT } = C;
   return `<!doctype html><html><head><meta charset="utf-8"><style>${css(F, ground, FLASH)}
-.q{position:absolute;left:${M}px;top:50%;transform:translateY(-50%);width:${W - 2 * M - (SHORT ? 0 : 240)}px}
-.q .src{font-size:22px;color:${MAL};margin-bottom:44px}
+.q{position:absolute;left:${M}px;top:50%;transform:translateY(-50%);width:${quoteWidth(C)}px}
+.q .src{font-size:${SHORT ? 30 : 22}px;color:${MAL};margin-bottom:44px}
 .q .t{font-size:${TY.quote}px;line-height:1.12;font-variation-settings:'opsz' 48,'wdth' 100,'wght' 500;letter-spacing:-.005em}
 .q .t .h:first-child,.q .t .h[data-k="0"]{padding-left:.08em;margin-left:-.08em}
+.q .t.o .h[data-k="0"]{margin-left:.03em}
 .q .t .h.on{background:${ACID};color:${VOID}}
-.q .by{margin-top:44px;font-size:24px}
+.q .by{margin-top:44px;font-size:${SHORT ? 30 : 24}px}
 .big{position:absolute;left:${M - 6}px;bottom:${TY.low}px;font-variation-settings:'opsz' 96,'wdth' 75,'wght' 800;line-height:.86;letter-spacing:-.02em;white-space:nowrap}
 .sub{position:absolute;left:${M}px;bottom:${TY.low - 60}px;font-size:26px}
 .stmt{position:absolute;left:${M - 6}px;top:50%;transform:translateY(-50%);max-width:${W - 2 * M}px;font-size:${TY.stmt}px;line-height:.88;letter-spacing:-.02em;text-transform:uppercase;font-variation-settings:'opsz' 96,'wdth' 75,'wght' 800}
@@ -201,7 +231,8 @@ ${extra}</style></head><body>${body}</body></html>`;
  * card adds (its source line at the frame's floor, pageHtml); an episode's card adds none and is built as it always was.
  */
 const cardGround = (C, body, ground, extra = '') => (ground === BOTTLE ? page(C, body, BOTTLE, `.q .src{color:${FLASH}}${extra}`) : page(C, body, VOID, extra));
-export function quoteHtml(C, tag, at = 0, sweeps = null, ground = VOID, extra = '') {
+export function quoteHtml(C, tag, at = 0, sweeps = null, ground = VOID, extra = '', width = quoteWidth(C)) {
+  extra += quoteType(C, tag.text, width);
   if (sweeps) return quoteSweeps(C, tag, sweeps, ground, extra);
   const src = C.S.sources[tag.src];
   const text = tag.text.replace(/—/g, ' – ');
@@ -215,7 +246,7 @@ export function quoteHtml(C, tag, at = 0, sweeps = null, ground = VOID, extra = 
     // One span per word, each carrying the space after it, so the sweep reads as one bar and not a row of boxes.
     inner = esc(text.slice(0, i)) + words.map((w, k) => `<span class="h" data-k="${k}">${esc(w)}${k < n - 1 ? ' ' : ''}</span>`).join('') + esc(text.slice(i + hl.length));
   }
-  const html = cardGround(C, `<div class="q"><div class="src mono">${esc(src ? [src.pub, src.date].filter(Boolean).join(' · ') : '')}</div><div class="t">“${inner}”</div><div class="by mono">${esc(tag.by)}</div></div>
+  const html = cardGround(C, `<div class="q"><div class="src mono">${esc(src ? [src.pub, src.date].filter(Boolean).join(' · ') : '')}</div><div class="t${n && text.startsWith(hl) ? ' o' : ''}">“${inner}”</div><div class="by mono">${esc(tag.by)}</div></div>
 <script>window.__frame=(ms)=>{const n=${n};document.querySelectorAll('.h').forEach((e)=>{e.classList.toggle('on',ms>=${at ? `${Math.round(at)}+` : ''}(+e.dataset.k/Math.max(1,n))*900)})};window.__frame(0);window.__ready=true;</script>`, ground, extra);
   return { html, anim: n > 0, live: true, ground };
 }
@@ -225,7 +256,7 @@ function quoteSweeps(C, tag, sweeps, ground = VOID, extra = '') {
   const W = sweeps.map((x) => x.text.replace(/—/g, ' – ').split(' '));
   const inner = W.map((words, p) => words.map((w, k) => `<span class="h" data-p="${p}" data-k="${k}">${esc(w)}${k < words.length - 1 ? ' ' : ''}</span>`).join('')).join(' … ');
   const T = sweeps.map((x, p) => [x.at, x.dur, W[p].length]);
-  const html = cardGround(C, `<div class="q"><div class="src mono">${esc(src ? [src.pub, src.date].filter(Boolean).join(' · ') : '')}</div><div class="t">“${inner}”</div><div class="by mono">${esc(tag.by || '')}</div></div>
+  const html = cardGround(C, `<div class="q"><div class="src mono">${esc(src ? [src.pub, src.date].filter(Boolean).join(' · ') : '')}</div><div class="t o">“${inner}”</div><div class="by mono">${esc(tag.by || '')}</div></div>
 <script>const T=${JSON.stringify(T)};window.__frame=(ms)=>{let cur=-1;T.forEach((t,p)=>{if(ms>=t[0])cur=p;});document.querySelectorAll('.h').forEach((e)=>{const p=+e.dataset.p,t=T[p];e.classList.toggle('on',p===cur&&ms>=t[0]+(+e.dataset.k/Math.max(1,t[2]))*t[1])})};window.__frame(0);window.__ready=true;</script>`, ground, extra);
   return { html, anim: true, live: true, ground };
 }
@@ -1568,10 +1599,10 @@ export async function pageHtml(C, s, { d, words = [], work, ground = VOID }) {
     // words ran into the right 120 px where the Shorts buttons stand ("an 8" to x 1014.5, The Markup's ledger, 2026-10-20).
     const qw = C.W - 2 * C.M - (C.SHORT ? 0 : 240);
     const own = `${sw < qw ? `.q{width:${sw}px}` : ''}.q .src{font-size:${st.size}px;line-height:${Math.round(1.3 * st.size)}px;max-width:${sw}px${st.lines.length > 1 ? ';white-space:pre-line' : ''}}.q .by{font-size:${st.size}px}`;
-    const h = quoteHtml(qC, { src: 'page', text: shot.hl.join(' … '), hl: shot.hl[0], by: '' }, plans[0].at, shot.hl.length > 1 ? plans : null, ground, own);
+    const h = quoteHtml(qC, { src: 'page', text: shot.hl.join(' … '), hl: shot.hl[0], by: '' }, plans[0].at, shot.hl.length > 1 ? plans : null, ground, own, Math.min(sw, quoteWidth(C)));
     // Several phrases keep the voice's own pace (sweepPlan ends the last before the cut), as the page does (`whole`).
     const many = shot.hl.length > 1, last = plans[plans.length - 1];
-    return { ...h, animMs: many ? last.at + last.dur : plans[0].at + 900, whole: many || undefined, brand: h.html.replace(/<div class="t">[\s\S]*?<\/div>/, '<div class="t"></div>'), card: v.card, refused: v.card === 'refused' ? `${rec.refusal}: ${rec.reason}` : null, sweeps: plans };
+    return { ...h, animMs: many ? last.at + last.dur : plans[0].at + 900, whole: many || undefined, brand: h.html.replace(/<div class="t[^"]*">[\s\S]*?<\/div>/, '<div class="t"></div>'), card: v.card, refused: v.card === 'refused' ? `${rec.refusal}: ${rec.reason}` : null, sweeps: plans };
   }
   if (!rec.ok || !rec.png) die(`shots: the capture for [[page: ${s.tag.body}]] failed (${rec.error || 'no PNG'}); fix the tag and capture again`);
   if (v.error) die(`shots: [[page: ${s.tag.body}]]: ${v.error}; capture again`);
@@ -1869,7 +1900,7 @@ export async function renderSegment(C, R, s, i) {
     if (!h.landMs) land = null;
     if (s.tag.kind === 'quote' || h.card) R.lastCard = { f: Math.round(s.end * FPS), ground: h.ground || VOID };
     // What check-brand reads: our own type only. A page shot's capture and a quote's words are someone else's.
-    fs.writeFileSync(path.join(brandDir, `${i}.html`), h.brand ?? (s.tag.kind === 'quote' ? h.html.replace(/<div class="t">[\s\S]*?<\/div>/, '<div class="t"></div>') : h.html));
+    fs.writeFileSync(path.join(brandDir, `${i}.html`), h.brand ?? (s.tag.kind === 'quote' ? h.html.replace(/<div class="t[^"]*">[\s\S]*?<\/div>/, '<div class="t"></div>') : h.html));
     await show({ id: `${i}`, html: h.html, live: h.live, dove: h.dove });
     const fdir = path.join(work, `f${i}`); fs.mkdirSync(fdir);
     // A build longer than the shot is compressed to finish inside 80 percent of it, so the point always lands on screen.

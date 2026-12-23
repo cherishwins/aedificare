@@ -271,10 +271,12 @@ export function flowRing(names, rows, ring = null) {
 /**
  * Type sizes by frame, shared by the SVG and the CSS so the two never differ.
  * Wide: labels and values 40 px, mono 26, the source 24, the title 84. Tall
- * keeps the Short's own sizes and gives the point's value 56.
+ * keeps the Short's own sizes and gives the point's value 56; two or three
+ * bars take larger ones there (`few`, in chartBody), and the subtitle and the
+ * source are 30 and 26 (26 and 22, about 8 pt on a phone, until 23 Dec 2026).
  */
 export const chartSizes = (tall) => (tall
-  ? { title: 96, sub: 26, foot: 22, label: 40, value: 40, hot: 56, mono: 26, name: 44, bar: 64, subGap: 36 }
+  ? { title: 96, sub: 30, foot: 26, label: 40, value: 40, hot: 56, mono: 26, name: 44, bar: 64, subGap: 36 }
   : { title: 84, sub: 26, foot: 24, label: 40, value: 40, hot: 40, mono: 26, name: 40, bar: 52, subGap: 26 });
 
 /**
@@ -417,7 +419,12 @@ export function chartBody({ type, title, sub, note, sourceLine, rows, fmt, W, H,
   if (type === 'bars' || type === 'range') {
     const hi = Math.max(...rows.map((r) => (r.b ?? r.a)));
     const step = niceStep(hi);
-    const max = Math.ceil(hi / step) * step;
+    // Two or three bars in a Short: each number stands over its bar, large, and the longest bar runs the width. Beside
+    // the bar, at the sizes five rows need, two rows were thin strips adrift in a tall black frame (the PJM Short,
+    // 23 Dec 2026), and the number took a third of the bar's room. Where a long source leaves a row under 270 px the
+    // number would be smaller than its label, so it stays beside the bar.
+    const few = tall && type === 'bars' && rows.length <= 3 && (bottom - top) / rows.length >= 270;
+    const max = few ? hi : Math.ceil(hi / step) * step;
     const f = (v) => v / max;
     // Wide frames give short labels a column of their own (a range always has one), so five rows fit at full
     // size; long labels sit above their bar, where they have the width of the frame.
@@ -428,6 +435,7 @@ export function chartBody({ type, title, sub, note, sourceLine, rows, fmt, W, H,
     // range's low value left of its first dot (clear of the label column) and its high value right of its last.
     let px0 = X0 + colW, px1 = X1;
     for (let k = 0; k < 3; k++) for (const r of rows) {
+      if (few) continue;
       if (type === 'bars') { if (f(r.a) > 0) px1 = Math.min(px1, px0 + (X1 - 18 - monoW(val(r), vsize(r)) - px0) / f(r.a)); continue; }
       const fa = f(r.a), fb = f(r.b);
       if (fb > 0) px1 = Math.min(px1, (X1 - 22 - monoW(val(r, 'b'), vsize(r)) - px0 * (1 - fb)) / fb);
@@ -435,7 +443,7 @@ export function chartBody({ type, title, sub, note, sourceLine, rows, fmt, W, H,
     }
     const sx = (v) => px0 + (px1 - px0) * f(v);
     const band = type === 'range' ? 60 : 0; // a range's tick labels run under its rows
-    const rowH = Math.min(column ? 120 : tall ? 230 : 150, (bottom - top - band) / rows.length);
+    const rowH = Math.min(few ? 350 : column ? 120 : tall ? 230 : 150, (bottom - top - band) / rows.length);
     // Tall frames centre the block in the space they have; wide frames hang it under the title.
     const ptop = tall ? blockTop(rowH * rows.length + band) : top;
     const above = Z.label * 0.8 + 16; // a label above its mark: its baseline, then the gap to the mark
@@ -445,14 +453,23 @@ export function chartBody({ type, title, sub, note, sourceLine, rows, fmt, W, H,
         els.push(`<line x1="${sx(v).toFixed(1)}" x2="${sx(v).toFixed(1)}" y1="${ptop}" y2="${ptop + rowH * rows.length}" stroke="${BOTTLE}" stroke-width="1"/>`);
         els.push(text(sx(v), ptop + rowH * rows.length + 44, fmt(+trim(v)), { cls: 'cm', fill: MAL, anchor: 'middle' }));
       }
-    } else els.push(`<line x1="${px0}" x2="${px0}" y1="${ptop - 10}" y2="${ptop + rowH * rows.length - 10}" stroke="${BOTTLE}" stroke-width="2"/>`);
+    } else if (!few) els.push(`<line x1="${px0}" x2="${px0}" y1="${ptop - 10}" y2="${ptop + rowH * rows.length - 10}" stroke="${BOTTLE}" stroke-width="2"/>`);
     rows.forEach((r, i) => {
       const y = ptop + rowH * i;
       const colour = r.hot ? ACID : MAL;
       const at = r.hot ? hotAt : ctxAt;
       const keep = !r.hot && held.includes(rowKey(r)); // on screen in the previous chart: drawn, not built
       const e = nid(), v = nid(), size = vsize(r);
-      if (type === 'bars') {
+      if (few) {
+        // From the row's top: the label, the number, the bar, then the space to the next row, the number taking what
+        // the rest leave it (its capitals are 0.72 of its size) and never more than the frame's width.
+        const lab = 48, bh = Math.max(40, Math.min(76, rowH * 0.22)), room = (rowH - lab * 0.8 - bh - 32 - 36 - 52) / 0.72; // 36 under the number: a comma hangs a sixth of its size
+        const vs = Math.min(room, r.hot ? 128 : 88, (X1 - px0) / (val(r).length * ADV.cv)), ny = y + lab * 0.8 + 32 + vs * 0.72, by = ny + 36, len = sx(r.a) - px0;
+        els.push(text(px0, y + lab * 0.8, r.label, { fit: X1 - px0, size: lab }));
+        els.push(`<g id="${v}">${text(px0, ny, val(r), { cls: 'cv', size: Math.round(vs) })}</g>`);
+        els.push(`<rect id="${e}" x="${px0}" y="${by.toFixed(1)}" width="${len.toFixed(1)}" height="${bh.toFixed(0)}" rx="2" fill="${colour}" data-w="${len.toFixed(1)}"/>`);
+        rowSteps(i, r, e, 'grow', v, at, 900, keep);
+      } else if (type === 'bars') {
         const bh = Math.max(24, Math.min(Z.bar, column ? rowH - 36 : rowH - above - 24));
         const by = column ? y + (rowH - bh) / 2 : y + above, len = sx(r.a) - px0;
         if (column) els.push(text(X0, by + bh / 2 + Z.label * 0.35, r.label, { fit: colW - 24 }));
