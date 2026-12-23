@@ -228,15 +228,17 @@ const typeRoom = (C) => (C.SHORT ? C.W - C.M - 120 : C.W - 2 * C.M);
  */
 const figSize = (C, value) => Math.floor(Math.min(C.SHORT ? 560 : 620, typeRoom(C) / (displayW(value) + 0.02 * String(value).length))); // untracked: at this size two ones fuse
 /** An episode's statement card: the largest size its words wrap at inside the frame, never under the 170 every card had. */
-function cardSize(C, text, cap = C.SHORT ? 300 : 340) {
+function cardSize(C, text, cap = C.SHORT ? 300 : 340, floor = C.TY.stmt, high = C.H * (C.SHORT ? 0.42 : 0.6)) {
   const words = text.split(/\s+/).filter(Boolean).map(displayW), gap = displayW(' '), room = typeRoom(C);
-  for (let size = cap; size > C.TY.stmt; size -= 4) {
+  for (let size = cap; size > floor; size -= 4) {
     let lines = 1, x = 0;
     for (const w of words) { if (x && (x + gap + w) * size > room) { lines++; x = w; } else x += (x ? gap : 0) + w; }
-    if (Math.max(...words) * size <= room && lines * 0.88 * size <= C.H * (C.SHORT ? 0.42 : 0.6)) return size;
+    if (Math.max(...words) * size <= room && lines * 0.88 * size <= high) return size;
   }
-  return C.TY.stmt;
+  return floor;
 }
+/** An episode's title card, clear of the mark above it and the date below: PJM's five lines at 200 px ran over the date (23 Dec 2026). */
+const titleSize = (C) => (C.FULL ? cardSize(C, C.S.meta.title, C.TY.title, 100, C.H - 2 * (C.M + 70)) : C.TY.title);
 /** A mono label under a figure: as large as one line allows, 38 px to 26 (30 in the Short, where it may wrap). */
 const labelSize = (C, text) => Math.max(C.SHORT ? 30 : 26, Math.floor(Math.min(38, typeRoom(C) / (Math.max(1, text.length) * 0.75))));
 const quoteType = (C, text, width) => { const n = quoteSize(C, text, width); return n === C.TY.quote ? '' : `.q .t{font-size:${n}px}`; };
@@ -452,7 +454,7 @@ export const cardHtml = (C, tag, ground = VOID) => {
   if (!C.FULL) return { html: page(C, `<div class="stmt">${esc(tag.text)}</div>${label(MAL)}`) };
   return { html: page(C, `<div class="stmt" style="font-size:${cardSize(C, tag.text)}px">${esc(tag.text)}</div>${label(onGround(ground))}`, ground), ground };
 };
-export const titleHtml = (C) => ({ html: page(C, `<div class="stmt" style="font-size:${C.TY.title}px">${esc(C.S.meta.title)}</div><div class="sub mono" style="bottom:${C.M}px;color:${MAL}">${esc(C.FULL ? givenDate(C.S.meta.date) || C.S.meta.date : C.S.meta.date)}</div>${`<div class="mast mono" style="color:${FLASH}"><svg viewBox="0 0 100 100"><path d="${markPath(100)}" fill="none" stroke="${FLASH}" stroke-width="6"/></svg>AEDIFICARE</div>`}`) });
+export const titleHtml = (C) => ({ html: page(C, `<div class="stmt" style="font-size:${titleSize(C)}px">${esc(C.S.meta.title)}</div><div class="sub mono" style="bottom:${C.M}px;color:${MAL}">${esc(C.FULL ? givenDate(C.S.meta.date) || C.S.meta.date : C.S.meta.date)}</div>${`<div class="mast mono" style="color:${FLASH}"><svg viewBox="0 0 100 100"><path d="${markPath(100)}" fill="none" stroke="${FLASH}" stroke-width="6"/></svg>AEDIFICARE</div>`}`) });
 export const slateHtml = (C, tag) => ({ html: page(C, `<div class="slate"><div class="k mono">${tag.kind === 'clip' ? 'Clip needed' : tag.kind === 'gag' ? 'Gag needed' : 'Footage needed'} · ${esc(tag.id)}</div><div class="d">${esc(tag.desc)}</div>${tag.say ? `<div class="f mono">Says: ${esc(tag.say)}</div>` : ''}${tag.find ? `<div class="f mono">Find: ${esc(tag.find)}</div>` : ''}</div>`, BOTTLE) });
 export const endHtml = (C) => ({ html: page(C, `<div class="stmt" style="font-size:${C.TY.end}px;text-transform:none">${esc(new URL(SITE.origin).host)}</div><div class="mast mono" style="color:${FLASH}"><svg viewBox="0 0 100 100"><path d="${markPath(100)}" fill="none" stroke="${FLASH}" stroke-width="6"/></svg>AEDIFICARE</div>`) });
 export const overHtml = (C, tag) => page(C, `${tag.value ? `<div class="big" style="font-size:${fit(C, tag.value, tag.value.length > 9 ? 200 : 300)}px;color:${ACID}">${esc(tag.value)}</div>` : ''}${tag.label ? `<div class="sub mono" style="${C.FULL ? `font-size:${Math.min(34, labelSize(C, tag.label))}px;` : ''}color:${FLASH}">${esc(tag.label)}</div>` : ''}`, 'transparent');
