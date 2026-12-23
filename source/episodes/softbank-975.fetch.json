@@ -73,6 +73,16 @@
       ]
     },
     {
+      "id": "altman-listens",
+      "file": "altman-listens-at-641-to-661.mp4",
+      "sources": [
+        {
+          "url": "https://archive.org/download/youtube-X5gMiDnYEds/X5gMiDnYEds.mp4",
+          "credit": "The White House, 21 Jan 2025, public domain"
+        }
+      ]
+    },
+    {
       "id": "wall-street",
       "file": "wall-street.jpg",
       "crop": "4351:2447:0:1300",
