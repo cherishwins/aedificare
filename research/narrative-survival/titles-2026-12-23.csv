@@ -2,3 +2,6 @@ id,video,uploaded,C,M,W,R,views,views_read,scored,scorer,blind
 SPX-A,,,0.85,0.75,0.90,0.85,,,2026-12-23,builder,before-publishing
 SPX-B,,,0.85,0.85,0.90,0.85,,,2026-12-23,builder,before-publishing
 SPX-C,,,0.85,0.80,0.90,0.85,,,2026-12-23,builder,before-publishing
+CSM-A,,,0.75,0.75,0.85,0.6,,,2026-12-23,builder,before-publishing
+CSM-B,,,0.65,0.6,0.85,0.6,,,2026-12-23,builder,before-publishing
+CSM-C,,,0.5,0.4,0.85,0.55,,,2026-12-23,builder,before-publishing
