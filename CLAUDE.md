@@ -31,7 +31,7 @@ Shipped (2026-09-15):
 | `/loadout` | 10 Oct 2026 · *LOADOUT* (printed as Edition 07), twenty sections, A/B/C tier marks, the print's prose on the same-day correction's counts, its interactive map rendered static | **draft** (2026-11-01): a sample audit changed or overturned 9 of 15 claims, so the full pass is owed (Findings 0l) |
 | `/waiting-for-the-tie-in` | 15 Oct 2026 · *Waiting for the Tie-In* (printed as Edition 08), thirteen sections, one hundred and sixty sources, F/I/Q marks, its two interactive pieces rendered static | **held** (2026-11-01): written in another chat and never ported until the owner found it; every source opened by twenty-five lanes, a researcher and a skeptic each, and a second skeptic over every change (Findings 0l); out of search until the owner's list in `research/waiting-for-the-tie-in/VERDICTS.md` is answered |
 | `/the-middleman` | 27 Oct 2026 · *The Middleman*, no print, written from an unsourced research deck, twelve sections, seventy-five sources, three registers | **draft**: sourced from scratch, six researchers and a skeptic each (Findings 0j); title and lede the owner's to confirm |
-| `/the-grade` | 22 Oct 2026 · *The Grade* (printed as Edition 10), twelve sections, fourteen sources | **draft**: ported and swept, every source still to be opened |
+| `/the-grade` | 22 Oct 2026 · *The Grade* (printed as Edition 10), twelve sections, thirty-three sources | **held** (2026-12-23): every source opened by seven lanes, a researcher and a skeptic each, and a second skeptic over the rewrite (Findings 0m); its thesis did not survive as printed, so it is out of search until the owner's yes on ten reworded lines (`research/the-grade/VERDICTS.md`) |
 | `/the-countersign` | 16 Oct 2026 · *The Countersign* (printed as Edition 09), fifteen sections, twenty-two sources, three registers | live |
 | `/the-supply-cabinet` | 8 Oct 2026 · *The Supply Cabinet* (printed as Edition 06), eleven sections, twelve sources (ten cited) | live (2026-10-17, every source opened, 98 claims corrected) |
 | `/the-fourth-axis` | 6 Oct 2026 · *The Fourth Axis* (printed as Edition 05), twelve sections, thirty-eight sources, three registers | live |
@@ -314,10 +314,10 @@ move per surface; never explain what the entity does; twelve words maximum
 in display copy; the dove once per *sequence* (the sweep can count doves per
 page, "sequence" is editorial); no building pun; no tagline; no call to
 action; every source of a ported edition opened before `draft` is
-flipped; after `npm run og`, every card whose content did not change
-restored to its committed bytes (see Discoverability), and the same for
-`node tools/generate-lead.mjs`, whose renders are machine-dependent too: commit
-only the editions whose chosen figure or content changed; the home's
+flipped; after `node tools/generate-lead.mjs`, whose renders are
+machine-dependent, every lead image whose chosen figure and content did not
+change restored to its committed bytes (the share cards need no such care
+since 23 Dec 2026, see Discoverability); the home's
 description (`src/pages/index.astro`) read again when an edition on a
 subject it does not name is published, because its subjects are typed and
 only its length is checked; an edition's dek, seoTitle and description
@@ -818,7 +818,13 @@ for a shortlist for bios and cards, which is a separate deliverable.
   `--short`
   renders the same script tall and cuts the chapters named in the
   script's `short:` plus the end card into the Short, under three
-  minutes, with its own captions and `meta-short.json`). **Hardened
+  minutes, with its own captions and `meta-short.json`; since 23 Dec 2026
+  it draws only the shots those chapters hold and leaves a plain field the
+  same length in each other's place, where the PJM film's 58 tall shots were
+  all rendered to keep a quarter of them, and an overlay's still is read
+  once and held, where it had been decoded again for every frame of the film
+  and landed and left a frame early (24 frames a second against the still
+  input's own 25)). **Hardened
   against the owner's files** (2026-10-03, after a review that fed it
   synthetic footage and measured what came out): file names match
   case-blind with spaces and underscores as hyphens; a file whose header
@@ -1736,7 +1742,10 @@ for a shortlist for bios and cards, which is a separate deliverable.
   bytes that are an image or a video and decode, the first source of each
   shot that passes kept and its credit line added to `credits.txt`, the
   owner's file for a shot kept over any fetch, and a shot nothing supplies
-  left a slate with a warning. Dispatch it with `upload=no` to review a
+  left a slate with a warning. Since 23 Dec 2026 a transfer that breaks is
+  picked up where it stopped, up to six times (archive.org dropped five of
+  the SoftBank film's in one afternoon, and one drop had been a slate), and a
+  `crop` works on a video as on a still, its times unmoved. Dispatch it with `upload=no` to review a
   render before anything reaches the channel; the input defaults to
   `film`.
 - `.github/workflows/film-meta.yml`: manual dispatch, `slugs` and `dry`
@@ -2613,6 +2622,38 @@ for a shortlist for bios and cards, which is a separate deliverable.
    Denominator (NS-03) and The Missing Version (Edition 12), both named in
    the owner's inventory (`docs/ledger.md`).
 
+0m. **The Grade, checked, and its thesis turned (2026-12-23).** The sample
+   of fifteen came back worse than any before it, so the rest followed the
+   same day: seven lanes, a researcher on Haiku and a skeptic on Opus each,
+   the main thread settling them, then a second skeptic over the rewritten
+   page. Forty numbered claims and one the inventory missed: 10 stand, 27
+   amended, 4 wrong (`research/the-grade/VERDICTS.md` has every row). Fourteen
+   sources became thirty-three, each linked. **The print said China wired the
+   grade to the subsidy. It has not, yet**: the notice behind that line
+   (Commerce and six others) was signed on 30 December 2025, four months
+   before the standard existed, and tells localities to take the grading into
+   account when they choose their own categories; the national ones, phones
+   and computers among them, are fixed and carry no grade; and no subsidy
+   found anywhere turns on one (Jiangsu added earphones and smart speakers,
+   two graded classes, in August, and asked for a barcode and an energy
+   label). The catalogue promised in May was still
+   promised in August. What the sources carry is a plan, said in public by a
+   vice minister, so the page now says that: the lede, "The grade is a door",
+   "Define the agent. Then subsidise it" and seven smaller lines of the
+   author's were reworded on the draft, to be read in place, and each waits
+   for the owner's yes. Precedent: The Snapshot Problem's thesis and The
+   Subtraction's section 06 were turned the same way, by what the sources
+   said. Also wrong: the most certified thing in China is a ThinkBook before
+   it is a ThinkPad (7 rows to 6), SAE's levels divide who is driving and say
+   nothing of liability, the forecast that AI devices outsell the rest was the
+   planning agency's and not the ministry's, and English coverage of the
+   October count exists (China Daily, whose "AI assistant level" is why L3
+   stays "Assistant" on the page against a skeptic's "Assistance").
+   **How the skeptics earned it**: they overturned or amended 29 of the
+   researchers' 38 verdicts, in both directions, found the State Council
+   transcript a researcher could not, and caught a researcher
+   crediting a former vice minister with a reporter's own background line.
+   The text of the standard itself could not be opened, and the page says so.
 0. **Edition 03 · The Markup arrived as a finished, sourced PDF** (ten
    pages, twelve sources, Chromium-rendered 08:32 UTC) with the same text
    as the owner's Markdown. Ported to `src/pages/edition-03.astro` with
@@ -2876,8 +2917,8 @@ for a shortlist for bios and cards, which is a separate deliverable.
   Markup [03] names the spec sheet's Rev. S, and [12] the vendor's public
   GitHub pages that list the Haven 2 parts, where a "none" had said no
   public document did. A negative is the claim most likely to be wrong.
-  The Grade, a draft whose sources are typed as tuples, is left until its
-  check.
+  The Grade, a draft whose sources were typed as tuples, got its links with
+  its check on 23 Dec 2026.
 - `src/pages/llms.txt.ts` is generated from the editions list, llmstxt.org
   shape, and states what an edition is, which does not change once it is
   issued; an edition's film follows its PDF there once it is out, as it
@@ -3029,21 +3070,16 @@ for a shortlist for bios and cards, which is a separate deliverable.
   the page IS the lead image, seen where it belongs. Every edition carries
   a byline linked to `/about`, whose ProfilePage holds the Person every
   graph names.
-- **`npm run og` is NOT reproducible across machines, and the churn must be
-  thrown away** (found 2026-10-17). A fresh build sandbox rendered every
-  card about 2 percent larger than the committed bytes with no content
-  change: a different Chromium antialiases differently. So every card got a
-  new hash, which is the one thing the hash is supposed to mean something
-  by. **Commit only the cards whose CONTENT changed**: restore the rest
-  with `git checkout HEAD -- public/og/...`, delete the newly rendered
-  files, and put the committed rows back in `src/lib/og-manifest.json`,
-  keeping the rows for the cards that really changed. Edition 09's port
-  was the first to hit this; two cards were real (the new edition, and the
-  home card, which counts the published editions and had gone from six to
-  seven) and ten were renderer noise. Committing all of them would have
-  added 3.3 MB of dead PNGs per session and told every platform the old
-  cards were stale when they were not. A real fix is pinning the renderer;
-  until then this is a human duty and it is listed as one.
+- **`npm run og` renders only the cards that changed** (23 Dec 2026). Another
+  machine's Chromium antialiases differently, so every session's run gave
+  every card about 2 percent more bytes, a new hash and a new name, which is
+  the one thing the hash is meant to say about content; a person put the
+  unchanged ones back by hand, seventeen at a time, from 17 Oct until then.
+  The manifest now keeps `of`, the hash of each card's own markup, and the
+  tool draws a card only when that differs; `--all` draws every one, for a
+  deliberate change of renderer. Tried on The Grade's new lede: one card
+  drawn, sixteen left byte for byte, none on a second run. The lead images
+  (`tools/generate-lead.mjs`) still need the hand.
 
 ## Ported from cherishwins/teamcanada
 

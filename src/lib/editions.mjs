@@ -122,15 +122,14 @@ const RAW = [
   {
     slug: 'the-grade', path: '/the-grade', print: 'Edition 10',
     title: 'The Grade', acid: 'Grade',
-    lede: 'China put an IQ grade on every phone and laptop. Then it wired the grade to the till.',
+    lede: 'China wrote an IQ test for phones and computers. It says the till comes next.',
     date: '2026-10-22', dateLabel: '22 Oct 2026',
     seed: '2A5F1E', k: [5, 7, 3], pdf: '/pdf/edition-10.pdf',
-    // A draft until its fourteen sources have been opened. Every ported
-    // edition that skipped that step was wrong in ways that mattered:
-    // 98 claims on Edition 06, 80 on Edition 02. These sources are almost
-    // all Chinese-language press, so the check needs translation as well
-    // as fetching, and several outlets report the same briefing, which
-    // means one error at the source would appear in several rows at once.
+    // Every source opened on 23 Dec 2026 (research/the-grade/VERDICTS.md). Its
+    // thesis did not survive as printed: no subsidy found turns on a grade. So
+    // the lede, the door, the closing slap and four of the author's Position
+    // lines were reworded to what the sources carry, and it stays a draft until
+    // the owner says yes to them.
     draft: true,
     contents: [
       { n: '00', t: 'One number', id: 'number' },
@@ -142,7 +141,7 @@ const RAW = [
       { n: '04', t: 'The door', id: 'door' },
       { n: '05', t: 'The advert', id: 'advert' },
       { n: '06', t: 'A hundred million', id: 'shipped' },
-      { n: '06', t: 'Most of it is L1', id: 'l1' },
+      { n: '06', t: 'What people own', id: 'l1' },
       { n: '07', t: 'Risk and ability', id: 'west' },
       { n: '08', t: 'Sources', id: 'sources' },
     ],
