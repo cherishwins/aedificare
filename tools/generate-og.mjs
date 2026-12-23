@@ -15,7 +15,14 @@
  * refresh a stale card; only a new URL can. The unhashed copy stays so links
  * already in the wild resolve.
  *
- *   node tools/generate-og.mjs
+ * A card is rendered only when what it says or how it is drawn has changed:
+ * the manifest keeps the hash of each card's own markup (`of`). Another
+ * machine's Chromium antialiases differently, so rendering every card gave
+ * every one a new name, and until 23 Dec 2026 a person put the unchanged ones
+ * back by hand each time.
+ *
+ *   node tools/generate-og.mjs          the cards that changed
+ *   node tools/generate-og.mjs --all    every card, for a new renderer
  */
 import { chromium } from '/opt/node22/lib/node_modules/playwright/index.mjs';
 import fs from 'node:fs';
@@ -84,11 +91,22 @@ const altFor = (c) => {
   return `Aedificare share card: ${c.words.join(' ')}, in acid green and white type over a green rose curve. ${line}${/[.!?]$/.test(line) ? '' : '.'}`;
 };
 
+const MANIFEST = 'src/lib/og-manifest.json';
+const was = fs.existsSync(MANIFEST) ? JSON.parse(fs.readFileSync(MANIFEST, 'utf8')) : {};
+const of = (c) => crypto.createHash('sha256').update(page(c)).digest('hex').slice(0, 16);
+// A row from before `of` was kept is judged by its alt text, which carries the card's words, date and lede.
+const same = (c) => {
+  const row = was[`/og/${c.slug}.png`];
+  return !process.argv.includes('--all') && !!row && (row.of ? row.of === of(c) : row.alt === altFor(c))
+    && fs.existsSync(path.join('public', row.src)) && fs.existsSync(path.join(OUT, c.slug + '.png'));
+};
+
 const hashed = {};
 const b = await chromium.launch();
 const ctx = await b.newContext({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 });
 const p = await ctx.newPage();
 for (const c of CARDS) {
+  if (same(c)) { hashed[c.slug] = was[`/og/${c.slug}.png`].src; continue; }
   await p.setContent(page(c), { waitUntil: 'load' });
   await p.evaluate(() => document.fonts.ready);
   const ok = await p.evaluate(() => document.fonts.check("800 40px 'Bricolage Grotesque'") && document.fonts.check("500 10px 'Martian Mono'"));
@@ -109,6 +127,6 @@ const keep = new Set(Object.values(hashed).map((u) => path.basename(u)));
 for (const f of fs.readdirSync(OUT)) if (/^.+\.[0-9a-f]{8}\.png$/.test(f) && !keep.has(f)) fs.unlinkSync(path.join(OUT, f));
 
 const manifest = {};
-for (const c of CARDS) manifest[`/og/${c.slug}.png`] = { src: hashed[c.slug], alt: altFor(c) };
-fs.writeFileSync('src/lib/og-manifest.json', JSON.stringify(manifest, null, 2) + '\n');
-console.log('  src/lib/og-manifest.json'.padEnd(34) + Object.keys(manifest).length + ' entries');
+for (const c of CARDS) manifest[`/og/${c.slug}.png`] = { src: hashed[c.slug], alt: altFor(c), of: of(c) };
+fs.writeFileSync(MANIFEST, JSON.stringify(manifest, null, 2) + '\n');
+console.log('  src/lib/og-manifest.json'.padEnd(34) + Object.keys(manifest).length + ` entries, ${CARDS.filter((c) => was[`/og/${c.slug}.png`]?.src !== hashed[c.slug]).length} rendered anew`);

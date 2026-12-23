@@ -555,6 +555,13 @@ function shortPlan(T) {
   return kept;
 }
 
+/** A shot the Short does not use: a plain field in Void, its exact frames long, encoded as every segment is. */
+function holdPlace(C, work, s, i) {
+  const n = Math.max(1, Math.round(s.end * FPS) - Math.round(s.t * FPS)), out = path.join(work, `${String(i).padStart(3, '0')}.mp4`);
+  ff(['-f', 'lavfi', '-i', `color=c=${VOID.replace('#', '0x')}:s=${C.W}x${C.H}:r=${FPS}`, '-frames:v', String(n), '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '16', '-pix_fmt', 'yuv420p', '-r', String(FPS), '-an', out], 'a place held');
+  return out;
+}
+
 /** Shots cut from one film share its credit line, their ids in front: "meter, turbine-hall: The Power to Serve ...". */
 function foldCredits(lines) {
   const by = new Map();
@@ -622,7 +629,12 @@ async function render() {
   // Said before the first frame: the Short's plan, the description's length, the chapters YouTube will show, the credits.
   const music = arg('--music', 'bed');
   const bedLine = (bedFile) => bedFile === null ? 'Music: none.' : music === 'bed' ? `Music: computed from r = cos(kθ), seed ${SEED}; no third-party audio.` : `Music: ${path.basename(bedFile)} (add the licence credit here)`;
-  if (SHORT) shortPlan(T); else describe(T, bedLine(music === 'none' ? null : music));
+  const keep = SHORT ? shortPlan(T) : null;
+  // What the Short's chapters leave out is never drawn: 43 of the PJM film's 58 tall shots were rendered, graded and
+  // encoded to be thrown away (23 Dec 2026). A plain field of the same length holds each one's place, so every time in
+  // the film still means what it meant and the cut below is unchanged.
+  const wanted = (x) => !keep || keep.some(([a, b]) => x.t < b && x.end > a);
+  if (!SHORT) describe(T, bedLine(music === 'none' ? null : music));
   // The pops, planned before the first frame too. popEnd ends one at the next tag, so one left under half a second
   // before it cannot be read and stops the render, as the re-cut refuses it (tools/cuts.mjs MIN), and two at once (two
   // on one word, which the check names too) would land on each other; one over a shot or an overlay that spends Acid
@@ -656,13 +668,13 @@ async function render() {
   const segs = [];
   const missing = new Set();
   const R = { work, brandDir, words: T.words, pg, show, shot, missing, lastChart: null, flowRing: null };
-  for (let i = 0; i < T.shots.length; i++) segs.push(...await renderSegment(C, R, T.shots[i], i));
+  for (let i = 0; i < T.shots.length; i++) segs.push(...(wanted(T.shots[i]) ? await renderSegment(C, R, T.shots[i], i) : [holdPlace(C, work, T.shots[i], i)]));
   // Overlays: one transparent still each, cut in and out on the word.
   const overs = [];
-  for (const [j, o] of T.overs.entries()) overs.push(await renderOverlay(C, R, o, j));
+  for (const [j, o] of T.overs.entries()) if (wanted(o)) overs.push(await renderOverlay(C, R, o, j));
   // Pops: four stills each, three landing and the landed word (tools/lib/shots.mjs renderPop), Acid or Flash as planned above.
   const pops = [];
-  for (const [j, o] of T.pops.entries()) pops.push(await renderPop(C, R, o, j));
+  for (const [j, o] of T.pops.entries()) if (wanted(o)) pops.push(await renderPop(C, R, o, j));
   // Thumbnails: a frame of the named shot, graded, with two lines of type. Up to three variants for YouTube's
   // Test & Compare (thumb/thumbframe, thumb2/thumbframe2, thumb3/thumbframe3; a variant without its own frame
   // uses the first one's): thumb.png, thumb-b.png, thumb-c.png.
@@ -742,10 +754,12 @@ async function render() {
   if (bedFile) fin.push('-i', bedFile);
   const ov = [];
   let last = '0:v';
+  // Each overlay's still is read once and its one frame held (overlay's eof_action is repeat), shown between its times.
+  // Looped, it was decoded again for every frame of the film: about 8 s of a minute's encode apiece (measured 26 Oct 2026).
   overs.forEach((o, j) => {
-    fin.push('-loop', '1', '-i', o.png);
+    fin.push('-i', o.png);
     const idx = 2 + (bedFile ? 1 : 0) + j;
-    ov.push(`[${last}][${idx}:v]overlay=0:0:enable='between(t,${o.t.toFixed(3)},${o.end.toFixed(3)})':shortest=1[o${j}]`);
+    ov.push(`[${last}][${idx}:v]overlay=0:0:enable='between(t,${o.t.toFixed(3)},${o.end.toFixed(3)})'[o${j}]`);
     last = `o${j}`;
   });
   // The pops as one sparse layer over everything (as tools/cuts.mjs composes them): each still one frame at its first
@@ -809,7 +823,7 @@ async function render() {
     fs.writeFileSync(path.join(DIR, 'sheet-short.txt'), `Title: ${S.meta.title}\n\nDescription:\n${description}\n\nCaptions: captions-short.srt (English). Licence: Standard YouTube Licence. YouTube files it as a Short by its shape and length.\n`);
     console.log(`episode: ${short} ${len.toFixed(1)} s from ${segs.length - 1} chapter(s) and the ${T.record ? 'record and the dove' : 'end card'}, ${Math.round(fs.statSync(short).size / 1048576)} MB, ${((Date.now() - t0) / 60000).toFixed(1)} min wall`);
     if (missing.size) console.log(`episode: ${missing.size} shot(s) still slates: ${[...missing].join(', ')}`);
-    longHolds(T);
+    longHolds({ shots: T.shots.filter(wanted) });
     return;
   }
   fs.writeFileSync(path.join(DIR, 'captions.srt'), srt(cues));

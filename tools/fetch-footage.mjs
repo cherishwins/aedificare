@@ -15,7 +15,9 @@
  * The manifest, typed once per episode beside its script:
  *
  *   { "items": [ { "id": "pjm-night", "file": "pjm-night.jpg",
- *       "crop": "2320:1305:3990:1050",                       optional, a still only (ffmpeg w:h:x:y)
+ *       "crop": "2320:1305:3990:1050",                       optional (ffmpeg w:h:x:y); a video is encoded
+ *                                                            again, its times unmoved, so black bars baked
+ *                                                            into a file never reach the film
  *       "sources": [ { "url": "https://…", "credit": "NASA …, public domain" }, … ] } ] }
  *
  * What it holds to:
@@ -46,6 +48,8 @@ const ARCHIVES = [
   'tile.loc.gov',           // the Library of Congress
   'live.staticflickr.com',  // a government account's photographs (DOE posts as United States Government Work)
   'mediasvc.eurekalert.org',
+  'www.energy.gov',         // the Energy Department's own pages: its photographs are US government work (23 Dec 2026)
+  'd34w7g4gy10iej.cloudfront.net', // where DVIDS, the military's public-domain library, keeps its video files
 ];
 const REFUSED = /(^|\.)(youtube\.com|youtu\.be|googlevideo\.com|ytimg\.com)$/i;
 const MAX = 1.5 * 2 ** 30;
@@ -71,12 +75,26 @@ function allowed(u) {
   return null;
 }
 
+/**
+ * One request, picked up where it broke. archive.org drops long transfers (four in one afternoon, 23 Dec 2026: a 1.4 GB
+ * reel stopped at 137 MB, a White House recording at 120), and a shot given up on the first drop is a slate in the film.
+ * Only a broken connection is asked again; an answer, a refusal included, is final.
+ */
+const BROKE = new Set([7, 16, 18, 28, 35, 52, 55, 56, 92]);
 function curl(url, out) {
-  const r = spawnSync('curl', ['-sS', '--proto', '=https', '--max-time', '1800', '--max-filesize', String(MAX),
-    '-o', out, '-w', '%{http_code}\t%{content_type}\t%{redirect_url}', url], { encoding: 'utf8' });
-  if (r.status !== 0) return { error: (r.stderr || `curl exited ${r.status}`).trim() };
-  const [code, type, next] = r.stdout.split('\t');
-  return { code: +code, type, next };
+  let error = '';
+  for (let go = 0; go < 6; go++) {
+    const have = go && fs.existsSync(out) ? fs.statSync(out).size : 0;
+    if (go) spawnSync('sleep', [String(2 ** go)]);
+    const r = spawnSync('curl', ['-sS', '--proto', '=https', '--max-time', '1800', '--max-filesize', String(MAX), ...(have ? ['-C', String(have)] : []),
+      '-o', out, '-w', '%{http_code}\t%{content_type}\t%{redirect_url}', url], { encoding: 'utf8' });
+    if (r.status === 0) { const [code, type, next] = r.stdout.split('\t'); return { code: +code === 206 ? 200 : +code, type, next }; }
+    error = (r.stderr || `curl exited ${r.status}`).trim();
+    // 33: the server cannot resume, so what came down is dropped and the next try starts again.
+    if (r.status === 33) { fs.rmSync(out, { force: true }); continue; }
+    if (!BROKE.has(r.status)) break;
+  }
+  return { error };
 }
 
 /** Follows redirects one hop at a time so that every hop is checked against the archives. */
@@ -123,7 +141,12 @@ for (const it of manifest.items) {
     if (!dims) { fs.rmSync(tmp, { force: true }); warn(`${it.id}: ${src.url} does not decode as a picture`); continue; }
     const out = path.join(dir, it.file);
     if (it.crop) {
-      const c = spawnSync('ffmpeg', ['-v', 'error', '-y', '-i', tmp, '-vf', `crop=${it.crop}`, '-q:v', '2', out]);
+      const stop = /-to-([\d.]+?)\.[a-z0-9]+$/i.exec(it.file); // nothing past a named out-point is ever shown, so nothing past it is encoded
+      const moving = !/\.(jpe?g|png|webp|tiff?)$/i.test(it.file);
+      const how = moving
+        ? [...(stop ? ['-t', String(+stop[1] + 1)] : []), '-map', '0:v:0', '-map', '0:a:0?', '-c:v', 'libx264', '-crf', '16', '-preset', 'fast', '-pix_fmt', 'yuv420p', '-c:a', 'copy']
+        : ['-q:v', '2'];
+      const c = spawnSync('ffmpeg', ['-v', 'error', '-y', '-i', tmp, '-vf', `crop=${it.crop}`, ...how, out]);
       fs.rmSync(tmp, { force: true });
       if (c.status !== 0) { warn(`${it.id}: the crop ${it.crop} failed on ${dims}`); continue; }
     } else { fs.renameSync(tmp, out); got.set(src.url, out); }
