@@ -2,16 +2,6 @@
   "about": "The public-domain shots tools/fetch-footage.mjs fetches for cleanspark-meta.md: all of them, so nothing waits on the owner. Each in-point, out-point and crop was set by eye from contact sheets of the file itself on 23 Dec 2026, with the cuts inside each stretch measured.",
   "items": [
     {
-      "id": "sandersville-landsat",
-      "file": "sandersville-landsat.jpg",
-      "sources": [
-        {
-          "url": "https://wvs.earthdata.nasa.gov/api/v1/snapshot?REQUEST=GetSnapshot&TIME=2025-10-20T00:00:00Z&BBOX=32.83,-83.13,33.13,-82.50&CRS=EPSG:4326&LAYERS=HLS_L30_Nadir_BRDF_Adjusted_Reflectance&WRAP=day&FORMAT=image/jpeg&WIDTH=1968&HEIGHT=1107",
-          "credit": "Landsat 8 (USGS/NASA), 20 Oct 2025, through NASA Worldview Snapshots, public domain"
-        }
-      ]
-    },
-    {
       "id": "sandersville-landsat-2",
       "file": "sandersville-landsat-2.jpg",
       "sources": [
@@ -148,7 +138,7 @@
     },
     {
       "id": "bond-certificate",
-      "file": "bond-certificate-at-225.3-to-239.3.mp4",
+      "file": "bond-certificate-at-223.6-to-238.3.mp4",
       "sources": [
         {
           "url": "https://archive.org/download/big_board/big_board.mp4",
@@ -178,7 +168,7 @@
     },
     {
       "id": "board-ring",
-      "file": "board-ring-at-219.95-to-225.1.mp4",
+      "file": "board-ring-at-219.95-to-223.5.mp4",
       "sources": [
         {
           "url": "https://archive.org/download/big_board/big_board.mp4",
@@ -259,6 +249,16 @@
     {
       "id": "steel-frame",
       "file": "steel-frame-at-0-to-11.mp4",
+      "sources": [
+        {
+          "url": "https://d34w7g4gy10iej.cloudfront.net/video/2305/DOD_109630577/DOD_109630577.mp4",
+          "credit": "Lance Cpl. Jorge Borjas, US Marine Corps, DVIDS 883039, public domain"
+        }
+      ]
+    },
+    {
+      "id": "crane-hook",
+      "file": "crane-hook-at-70.6-to-75.7.mp4",
       "sources": [
         {
           "url": "https://d34w7g4gy10iej.cloudfront.net/video/2305/DOD_109630577/DOD_109630577.mp4",

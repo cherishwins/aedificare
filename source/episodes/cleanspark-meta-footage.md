@@ -28,6 +28,9 @@ the fetch list is right where they differ. What looking changed:
 - **Not used**: the bank towers (the file answers 404 at the size a film
   needs), Meta's Oregon campus from the air (the map server returned an
   error page twice), a data hall being built (never found).
+- **`crane-hook`** replaced the first satellite still, which was murky at the
+  size of a phone: a hook hanging idle in front of a steel frame, on "to
+  build Meta a data centre".
 - `substation` is new, from "The Power to Serve" (1956), a stretch the PJM
   film does not use.
 
