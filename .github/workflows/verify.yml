@@ -64,6 +64,11 @@ jobs:
       - name: Narrator forms
         run: python3 -I tools/test-narrate.py
 
+      # The forms a script speaks against the forms a filing prints, and the near misses (tools/test-sources.mjs): what an
+      # episode's `check --online` calls the same number.
+      - name: Source readings
+        run: node tools/test-sources.mjs
+
       # High and critical advisories fail the build unless tools/audit-allowlist.json names them, with a reason and
       # an expiry (tools/check-audit.cjs); an advisory with no patched release anywhere is the case it exists for.
       - name: Audit dependencies

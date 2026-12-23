@@ -9,7 +9,9 @@
 # animatic and each later run fills more of it in. A shot whose file is on a
 # public-domain archive (NASA, the Library of Congress, archive.org) the run
 # fetches itself, from source/episodes/<slug>.fetch.json through
-# tools/fetch-footage.mjs (29 Oct 2026); the owner's file for a shot wins.
+# tools/fetch-footage.mjs (29 Oct 2026); the owner's file for a shot wins. The
+# documents a [[page: ...]] tag shows are shot here too, web pages and PDFs, and
+# filed on the Release pages-ep-<slug> (22 Dec 2026).
 #
 # Dispatch with the episode's slug (the file source/episodes/<slug>.md on the
 # ref being run). It no longer runs on a push of this file (2026-10-17): the
@@ -67,7 +69,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 120
     permissions:
-      contents: read
+      contents: write  # files the pages it shoots on the Release pages-ep-<slug>
     outputs:
       quota: ${{ steps.render.outputs.quota }}
     env:
@@ -90,16 +92,52 @@ jobs:
 
       - run: npm ci
 
-      - name: Install Playwright, ffmpeg, espeak-ng
+      # poppler-utils: the check reads a source that is a PDF, which most primaries are.
+      - name: Install Playwright, ffmpeg, espeak-ng, poppler
         run: |
           npm i --no-save playwright
           npx playwright install --with-deps chromium
           sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg espeak-ng
+          sudo apt-get install -y -qq ffmpeg espeak-ng poppler-utils
 
-      # Facts first: a script that fails the check is not rendered.
+      # A script written from an edition is held to the built page, and a shot of our own page is taken from it.
+      - name: Build
+        run: |
+          if grep -qE '^edition:|\[\[page: *self ' "source/episodes/$SLUG.md"; then npm run build; else echo "no page of ours in this script"; fi
+
+      # The documents the film shows (a [[page: ...]] tag): the captures filed on the Release pages-ep-<slug> are used as
+      # they are, what is not there is shot and filed, as recut.yml does for an edition's cut list. The release is
+      # public, so someone else's page is filed only as capture.mjs writes it, every picture on it painted out.
+      - name: The pages it shows
+        run: |
+          set -e
+          dir="brand/youtube/ep-$SLUG/pages"; rel="pages-ep-$SLUG"
+          mkdir -p "$dir"
+          if gh release view "$rel" >/dev/null 2>&1; then gh release download "$rel" -D "$dir" --clobber; fi
+          mapfile -t tags < <(node tools/episode.mjs pages "source/episodes/$SLUG.md")
+          if [ "${#tags[@]}" -eq 0 ]; then echo "every page shot is filed, or there is none"; exit 0; fi
+          args=()
+          for t in "${tags[@]}"; do args+=(--page "$t"); done
+          touch "$RUNNER_TEMP/mark"
+          # A failed capture (its words not on the page) fails the check next, with its reason.
+          node tools/capture.mjs "source/episodes/$SLUG.md" "${args[@]}" || echo "::warning::a capture failed; the check names it"
+          if ! gh release view "$rel" >/dev/null 2>&1; then
+            gh release create "$rel" --title "Pages for ep-$SLUG" --latest=false \
+              --notes "The source pages this episode shows, as tools/capture.mjs shot them: a PNG and its record per shot."
+          fi
+          while IFS= read -r j; do
+            if jq -e '.ok == true and (.self == true or (.masked | type) == "number")' "$j" >/dev/null; then
+              gh release upload "$rel" "$j" "${j%.json}.png" --clobber
+            fi
+          done < <(find "$dir" -name '*.json' -newer "$RUNNER_TEMP/mark")
+
+      # Facts first: a script that fails the check is not rendered. Every source is opened, and the script's quotes and
+      # numbers are held to them. A run that goes to the channel also fails on sources last read over three weeks ago.
       - name: Check
-        run: node tools/episode.mjs check "source/episodes/$SLUG.md" --online
+        run: |
+          going=()
+          if [ "$UPLOAD" != no ]; then going=(--upload); fi
+          node tools/episode.mjs check "source/episodes/$SLUG.md" --online "${going[@]}"
 
       - name: Fetch the footage
         run: |
@@ -141,7 +179,7 @@ jobs:
           s=$?
           if [ "$s" -eq 75 ]; then
             echo "quota=true" >> "$GITHUB_OUTPUT"
-            echo "::warning::the voice's quota ran out (ElevenLabs: the month's credits; Gemini: the day's requests); the narration so far is cached and a rerun after the reset continues"
+            echo "::warning::NOTHING WAS FILED: the voice's quota ran out (ElevenLabs: the month's credits; Gemini: the day's requests), so the release still holds whatever an earlier run filed; the narration so far is cached and a rerun after the reset continues"
             exit 0
           fi
           exit "$s"

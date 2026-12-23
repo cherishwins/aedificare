@@ -42,6 +42,7 @@ import { spawnSync } from 'node:child_process';
 const ARCHIVES = [
   'archive.org',            // the Internet Archive, its *.us.archive.org data hosts included
   'images-assets.nasa.gov', 'images.nasa.gov', 'eol.jsc.nasa.gov', 'wvs.earthdata.nasa.gov',
+  'assets.science.nasa.gov', // NASA Science's own image server, the Earth Observatory's pictures among them (22 Dec 2026)
   'tile.loc.gov',           // the Library of Congress
   'live.staticflickr.com',  // a government account's photographs (DOE posts as United States Government Work)
   'mediasvc.eurekalert.org',
@@ -79,7 +80,10 @@ function curl(url, out) {
 }
 
 /** Follows redirects one hop at a time so that every hop is checked against the archives. */
+const got = new Map(); // url -> a file on disk with its bytes: shots cut from one film ask the archive for it once
 function download(url, out) {
+  const asked = url;
+  if (got.has(asked) && fs.existsSync(got.get(asked))) { fs.copyFileSync(got.get(asked), out); return null; }
   for (let hop = 0; hop < 6; hop++) {
     const why = allowed(url);
     if (why) return why;
@@ -88,6 +92,7 @@ function download(url, out) {
     if (r.code >= 300 && r.code < 400 && r.next) { url = r.next; continue; }
     if (r.code !== 200) return `HTTP ${r.code}`;
     if (!/^(image|video)\//i.test(r.type)) return `answered ${r.type || 'no content type'}, not an image or a video`;
+    got.set(asked, out);
     return null;
   }
   return 'too many redirects';
@@ -121,7 +126,7 @@ for (const it of manifest.items) {
       const c = spawnSync('ffmpeg', ['-v', 'error', '-y', '-i', tmp, '-vf', `crop=${it.crop}`, '-q:v', '2', out]);
       fs.rmSync(tmp, { force: true });
       if (c.status !== 0) { warn(`${it.id}: the crop ${it.crop} failed on ${dims}`); continue; }
-    } else fs.renameSync(tmp, out);
+    } else { fs.renameSync(tmp, out); got.set(src.url, out); }
     if (!credited.has(id)) fs.appendFileSync(credits, `${it.id}: ${src.credit}\n`);
     console.log(`${it.id}: ${it.file} (${dims.replace(',', ' x ')}${it.crop ? `, cropped ${it.crop}` : ''}) from ${new URL(src.url).hostname}`);
     fetched++;

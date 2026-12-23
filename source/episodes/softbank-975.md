@@ -4,6 +4,8 @@ title2: Japanese Savers Get a Tote Bag. Bond Investors Get Up to 9.75%
 title3: An AI Circular Deal, Financed at Up to 9.75%
 slug: softbank-975
 date: 2026-10-01
+read: 2026-09-26
+ours: 47,500 (4.75% of a million yen) | 941.25 (the dollar notes at their coupons, added up below) | 2.58 (941.25 over 365 days)
 speed: 1.05
 short: Cold open, Where 9.75% sits
 hook: In September, SoftBank went to two very different sets of lenders. Savers in Japan lent it a trillion yen at 4.75%, and each is owed a tote bag. Bond investors lent it 10 billion dollars at up to 9.75%, for OpenAI. No bag. Narrated in a synthetic voice; every figure is sourced below.

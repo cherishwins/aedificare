@@ -1,41 +1,45 @@
 # Episode 2 footage: where each shot is
 
-For `pjm-data-centres.md`. Download each file, rename it exactly as the
-**file** column says (the `-at-N` part is where the shot starts, in
-seconds), and attach it to the GitHub Release `footage-pjm-data-centres`;
-then run the `episode` workflow with slug `pjm-data-centres`. A shot left
-out renders as a slate, so the film can go out with any of them missing.
-The renderer reads one file per shot, so where a row offers a second or
-third item it is a swap under the same name, not an extra beat.
+**Since 22 Dec 2026 every shot is fetched by the render itself**, from
+`pjm-data-centres.fetch.json` through `tools/fetch-footage.mjs`, and
+nothing waits on the owner. A file attached to the Release
+`footage-pjm-data-centres` under a shot's name still wins over the fetch.
+The script was rewritten that day around the December auction, so its shots
+changed too. What is used now, each in-point and out-point watched on
+contact sheets of the file itself at a quarter to half a second, none with
+burned-in text:
 
-Checked 3 Oct 2026 from the build sandbox: every link below answered, its
-licence was read on the item itself or the rule that covers it, each media
-URL answered a one-byte range request with the stated type, and a poster
-frame or thumbnail was looked at. No video was downloaded, so where an
-in-point rests on thumbnails the Notes say so. "Public domain" here means
-a work of the US government (17 U.S.C. 105) or an item marked CC0 or
-Public Domain Mark by its archive.
+| Shot | From | On screen |
+|---|---|---|
+| `pjm-night`, `power-plant`, `transmission-lines`, `saturn-v`, `safety-last`, `first-light` | as below (29 Oct) | as below |
+| `turbine-hall` 574.2 to 591.4 | "The Power to Serve" (1956, Jam Handy for the Cleveland Electric Illuminating Company), https://archive.org/details/PowertoS1957 , marked Public Domain; a 1956 copyright needed renewal in 1984 and the Copyright Office's records show none | a man walks along a turbine generator and takes a reading; nothing visibly spins |
+| `control-room` 330.9 to 342.0 | the same film | two dispatchers confer at a wall-size lit diagram, a third writes at the desk; one near-black frame at 330.83, so no earlier |
+| `switch-on` 303.6 to 308.95 | the same film | a hand on a wall switch, a lamp, a plug; two cuts of its own, and dark before 303.6 |
+| `meter` 984.3 to 990.1 | the same film | a man fits one of a wall of glass meters: a utility's test board, not a house |
+| `megawatts` 354.4 to 365.8 | the same film | a chart recorder's red pointer on a scale marked MEGAWATTS |
+| `rack-walk` 90.2 to 104.2, `server-aisle` 163.7 to 172.9 | NASA Ames b-roll, 21 Aug 2019, https://images.nasa.gov/details/ARC-20190821-AAV3214-ModularSupercomputer-BRollResource-NASAWeb | a man walks an aisle of racks; a technician lifts a board out. A supercomputer: never call it a data centre |
+| `blackout-before`, `blackout-after` | NASA Earth Observatory, https://science.nasa.gov/earth/earth-observatory/blackout-leaves-american-cities-in-the-dark-3719/ , Chris Elvidge, US Air Force | the August 2003 blackout from orbit, one registered crop. The page's editor's note doubts the two images' exact dates, so say the month only |
+| `white-house` | Carol M. Highsmith, Library of Congress, https://www.loc.gov/item/2011632156/ , no known restrictions | the White House at dusk |
+| `saturn-v-climb` 19.35 to 26.35 | the Saturn V montage below, a later stretch | the tower's arm falling away, then the rocket in the sky; the camera cuts in at 19.27 and a white flash starts at 26.43 |
+| `generator` 694.3 to 704.3 | "The Columbia", as the next row | a generator's shaft turning as the camera climbs it, then the machine from above; one cut at 700.2 |
+| `ironworkers` 573.3 to 581.0 | "The Columbia" (1949, Bonneville Power Administration, US Department of the Interior), https://archive.org/details/TheColumbiaRiver , Public Domain Mark | ironworkers on a beam over the Grand Coulee works; one cut at 576.48 |
 
-**29 Oct 2026: nine shots are fetched by the render itself**, from
-`pjm-data-centres.fetch.json` through `tools/fetch-footage.mjs`, and only
-three are still the owner's: `ferc-bowring` and `wh-pledge` (on YouTube,
-which nothing here downloads) and `control-room`. Each fetched file was
-downloaded once in the build sandbox and its in-point or crop set by eye
-from contact sheets of the file itself, which moved three of the guesses
-below: the Saturn V's ignition is at 13 s, not 20 (`saturn-v-at-13.mov`);
-the clock hang is at 2:25 in the Public Domain Mark excerpt, not 7:30
-(`safety-last-at-145.mp4`); and no reel of "Power and the Land" shows a
-meter (reels 3 and 4 were read every 3 s), so `electric-meter` became
-`first-light`, the farmhouse's first lamp switched on in reel 3
-(`first-light-at-496.9-to-504.7.mp4`, 8:16.9 to 8:24.7: he crosses to the
-switch and points up, the lamp comes on, she looks up; the reel's own cuts
-are at 8:21.21 and 8:23.63). The first render took it from 8:18 with no
-out-point, and its second piece came from the reel's last seconds and
-closed on the reel's "End of Reel 3" card (21 Dec 2026). The Landsat
-frame is 16 Sep 2026 (the 11 Oct 2024 granule leaves a no-data wedge), the
-night map is cropped to Chicago through Washington, and the power plant is
-Highsmith's Point Pleasant at 2208 px, with Keystone as its fallback. A file
-the owner attaches to the Release under the same name still wins.
+**Passed over, and why.** The White House's own photograph of the pledge
+(`P20260304MR-0493.jpg`): whitehouse.gov and its Flickr page say it is not
+copyrighted, but a notice inside the file forbids altering or reproducing
+it without written permission; the owner may still choose it. A turbine
+rotor being set (Bureau of Reclamation, 1988): interlaced tape with
+non-square pixels, which the renderer corrects neither of. The East Coast
+at night from the Space Station (2019): its lights leave because the
+station flies on, so it is not a blackout. Chaplin's boiled boot (The Gold
+Rush, 1925): public domain in the United States, perhaps not in Canada or
+Europe. The DOE substation still: Flickr answered 429. No film of a city
+going dark was found; the 1965 items on archive.org are network television.
+
+What follows is the list of 3 and 29 Oct 2026, kept for the shots it still
+supplies and for the record; `loudoun-landsat`, `ferc-bowring`,
+`wh-pledge`, `frontier-racks` and `grid-substation` are no longer in the
+script.
 
 ## Found
 

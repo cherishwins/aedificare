@@ -66,10 +66,24 @@ def call(path, key, body=None):
 def credits(key):
     try:
         u = call('user/subscription', key)
-        return u.get('character_count'), u.get('character_limit'), u.get('tier')
+        reset = u.get('next_character_count_reset_unix')
+        when = time.strftime('%Y-%m-%d', time.gmtime(reset)) if reset else None
+        return u.get('character_count'), u.get('character_limit'), u.get('tier'), when
     except Exception as e:  # noqa: BLE001 - the count is a report, never a reason to stop
         print(f'narrate: could not read the ElevenLabs subscription ({str(e)[:120]})', file=sys.stderr)
-        return None, None, None
+        return None, None, None, None
+
+
+CREDITS_A_CHAR = 0.11  # 509 credits for 4,616 characters on eleven_v4_turbo, 21 Dec 2026 (0.2 in October)
+
+
+def shortfall(chars, used, limit, reset=None):
+    """The warning a run opens with when the account cannot pay for the characters still to be spoken, or None."""
+    need = round(CREDITS_A_CHAR * chars)
+    if not limit or used is None or need <= limit - used:
+        return None
+    return (f'::warning::the narration needs about {need} ElevenLabs credits and {limit - used} are left, so this run '
+            f'will stop part way and file nothing' + (f'; the credits reset on {reset}' if reset else ''))
 
 
 def speak(text, voice, key, prev_text, next_text):
@@ -224,10 +238,14 @@ def narrate_eleven(DIR, SCRIPT, voice, normalise, GAP_BEFORE, GAP_AFTER, SR):
     texts = {b['i']: ' '.join(prepared[b['i']][3]) for b in order}
     total = sum(len(t) for t in texts.values())
     have = sum(heard(voice, t) for t in texts.values())
-    used0, limit, tier = credits(key)
+    used0, limit, tier, reset = credits(key)
     print(f'narrate: ElevenLabs {MODEL}, voice {voice} (settings {json.dumps(SETTINGS, sort_keys=True)}), '
           f'{len(order)} blocks, {total} characters, {have} blocks already heard'
           + (f'; plan {tier}, {used0} of {limit} credits used' if limit else ''), flush=True)
+    # Said before the first request, not found out twenty minutes in: a green run on 22 Dec 2026 stopped after one block.
+    short = shortfall(sum(len(t) for t in texts.values() if not heard(voice, t)), used0, limit, reset)
+    if short:
+        print(short, flush=True)
 
     pieces, asked, asked_chars, by_aligner = {}, 0, 0, 0
     for k, b in enumerate(order):
@@ -323,7 +341,7 @@ def narrate_eleven(DIR, SCRIPT, voice, normalise, GAP_BEFORE, GAP_AFTER, SR):
     json.dump({'voice': voice, 'speed': 1.0, 'model': MODEL, 'sr': SR, 'duration': round(len(audio) / SR, 3), 'blocks': blocks_out},
               open(f'{DIR}/narration.json', 'w'), indent=1)
     time.sleep(3)  # the subscription count lags a request by a moment
-    used1, _, _ = credits(key)
+    used1, _, _, _ = credits(key)
     cost = f', {used1 - used0} credits for {asked_chars} characters' if used0 is not None and used1 is not None else ''
     print(f'narrate: {len(audio) / SR / 60:.1f} min of narration in {(time.time() - t0) / 60:.1f} min wall, '
           f'{asked} request(s) to ElevenLabs, {len(order) - asked} block(s) from the cache, '

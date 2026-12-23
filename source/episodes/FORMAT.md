@@ -7,6 +7,7 @@ where the cut falls. The words are the script and the tags are the edit.
 
 ```
 node tools/episode.mjs check  source/episodes/<slug>.md [--online]   facts, sources, tags
+node tools/episode.mjs pages  source/episodes/<slug>.md              the page shots not captured yet
 node tools/episode.mjs sheet  source/episodes/<slug>.md              the footage shopping list
 node tools/episode.mjs all    source/episodes/<slug>.md              narrate if the words changed, then render
 ```
@@ -18,11 +19,12 @@ node tools/episode.mjs all    source/episodes/<slug>.md              narrate if 
    committee's own hearing video. Every figure and quote gets a source line.
 3. **Script.** Written here, in the voice, with shot tags.
 4. **Check.** `check --online` passes: every sentence with a number cites a
-   source, every quote's words are on its source page. A `[[page: ...]]`
-   tag is shot first, `node tools/capture.mjs source/episodes/<slug>.md`,
-   into `brand/youtube/ep-<slug>/pages/`; `check` names one not shot yet,
-   and the `episode` workflow has no capture step, so a script with a page
-   tag renders only where its pages were shot.
+   source, and the source is opened, PDFs too, and carries both the quote's
+   words and the number (see Sources). A `[[page: ...]]` tag is shot first,
+   `node tools/capture.mjs source/episodes/<slug>.md`, into
+   `brand/youtube/ep-<slug>/pages/`; `check` names one not shot yet. The
+   `episode` workflow shoots what is not filed on the Release
+   `pages-ep-<slug>` and files it there.
 5. **Sheet.** `sheet` lists every clip, footage shot and gag the script asks
    for, with the file name each one needs. The owner finds them and attaches
    them to the GitHub Release `footage-<slug>`.
@@ -42,6 +44,8 @@ node tools/episode.mjs all    source/episodes/<slug>.md              narrate if 
 title: The $18,214 Radio          # the YouTube title: under 100 characters, the number in it
 slug: markup-radio                # the work directory and the release names
 date: 2026-09-27                  # the day it is issued; also seeds the computed music
+read: 2026-09-26                  # the day its sources were last opened; see Sources
+ours: 499 (131,965.6 less 131,466.2) | 10.1 (16.4 less 6.3)   # our own arithmetic, and how it was made
 speed: 1.05                       # am_michael's pace
 hook: optional first line of the description (defaults to the first paragraph)
 thumb: $18,214 / FOR ONE RADIO    # the thumbnail's two lines, split on /
@@ -99,6 +103,25 @@ Markers are never read aloud. `check` fails any sentence carrying a digit
 without one, any marker naming no source, any source never cited. Numbers
 assembled from two sources or two dates say so in the sentence.
 
+`check --online` opens every source once (`tools/lib/sources.mjs`; a PDF
+through `pdftotext`) and holds the script to it: a quote's words, and every
+number a sentence, a figure, an overlay or a chart puts beside the mark, are
+on one of the sources marked there, or the check fails and names the line. A
+number is matched at the precision the script gives it, so 6.3 billion is
+found in $6,267,819,123, 337 dollars and 83 cents in $337.83, and 996.9
+million in a table printed in thousands. A number that is ours, a sum or a
+subtraction, goes in `ours:` with how it was made. A spelled number that is
+missing is a warning. A source that refuses, or answers with something other
+than the document its line names, is a warning too, never "not found": it
+proves nothing either way, and a person confirms it. What no machine sees is
+a true number put to the wrong use, so a second reader still goes through the
+script against its sources before a credit is spent.
+
+`read:` is the day the sources were last opened, all of them. Past 21 days
+the check warns, and a run that uploads fails; a timeline date later than
+`read:` that has since come fails at any age, because the script tells as
+still to come something that has happened. Move the date only after reading.
+
 ## Chapters
 
 `## Heading` starts a YouTube chapter. Headings are not read aloud.
@@ -118,13 +141,14 @@ narration resumes after it, which is how a title drops.
 | `[[clip#id: who says what \| say: "the exact words" \| find: … \| 6s]]` on its own line | a person saying it, **with their sound**; the narration waits | owner |
 | `[[quote: s3 \| "exact words" \| NAME, ROLE, DATE \| hl: the words to highlight]]` | the quote typeset, the highlighter sweeping the key words | computed |
 | `[[map: Hsinchu 24.8,121.0 > Phoenix 33.4,-112.1 \| label]]` | the world in Bottle, the route drawn in Acid | computed |
+| `[[map: states PA, NJ, ... \| ALL OR PART OF 13 STATES AND DC]]` | those US states lit one after another in Malachite, by postal code; say "all or part of" when the region takes only part of one | computed |
 | `[[chart: bars \| Takeaway title \| src: s1, s2 \| unit: % \| Label=5.10 \| Label=9.75*]]` | a chart that builds up, the starred row last and in Acid, the source on screen | computed |
 | `[[fig: $18,214 \| PER RADIO]]` | a figure card | computed |
 | `[[card: SAME PHYSICS.]]` | a statement card | computed |
 | `[[title: The $18,214 Radio]]` | the title card with the mark | computed |
 | `[[over: $5.1M \| USAF · FEB 2024]]` | type over the current shot, no cut, until the voice has said it: the end of the sentence that says its last number (or the sentence it lands in), at least 3.6 s, never past the next tag | computed |
 | `[[pop: THREE WORDS]]` | one to three words, no exclamation mark, landing on the word in 120 ms over the current shot, no cut; Flash over a shot that spends Acid (a figure, a chart, a page, a highlighted quote, a slate) or under an `over`, Acid over one that spends none; leaves once its words are said and read (0.9 s at least, `hold: 2` overrides), never past the next tag; two on one word fail `check`, and one left under half a second before the next tag stops the render | computed |
-| `[[page: s3 \| hl: the quoted words \| by: Author]]` | the cited source as served, cropped to the words' block, the words swept in Acid on the word that says them, a label naming the author, publisher and date; shot first by `node tools/capture.mjs source/episodes/<slug>.md` (every page tag, or `--page "<tag>"`), into `brand/youtube/ep-<slug>/pages/`; a capture refused (YouTube and streaming never fetched, a wall, a robots.txt) or a frame that cannot show the words whole makes the shot its quote card; `hl:` may repeat; `check` names a page tag with no capture yet | computed |
+| `[[page: s3 \| hl: the quoted words \| by: Author]]` | the cited source as served, cropped to the words' block, the words swept in Acid on the word that says them, a label naming the author, publisher and date (a PDF's page too); a PDF is shot by its words, the first page that carries every `hl:`; shot first by `node tools/capture.mjs source/episodes/<slug>.md` (every page tag, or `--page "<tag>"`), into `brand/youtube/ep-<slug>/pages/`; a capture refused (YouTube and streaming never fetched, a wall, a robots.txt) or a frame that cannot show the words whole makes the shot its quote card; `hl:` may repeat; `check` names a page tag with no capture yet | computed |
 
 ## Charts
 

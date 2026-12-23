@@ -39,6 +39,9 @@
  * - call words boxed that a reader cannot see: words in a collapsed part of the page, or under an overlay, fail. A
  *   closed <details> holding them is opened (the page's own "expand"); a script's accordion is not touched.
  * A `self` shot is served from dist/ with the network closed: run `npm run build` first.
+ * A PDF (22 Dec 2026) is asked for under the same rules and shot by its words: the first page that carries every `hl:`,
+ * drawn and read by poppler (tools/lib/pdf.mjs), its pictures painted out like a web page's, `pdf` in the JSON saying
+ * which page of how many. A scan with no text fails, and is quoted on a card.
  *
  * Out, per shot, in brand/youtube/<slug>/pages/ (gitignored; filing them on a release is the re-cut's job):
  * <key>-<sha8>.png and <key>-<sha8>.json, where sha8 is a hash of what was asked for (the URL or our page, the
@@ -58,6 +61,7 @@
  */
 import fs from 'node:fs';
 import net from 'node:net';
+import os from 'node:os';
 import http from 'node:http';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -65,6 +69,7 @@ import { spawnSync } from 'node:child_process';
 import { lookup as dnsLookup } from 'node:dns/promises';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { browser, GREY_TEXT } from './lib/film.mjs';
+import { shootPdf } from './lib/pdf.mjs';
 import { SITE, abs } from '../src/config.mjs';
 import { EDITIONS, edition } from '../src/lib/editions.mjs';
 
@@ -815,7 +820,7 @@ async function outside(b, gate, run, rec, shot) {
     let res = null;
     try { res = await page.goto(shot.url, { waitUntil: 'domcontentloaded', timeout: 45000 }); } catch (e) {
       const msg = e.message.split('\n')[0];
-      if (/download/i.test(msg)) return refuse('download', 'the URL starts a download (a PDF?), not a page: a document is shot from its file, by another route');
+      if (/download/i.test(msg)) return await document(ctx, rec, run.out, shot, refuse, polite, t0);
       return refuse('load', `did not load: ${msg}`);
     }
     await settle(page);
@@ -846,6 +851,35 @@ async function outside(b, gate, run, rec, shot) {
     rec.ms.total = Date.now() - t0;
     return finish();
   } finally { await ctx.close(); }
+}
+
+/**
+ * A URL that starts a download: a PDF, which Chromium does not draw, asked for once more as ourselves through the same
+ * gate, its page drawn and read by poppler (tools/lib/pdf.mjs). robots.txt has already allowed the URL. Anything but a
+ * PDF is refused, and so is a tag with no words to find: a page of paper has no element to frame.
+ */
+async function document(ctx, rec, out, shot, refuse, polite, t0) {
+  await polite();
+  const res = await ctx.request.get(shot.url, { headers: { 'user-agent': UA }, timeout: 90000, failOnStatusCode: false, maxRedirects: 5 });
+  Object.assign(rec, { finalUrl: res.url(), status: res.status(), contentType: res.headers()['content-type'] || null });
+  // The gate refuses such a host on every hop; the address it ended on is asked about again all the same.
+  if (neverFetched(res.url())) return refuse('policy', `the document's address leads to ${new URL(res.url()).hostname}`);
+  if (!res.ok()) return refuse('wall', `HTTP ${res.status()}`, [`HTTP ${res.status()}`]);
+  const body = await res.body();
+  if (body.subarray(0, 5).toString() !== '%PDF-') return refuse('download', `the URL starts a download that is not a PDF (${rec.contentType || 'no type'})`);
+  if (!shot.hl.length || shot.in) return Object.assign(rec, { error: 'a PDF is shot by its words: hl:, and no in:' });
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'aed-doc-'));
+  try {
+    const file = path.join(dir, 'document.pdf');
+    fs.writeFileSync(file, body);
+    const got = shootPdf(file, shot.hl, { width: WIDTH, dpr: DPR });
+    if (got.error) return Object.assign(rec, { error: got.error });
+    const png = paintOut(got.png, got.media, DPR);
+    Object.assign(rec, { viewport: got.viewport, scroll: { x: 0, y: 0 }, hl: got.hl, media: got.media, layout: got.layout, pdf: got.pdf, masked: got.media.length });
+    fs.writeFileSync(path.join(out, `${rec.name}.png`), png);
+    Object.assign(rec, { png: `${rec.name}.png`, pngSha256: crypto.createHash('sha256').update(png).digest('hex'), ms: { total: Date.now() - t0 } });
+  } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+  return rec;
 }
 
 /** One of our own pages, served from dist/ with the network closed. */

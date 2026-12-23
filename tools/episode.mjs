@@ -6,7 +6,8 @@
  * the cut falls. The owner finds the footage the script asks for; everything
  * else (quotes, maps, figures, cards) is computed here in the brand's type.
  *
- *   node tools/episode.mjs check   source/episodes/<slug>.md [--online]
+ *   node tools/episode.mjs check   source/episodes/<slug>.md [--online] [--upload]
+ *   node tools/episode.mjs pages   source/episodes/<slug>.md   the page tags with no capture yet, one a line
  *   node tools/episode.mjs sheet   source/episodes/<slug>.md
  *   node tools/episode.mjs narrate source/episodes/<slug>.md
  *   node tools/episode.mjs render  source/episodes/<slug>.md [--music none|<file>] [--short]
@@ -21,8 +22,16 @@
  * FACTS ARE NOT FREE (override 7): `check` fails a script whose sentences
  * carry a number without a source marker, whose markers name no source,
  * whose sources lack a URL or date, or whose quotes name no source. With
- * --online it also fetches every quote's source and fails a quote whose words
- * are not on that page. `render` runs `check` first and refuses to cut a
+ * --online it also opens every source (tools/lib/sources.mjs, PDFs too) and
+ * fails a quote whose words are not on it and a number, spoken or on a
+ * figure, an overlay or a chart, that is on none of the sources marked beside
+ * it (22 Dec 2026); a source that cannot be read, or that answered with
+ * something else, is a warning and a person's job. A number that is our own
+ * arithmetic is named in the front matter, `ours: 499 (131,965.6 less
+ * 131,466.2) | 10.1 (16.4 less 6.3)`, with how it was made. `read:` is the
+ * day the sources were last opened: past three weeks the check warns, and
+ * with --upload it fails; a timeline date the script tells as still to come
+ * fails once it has. `render` runs `check` first and refuses to cut a
  * script that fails it. It also WARNS, without failing, when a chart's
  * starred value is not spoken while the chart is on screen (from its tag to
  * the next cut): the chart lands its point on the word that says it, and a
@@ -73,12 +82,16 @@ import { pageFacts, facts, numbersIn, missingNumbers } from './lib/facts.mjs';
 import { FPS, CUTS, OWNER, ACID_KINDS, GRADE, shotContext, fit, parseTag, page, footageFile, pastOutPoint, hasAudio, overEnd, popEnd, pageSource, pageView, namesAuthor, ff, warnOnce, renderSegment, renderOverlay, renderPop, chartHtml } from './lib/shots.mjs';
 // A page tag's capture is found by the name tools/capture.mjs gave it, from the tag it parsed.
 import { parsePage, shotName } from './capture.mjs';
+// What the cited documents say, for `check --online`.
+import { sourceText, claims, norm } from './lib/sources.mjs';
 
 const [STEP, FILE] = process.argv.slice(2);
 const arg = (name, dflt) => { const i = process.argv.indexOf(name); return i > 0 ? process.argv[i + 1] : dflt; };
 const ONLINE = process.argv.includes('--online');
-if (!['check', 'sheet', 'narrate', 'render', 'all'].includes(STEP) || !FILE || !fs.existsSync(FILE)) {
-  console.error('usage: node tools/episode.mjs check|sheet|narrate|render|all source/episodes/<slug>.md'); process.exit(1);
+// --upload: this render is going to the channel, so a script whose sources were read too long ago fails, not warns.
+const UPLOADING = process.argv.includes('--upload'), STALE = 21;
+if (!['check', 'pages', 'sheet', 'narrate', 'render', 'all'].includes(STEP) || !FILE || !fs.existsSync(FILE)) {
+  console.error('usage: node tools/episode.mjs check|pages|sheet|narrate|render|all source/episodes/<slug>.md'); process.exit(1);
 }
 // --short renders the same script tall (1080x1920) and cuts the chapters named in `short:` for the Shorts feed.
 const SHORT = process.argv.includes('--short');
@@ -228,6 +241,7 @@ async function check(S, { quiet = false } = {}) {
           for (const [a, b] of h.overlap) warnings.push(`chart "${e.tag.title}": in ${f.name}, ${a} and ${b} would overlap at the places the earlier flows gave them, so it is laid out evenly there, not as the flow before it; rename, reorder or split`);
         }
       }
+      if (e.tag.kind === 'map' && e.tag.badStates?.length) issues.push(`map: no US state with the postal code ${e.tag.badStates.join(', ')}`);
       if (e.tag.kind === 'map' && e.tag.stops.some((x) => !x)) issues.push(`map stops must be "Name lat,lon > Name lat,lon": ${e.tag.args[0]}`);
       // A pop is one to three words and no exclamation mark (the parser holds both); a page shot's capture is read here,
       // so a render never stops an hour in for a tag nobody shot.
@@ -261,29 +275,72 @@ async function check(S, { quiet = false } = {}) {
     if ((S.meta.hook || '').includes(SITE.origin + S.E.path)) out.warnings.push(`line ${S.metaLine.hook}: hook: carries ${SITE.origin + S.E.path}, which the description opens with; it would read twice`);
     issues.push(...out.issues); warnings.push(...out.warnings);
   }
-  if (ONLINE) {
-    const norm = (s) => s.toLowerCase().replace(/<[^>]+>/g, ' ').replace(/&[a-z#0-9]+;/g, ' ').replace(/[^a-z0-9]+/g, ' ').trim();
-    for (const b of S.blocks) for (const e of (b.events || [])) {
-      if (e.tag.kind !== 'quote' || !S.sources[e.tag.src]) continue;
-      try {
-        // A declared agent naming the site: SEC.gov refuses anonymous scripts (fair-access policy) and accepts this.
-        const r = await fetch(S.sources[e.tag.src].url, { headers: { 'user-agent': `Mozilla/5.0 (compatible; Aedificare episode check; +${SITE.origin})` } });
-        let body = r.ok ? await r.text() : null;
-        // Some publishers refuse Node's fetch and serve curl (Utility Dive, 2026-09-26): ask again that way before giving up.
-        if (body === null) {
-          const c = spawnSync('curl', ['-sSL', '--max-time', '60', '-A', `Mozilla/5.0 (compatible; Aedificare episode check; +${SITE.origin})`, S.sources[e.tag.src].url], { encoding: 'utf8', maxBuffer: 1 << 26 });
-          if (c.status === 0 && c.stdout.length > 2000) body = c.stdout;
-        }
-        // A page that still refuses (403, a login wall) proves nothing either way: warned, not failed.
-        if (body === null) { console.warn(`episode check: ${e.tag.src} answered ${r.status}; verify its quote by hand`); continue; }
-        const page = norm(body);
-        if (!page.includes(norm(e.tag.text))) issues.push(`quote not found on ${e.tag.src}: "${e.tag.text.slice(0, 70)}"`);
-      } catch (err) { console.warn(`episode check: could not fetch ${e.tag.src} (${err.message}); verify its quote by hand`); }
+  // How old the reading is. A script about something still happening says what is to come, and nothing noticed when it
+  // came: the PJM film filed on 22 Dec 2026 called July's auction the latest on the day the next one's results were
+  // posted, and told a September bid window as the future. `read:` is the day its sources were last opened.
+  const TODAY = new Date().toISOString().slice(0, 10), day = (s) => Date.parse(`${s}T00:00:00Z`) / 864e5;
+  if (!S.meta.edition) {
+    const read = S.meta.read, age = read ? day(TODAY) - day(read) : NaN;
+    if (!read) warnings.push('front matter has no read: (the day its sources were last opened), so nothing here can say when the script has gone stale');
+    else if (!/^\d{4}-\d{2}-\d{2}$/.test(read) || !(age >= 0)) issues.push(`read: must be a day, YYYY-MM-DD, not after today; got "${read}"`);
+    else {
+      if (age > STALE) (UPLOADING ? issues : warnings).push(`its sources were last read ${age} days ago (read: ${read}); open them again and move the date before this goes up`);
+      for (const b of S.blocks) for (const e of (b.events || [])) if (e.tag.kind === 'chart' && e.tag.type === 'timeline') for (const r of e.tag.rows) {
+        const d = new Date(r.t).toISOString().slice(0, 10);
+        if (d > read && d <= TODAY) issues.push(`line ${b.line}: the timeline tells ${d} ("${r.text}") as still to come (read: ${read}), and it has come; find out what happened`);
+      }
     }
+  }
+  if (ONLINE) {
+    const got = {}, asked = async (id) => (got[id] ??= await sourceText(S.sources[id]));
+    const ours = new Set((S.meta.ours || '').split('|').map((x) => x.trim().split(/\s/)[0].replace(/,/g, '')).filter(Boolean));
+    const oursUsed = new Set();
+    /** Every number in `text` against the sources beside it: on one of them, or ours and named so, or not a fact. */
+    const hold = async (where, text, ids, unit = '') => {
+      const srcs = [...new Set(ids)].filter((id) => S.sources[id]);
+      if (!srcs.length) return;
+      const read = await Promise.all(srcs.map(asked)), blind = srcs.filter((id, i) => !read[i].text);
+      for (const c of claims(text, unit)) {
+        const key = c.shown.replace(/,/g, '');
+        if (ours.has(key)) { oursUsed.add(key); continue; }
+        if (read.some((r) => r.text && r.nums.some(c.ok))) continue;
+        const said = `${where}: ${c.shown} is on none of its sources (${srcs.join(', ')})`;
+        if (blind.length) warnings.push(`${said}, but ${blind.join(', ')} could not be read; a person confirms it`);
+        else if (c.digits) issues.push(`${said}: "${String(text).slice(0, 80)}"; the number is wrong, the mark is, or it is our arithmetic and goes in ours:`);
+        else warnings.push(`${said} ("${String(text).slice(0, 60)}")`);
+      }
+    };
+    for (const [bi, b] of S.blocks.entries()) {
+      if (b.kind !== 'p' && b.kind !== 'tags') continue;
+      const near = b.kind === 'p' ? b : S.blocks.slice(bi + 1).find((x) => x.kind === 'p') || { cites: [] };
+      if (!S.meta.edition && b.kind === 'p') {
+        let start = 0;
+        for (const [i, w] of b.tokens.entries()) {
+          if (!/[.?!]["”’)]*$/.test(w) && i !== b.tokens.length - 1) continue;
+          const ids = b.cites.filter((c) => c.anchor - 1 >= start && c.anchor - 1 <= i).flatMap((c) => c.ids);
+          await hold(`line ${b.line}`, b.tokens.slice(start, i + 1).join(' '), ids);
+          start = i + 1;
+        }
+      }
+      for (const e of (b.events || [])) {
+        const t = e.tag;
+        if (t.kind === 'quote' && S.sources[t.src]) {
+          const r = await asked(t.src);
+          if (!r.text) warnings.push(`quote not verified: ${t.src} ${r.why}; a person confirms "${t.text.slice(0, 70)}"`);
+          else if (!r.norm.includes(norm(t.text))) issues.push(`quote not found on ${t.src}: "${t.text.slice(0, 70)}"`);
+        }
+        if (S.meta.edition) continue; // its numbers are held to the built page, above
+        const cited = near.cites.flatMap((c) => c.ids);
+        if (['fig', 'over'].includes(t.kind)) await hold(`line ${b.line}: ${t.kind}`, `${t.value} | ${t.label || ''}`, cited);
+        if (t.kind === 'chart' && t.type !== 'timeline' && t.type !== 'flow') for (const r of t.rows) await hold(`line ${b.line}: chart "${t.title}"`, r.show || [r.ra, r.rb].filter((x) => x !== null && x !== undefined).join(' '), t.srcs, t.unit);
+      }
+    }
+    for (const x of ours) if (!oursUsed.has(x)) warnings.push(`ours: names ${x}, which no sentence or shot uses`);
+    for (const [id, r] of Object.entries(got)) if (!r.text) warnings.push(`${id} ${r.why}: ${S.sources[id].url}`);
   }
   if (!quiet) {
     if (issues.length) { console.error(`episode check: ${issues.length} issue(s)\n  ` + issues.join('\n  ')); }
-    else console.log(`episode check: clean (${Object.keys(S.sources).length} sources, ${S.blocks.filter((b) => b.kind === 'p').length} paragraphs${ONLINE ? ', quotes found online' : ''})`);
+    else console.log(`episode check: clean (${Object.keys(S.sources).length} sources, ${S.blocks.filter((b) => b.kind === 'p').length} paragraphs${ONLINE ? ', its quotes and numbers held to their sources' : ''})`);
     if (warnings.length) console.warn(`episode check: ${warnings.length} warning(s), not failing\n  ` + warnings.join('\n  '));
   }
   return issues;
@@ -410,8 +467,12 @@ function timeline() {
   if (!cuts.length || cuts[0].t > 2) cuts.unshift({ t: 0, tag: { kind: 'blank' } });
   cuts[0].t = 0;
   if (record) cuts.push({ t: record.t, tag: { kind: 'record', E: S.E, sections: S.E.contents.length, sources: S.built.sources } }, { t: record.end + 0.6, tag: { kind: 'dove' } });
-  const shots = cuts.map((c, i) => ({ ...c, end: i + 1 < cuts.length ? cuts[i + 1].t : end }));
+  // The last cut ends where the body does and the end card takes over. From 26 Oct to 23 Dec 2026 it ran on to the
+  // film's end instead, which laid the end card past the last frame: the PJM film rendered in between had none.
+  const shots = cuts.map((c, i) => ({ ...c, end: i + 1 < cuts.length ? cuts[i + 1].t : record ? end : total }));
   if (!record) shots.push({ t: total, end, tag: { kind: 'end' } });
+  const gap = shots.findIndex((s, i) => Math.abs(s.end - (shots[i + 1]?.t ?? end)) > 0.5 / FPS);
+  if (gap >= 0) { console.error(`episode: the ${shots[gap].tag.kind} at ${shots[gap].t.toFixed(2)} s ends at ${shots[gap].end.toFixed(2)} s, not where the next shot starts`); process.exit(1); }
   const all = events.map((e) => e.t).concat([total]);
   const next = (e) => Math.min(...all.filter((x) => x > e.t + 0.01));
   const overs = events.filter((e) => e.tag.kind === 'over').map((e) => ({ ...e, end: overEnd(e, next(e), words) }));
@@ -494,6 +555,16 @@ function shortPlan(T) {
   return kept;
 }
 
+/** Shots cut from one film share its credit line, their ids in front: "meter, turbine-hall: The Power to Serve ...". */
+function foldCredits(lines) {
+  const by = new Map();
+  for (const l of lines) {
+    const m = /^([^:]+):\s*(.+)$/.exec(l), key = m ? m[2] : l;
+    by.set(key, [...(by.get(key) || []), ...(m ? [m[1].trim()] : [])]);
+  }
+  return [...by].map(([credit, ids]) => (ids.length ? `${ids.join(', ')}: ${credit}` : credit));
+}
+
 /**
  * The upload's description: the hook, the chapters, every source, the footage credits, the voice, the music.
  * Written once here so it can be measured before a frame is rendered: YouTube takes 5,000 bytes and the first
@@ -529,7 +600,7 @@ function describe(T, bedLine) {
     'Sources:',
     ...sources,
     '',
-    ...(credits.length ? ['Footage:', ...credits, ''] : []),
+    ...(credits.length ? ['Footage:', ...foldCredits(credits), ''] : []),
     `Voice: synthetic, ${T.N.model} ${T.N.voice}. Quotes are the speakers' own words, cited above.`,
     bedLine,
     SITE.origin,
@@ -761,6 +832,20 @@ async function render() {
   longHolds(T);
 }
 
+/** The page tags with no good capture under DIR/pages, one a line, as tools/cuts.mjs `pages` names a cut list's; a refusal is asked again. */
+function pages() {
+  const urls = Object.fromEntries(Object.values(S.sources).map((s) => [s.id, s.url])), named = new Set();
+  for (const b of S.blocks) for (const e of (b.events || [])) {
+    if (e.tag.kind !== 'page') continue;
+    let name;
+    try { name = shotName(SLUG, parsePage(e.tag.body, urls)); } catch { continue; } // `check` says what is wrong with it
+    const file = path.join(DIR, 'pages', `${name}.json`);
+    if (named.has(name) || (fs.existsSync(file) && JSON.parse(fs.readFileSync(file, 'utf8')).ok)) continue;
+    named.add(name);
+    console.log(e.tag.body.replace(/\s+/g, ' ').trim());
+  }
+}
+
 /** A computed surface that holds past four beats of four is a static screen: say where, so the script gets another cut. */
 /**
  * A static screen past four bars of four beats (14.4 s) gets another cut. Static is counted from when the picture
@@ -774,6 +859,7 @@ function longHolds(T) {
 }
 
 if (STEP === 'check') { const issues = await check(S); process.exit(issues.length ? 1 : 0); }
+if (STEP === 'pages') pages();
 if (STEP === 'sheet') sheet(stale() ? null : timeline());
 if (STEP === 'narrate') { if ((await check(S)).length) process.exit(1); narrate(); }
 if (STEP === 'render' || STEP === 'all') await render();

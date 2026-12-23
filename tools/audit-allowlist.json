@@ -1,1 +1,38 @@
-[]
+[
+  {
+    "id": "GHSA-42h4-gpjh-8xhf",
+    "package": "domutils",
+    "until": "2027-01-21",
+    "reason": "Reaches the build only through astro's optional SVG optimizer (astro > svgo 4.1.0 > css-select 6 > domutils 3), which astro.config.mjs does not turn on and no page imports an SVG for; nothing a reader sends is ever parsed, and nothing of it ships in dist/. Fixed in domutils 4.1, which svgo's own range excludes; npm's only offer is astro 5.15.9, two majors back. Remove when svgo releases against css-select 7."
+  },
+  {
+    "id": "GHSA-67qx-9g9r-35qr",
+    "package": "domutils",
+    "until": "2027-01-21",
+    "reason": "Reaches the build only through astro's optional SVG optimizer (astro > svgo 4.1.0 > css-select 6 > domutils 3), which astro.config.mjs does not turn on and no page imports an SVG for; nothing a reader sends is ever parsed, and nothing of it ships in dist/. Fixed in domutils 4.1, which svgo's own range excludes; npm's only offer is astro 5.15.9, two majors back. Remove when svgo releases against css-select 7."
+  },
+  {
+    "id": "GHSA-qx47-vpjg-465w",
+    "package": "domutils",
+    "until": "2027-01-21",
+    "reason": "Reaches the build only through astro's optional SVG optimizer (astro > svgo 4.1.0 > css-select 6 > domutils 3), which astro.config.mjs does not turn on and no page imports an SVG for; nothing a reader sends is ever parsed, and nothing of it ships in dist/. Fixed in domutils 4.1, which svgo's own range excludes; npm's only offer is astro 5.15.9, two majors back. Remove when svgo releases against css-select 7."
+  },
+  {
+    "id": "GHSA-f3vc-4w2g-4762",
+    "package": "domutils",
+    "until": "2027-01-21",
+    "reason": "Reaches the build only through astro's optional SVG optimizer (astro > svgo 4.1.0 > css-select 6 > domutils 3), which astro.config.mjs does not turn on and no page imports an SVG for; nothing a reader sends is ever parsed, and nothing of it ships in dist/. Fixed in domutils 4.1, which svgo's own range excludes; npm's only offer is astro 5.15.9, two majors back. Remove when svgo releases against css-select 7."
+  },
+  {
+    "id": "GHSA-5pwf-qwq7-cwxj",
+    "package": "domutils",
+    "until": "2027-01-21",
+    "reason": "Reaches the build only through astro's optional SVG optimizer (astro > svgo 4.1.0 > css-select 6 > domutils 3), which astro.config.mjs does not turn on and no page imports an SVG for; nothing a reader sends is ever parsed, and nothing of it ships in dist/. Fixed in domutils 4.1, which svgo's own range excludes; npm's only offer is astro 5.15.9, two majors back. Remove when svgo releases against css-select 7."
+  },
+  {
+    "id": "GHSA-pvqx-4ghw-x6gp",
+    "package": "domutils",
+    "until": "2027-01-21",
+    "reason": "Reaches the build only through astro's optional SVG optimizer (astro > svgo 4.1.0 > css-select 6 > domutils 3), which astro.config.mjs does not turn on and no page imports an SVG for; nothing a reader sends is ever parsed, and nothing of it ships in dist/. Fixed in domutils 4.1, which svgo's own range excludes; npm's only offer is astro 5.15.9, two majors back. Remove when svgo releases against css-select 7."
+  }
+]

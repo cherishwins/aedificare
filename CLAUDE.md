@@ -163,7 +163,8 @@ that is a reference, not documentation.
    back to Kokoro. It speaks through
    `tools/narrate_eleven.py` (`NARRATOR=eleven:sacfsNbCahgH0qw7PIO8`) on
    eleven_v4_turbo, which costs about 0.2 credits a character (105 for
-   525, read twice), so the seven films are about 15,000 credits. The
+   525, read twice; 0.11 on 21 Dec 2026, 509 for 4,616), so the seven
+   films are about 15,000 credits. The
    Gemini engine stays in the repo, retired, because it works and
    because a voice is cheap to keep and expensive to rebuild.
 7. **The films get a voice of their own** (owner, 2026-09-24, later:
@@ -587,8 +588,7 @@ for a shortlist for bios and cards, which is a separate deliverable.
   with no patched release, and `npm audit`'s only fix was astro 2; that
   release, 4.3.0, shipped and the entry was removed on 2026-10-06, the day
   a new source-map-js advisory turned CI red and `npm audit fix` took both
-  to patched versions, so the allowlist is empty and stays the place a
-  future exemption goes; on 2026-10-21 three advisories in the
+  to patched versions, so the allowlist was empty until 22 Dec 2026, below; on 2026-10-21 three advisories in the
   `launch-editor` that vite 8.3.0 bundles, one high, turned CI red the same
   way, and `npm audit fix` took vite to 8.3.4 with its rolldown, postcss and
   nanoid, the lockfile alone; on 2026-10-26 four more turned it red, two
@@ -604,7 +604,11 @@ for a shortlist for bios and cards, which is a separate deliverable.
   8.4.4, the lockfile alone; every page's text came out identical, the only
   change in the built HTML the minifier's packing of the same client script,
   1,828 B to 1,810, and four moderate advisories remain that only a breaking
-  upgrade clears, which the gate does not fail on),
+  upgrade clears, which the gate does not fail on; on 2026-12-22 six more
+  landed on `domutils`, two high, fixed only in 4.1, which svgo 4.1.0's
+  css-select 6 excludes, npm's only offer being astro 5.15.9, so they are
+  allowlisted until 2027-01-21: astro loads svgo only for its SVG
+  optimizer, which this site does not turn on, so the code never runs),
   `check-contents.cjs` (every contents entry in
   `src/lib/editions.mjs` must exist as an id and a heading in the built
   edition page, and every published page's meta description must run 100
@@ -1255,10 +1259,9 @@ for a shortlist for bios and cards, which is a separate deliverable.
   knows what the film will show before it renders. The description is
   unchanged: the sources list already carries the page's publisher,
   title, date and URL, and whether it should also name the page's
-  author, as a re-cut's does, is open. `episode.yml` has no capture step
-  yet, so a page tag renders only where someone has run
-  `tools/capture.mjs` on the script first (locally, or a step to add
-  that files the pages as `recut.yml` does). Tried on a scratch script
+  author, as a re-cut's does, is open. `episode.yml` shoots the pages
+  since 22 Dec 2026 and files them on the Release `pages-ep-<slug>`, as
+  `recut.yml` does (`episode.mjs pages` names what is not filed). Tried on a scratch script
   with one page tag on a Wikipedia article (its robots.txt allows the
   agent; four pictures painted out) and two pops: `check` named the
   missing capture, then passed with the two warnings above; built and
@@ -1283,6 +1286,33 @@ for a shortlist for bios and cards, which is a separate deliverable.
   scratch script against The Floor's built page. The review's aside, not
   this code: on the Wikipedia capture `pageCrop` kept the next heading
   below the words, which Wikipedia wraps in a `div.mw-heading`.
+  **A script is held to its sources, and to the calendar** (22 Dec
+  2026). The PJM film, filed that morning, called July's auction the
+  latest and told a September bid window as still to come; PJM posted the
+  next auction's results the same evening, and nothing here would have
+  said so. `check --online` had asked only that a number carry a mark, and
+  a quote be on its page. Now `tools/lib/sources.mjs` opens every source,
+  PDFs through `pdftotext` (most primaries are PDFs, and a quote on one
+  could never have passed), and a number spoken or shown that is on none
+  of the sources marked beside it fails with its line, at the precision
+  the script gives it; our own arithmetic is declared in `ours:` with how
+  it was made. `read:` is the day the sources were opened: 21 days on it
+  warns, on an uploading run it fails, and a timeline date that has come
+  since fails at any age. A source that answers with something else is
+  "not the document", a warning, where PR Newswire's one odd 200 had read
+  as an invented quote. Tried on seven planted faults (a digit swapped in
+  speech, on a chart and in dollars and cents, a wrong total, a word in a
+  quote, an old reading, a passed date), each named; over the five other
+  scripts it named only the sums they already called ours and one passed
+  date in softbank-975, which now fails until that script is read again.
+  It cannot see a true number put to the wrong use, so a skeptic still
+  reads the script. `tools/test-sources.mjs` holds the number forms in
+  `verify.yml`.
+  **A map can light US states** (22 Dec 2026): `[[map: states PA, NJ, ... |
+  label]]`, by postal code, one after another in Malachite on Bottle, from
+  the Census Bureau's outlines (us-atlas, pinned, fetched like the world
+  map); no Acid, and the label says "all or part of" where a region takes
+  only part of a state, because the outline is the whole of it.
   **`tools/capture.mjs` shoots the pages a film shows** (2026-10-20), the
   capture half of the `page` shot: a cited source in Chromium, 1440 CSS px
   wide at twice the pixel density, under the honest agent
@@ -1338,6 +1368,18 @@ for a shortlist for bios and cards, which is a separate deliverable.
   them), because that PNG is what the film is cut from and what
   `recut.yml` files on a public release: no copy of a third-party
   photograph exists to publish (review, 20 Oct; spec 2.3, row 5).
+  **A PDF is a page too** (22 Dec 2026): Chromium downloads one rather than
+  drawing it, so the shot was refused, and the documents a film leans on
+  hardest (an auction report, a regulator's order) were the ones it could
+  not show. The URL is now asked for once more under the same rules, and
+  `tools/lib/pdf.mjs` finds the first page carrying every `hl:`, draws it
+  with poppler at the capture's own size and writes the record a web page
+  gets, so the crop, the highlighter and the label work unchanged; the
+  label names the page as the file counts it ("PDF p. 20", where the
+  report prints 17). Pictures are painted out as on a web page, those under
+  32 px left (one on FERC's order was a speck beside the quoted line).
+  poppler names no rules or tinted cells, so a table is cropped by its
+  text; a scan with no text fails and is quoted on a card.
   Given an episode's script instead of an edition's slug (26 Oct 2026),
   it reads the script's `# Sources` lines for the URLs (a source is
   `s3`, not a number), shoots every `[[page: ...]]` tag in it (or the
@@ -3774,6 +3816,41 @@ the four new probes (Acid, fonts, roses, reduced-motion stills).
   its work through a PR rather than leaving it on a branch, and keeps the
   owner's asks in chat to what can be done in one sitting. A human duty;
   nothing can fail a build on it.
+
+- **2026-12-22 · A filed film is held to the day it goes out.** The PJM
+  episode was filed that morning with July's auction as "the latest"; PJM
+  posted December's at the end of the same day, 16,313 MW short, with its
+  own rerun without the temporary cap: twice the total, 499 MW more. So the
+  script was rewritten around it, and the check now dates its reading
+  (`read:`, File map). A skeptic reopened every source before a credit was
+  spent and overturned the film's own premise: "no cap" was wrong, because
+  the demand curve has always carried a maximum price, and PJM's three
+  simulated prices are that formula to the cent (the builder rechecked it
+  on PJM's parameter table, a picture no machine reads, where the skeptic
+  had one digit wrong). The film says what is true and better: one cap came
+  off and the auction went straight to the next, and only 2,067 MW of
+  offers had been left unbought. A second skeptic over the changed lines
+  took seven of nineteen down to a smaller, truer wording. Three lines also moved off a named or
+  implied party: PJM's officer names no company, so nothing on screen or in
+  the voice ties one of the seven signers to an existing plant. Two habits
+  from the day: a **dry render** first (a stand-in for `uv` on the PATH that
+  writes a quiet tone and words at the voice's measured pace, so
+  `episode.mjs render` runs whole and nothing can speak), which found a
+  Short past its cap, a chart too tall and three static shots at no cost;
+  and every shot fetched from an archive, so no film waits on a download
+  (`source/episodes/pjm-data-centres-footage.md` says what was passed over
+  and why, the White House's own photograph among it, whose embedded notice
+  contradicts its published licence).
+  **Two things the next day's look caught** (23 Dec). The render for this
+  film had gone green and filed nothing: the voice's account had 51 credits
+  left, one block of twenty was spoken, and the release kept the outdated
+  film. A run now opens by naming the shortfall
+  (`shortfall` in `tools/narrate_eleven.py`) and its warning says nothing
+  was filed; a green episode run is still not a filed film, so read the
+  release's asset times. And an episode rendered since 26 Oct had no end
+  card: the edition close had let the last cut run to the film's end, past
+  where the end card was laid. The render now refuses a timeline whose
+  shots overlap or leave a gap.
 
 ## Open
 

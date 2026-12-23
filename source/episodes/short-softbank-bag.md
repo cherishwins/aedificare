@@ -2,6 +2,7 @@
 title: SoftBank's ¥1 Trillion Bond Comes With a Free Tote Bag. Its Dollars Cost Up to 9.75%
 slug: short-softbank-bag
 date: 2026-10-01
+read: 2026-09-26
 speed: 1.05
 short: A bond and a bag
 hook: SoftBank sold a trillion yen bond to savers in Japan at 4.75%, and every buyer is owed a tote bag. On 23 September, bond investors lent it 10 billion dollars at up to 9.75%, for OpenAI, on a day seven-year Treasuries yielded 5.05%. No bag. Narrated in a synthetic voice; every figure is sourced below.

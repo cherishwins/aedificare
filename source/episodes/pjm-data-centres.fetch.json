@@ -1,81 +1,209 @@
 {
-  "about": "The public-domain shots tools/fetch-footage.mjs fetches for pjm-data-centres.md. Each in-point and crop was set by eye on 29 Oct 2026 from contact sheets of the file itself (pjm-data-centres-footage.md had them from thumbnails). Not here, the owner's to download: ferc-bowring, wh-pledge, control-room.",
+  "about": "The public-domain shots tools/fetch-footage.mjs fetches for pjm-data-centres.md: all of them since 22 Dec 2026, so nothing waits on the owner. Each in-point, out-point and crop was set by eye from contact sheets of the file itself (pjm-data-centres-footage.md says what is on screen and what was passed over).",
   "items": [
-    {
-      "id": "loudoun-landsat",
-      "file": "loudoun-landsat.jpg",
-      "sources": [
-        { "url": "https://wvs.earthdata.nasa.gov/api/v1/snapshot?REQUEST=GetSnapshot&TIME=2026-09-16&BBOX=38.92,-77.72,39.12,-77.26&CRS=EPSG:4326&LAYERS=HLS_L30_Nadir_BRDF_Adjusted_Reflectance&WRAP=day&FORMAT=image/jpeg&WIDTH=1920&HEIGHT=835",
-          "credit": "NASA Worldview, HLS L30 (USGS Landsat 8/9), 16 Sep 2026, Loudoun County, public domain" }
-      ]
-    },
     {
       "id": "pjm-night",
       "file": "pjm-night.jpg",
       "crop": "2320:1305:3990:1050",
       "sources": [
-        { "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001590/GSFC_20171208_Archive_e001590~orig.jpg",
-          "credit": "NASA Earth Observatory / NOAA NGDC, Suomi NPP VIIRS, City Lights of the United States 2012, public domain" }
+        {
+          "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001590/GSFC_20171208_Archive_e001590~orig.jpg",
+          "credit": "NASA Earth Observatory / NOAA NGDC, Suomi NPP VIIRS, City Lights of the United States 2012, public domain"
+        }
       ]
     },
     {
       "id": "power-plant",
       "file": "power-plant.jpg",
       "sources": [
-        { "url": "https://tile.loc.gov/image-services/iiif/service:pnp:highsm:31800:31873/full/pct:30/0/default.jpg",
-          "credit": "Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division (2015, near Point Pleasant on the Ohio River), no known restrictions" },
-        { "url": "https://tile.loc.gov/storage-services/service/pnp/highsm/58600/58696v.jpg",
-          "credit": "Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division (2019, Keystone Generating Station), no known restrictions" }
-      ]
-    },
-    {
-      "id": "grid-substation",
-      "file": "grid-substation.jpg",
-      "sources": [
-        { "url": "https://live.staticflickr.com/3797/9568508031_9646ee263e_b.jpg",
-          "credit": "US Department of Energy (Idaho National Laboratory substation, 2013), United States Government Work" }
-      ]
-    },
-    {
-      "id": "frontier-racks",
-      "file": "frontier-racks.jpg",
-      "sources": [
-        { "url": "https://live.staticflickr.com/65535/55222473628_75a8e0cd58_b.jpg",
-          "credit": "Oak Ridge National Laboratory, U.S. Dept. of Energy, Frontier (CC BY 4.0)" },
-        { "url": "https://mediasvc.eurekalert.org/Api/v1/Multimedia/e4c837ee-4f45-423b-bbf0-01637a024279/Rendition/low-res/Content/Public",
-          "credit": "ORNL/Carlos Jones, Frontier, via EurekAlert, public domain" }
+        {
+          "url": "https://tile.loc.gov/image-services/iiif/service:pnp:highsm:31800:31873/full/pct:30/0/default.jpg",
+          "credit": "Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division"
+        },
+        {
+          "url": "https://tile.loc.gov/storage-services/service/pnp/highsm/58600/58696v.jpg",
+          "credit": "Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division"
+        }
       ]
     },
     {
       "id": "transmission-lines",
       "file": "transmission-lines.jpg",
       "sources": [
-        { "url": "https://tile.loc.gov/image-services/iiif/service:pnp:highsm:41700:41718/full/pct:25/0/default.jpg",
-          "credit": "Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division (2016, Muskingum County, Ohio), no known restrictions" }
+        {
+          "url": "https://tile.loc.gov/image-services/iiif/service:pnp:highsm:41700:41718/full/pct:25/0/default.jpg",
+          "credit": "Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division"
+        }
       ]
     },
     {
       "id": "saturn-v",
       "file": "saturn-v-at-13.mov",
       "sources": [
-        { "url": "https://images-assets.nasa.gov/video/Apollo_11_Intro_720p/Apollo_11_Intro_720p~orig.mov",
-          "credit": "NASA, Apollo 11 launch (images.nasa.gov, Apollo_11_Intro_720p), public domain" }
+        {
+          "url": "https://images-assets.nasa.gov/video/Apollo_11_Intro_720p/Apollo_11_Intro_720p~orig.mov",
+          "credit": "NASA, Apollo 11 launch (images.nasa.gov, Apollo_11_Intro_720p), public domain"
+        }
+      ]
+    },
+    {
+      "id": "saturn-v-climb",
+      "file": "saturn-v-climb-at-19.35-to-26.35.mov",
+      "sources": [
+        {
+          "url": "https://images-assets.nasa.gov/video/Apollo_11_Intro_720p/Apollo_11_Intro_720p~orig.mov",
+          "credit": "NASA, Apollo 11 launch (images.nasa.gov, Apollo_11_Intro_720p), public domain"
+        }
       ]
     },
     {
       "id": "safety-last",
       "file": "safety-last-at-145.mp4",
       "sources": [
-        { "url": "https://archive.org/download/safety-last-1923-silent-film-noir-comedy-short/Safety%20Last%20(1923%20Silent,%20Film%20noir,%20Comedy,%20Short).mp4",
-          "credit": "Safety Last! (1923, Hal Roach Studios / Pathé), archive.org, Public Domain Mark" }
+        {
+          "url": "https://archive.org/download/safety-last-1923-silent-film-noir-comedy-short/Safety%20Last%20(1923%20Silent,%20Film%20noir,%20Comedy,%20Short).mp4",
+          "credit": "Safety Last! (1923, Hal Roach Studios / Pathé), archive.org, Public Domain Mark"
+        }
       ]
     },
     {
       "id": "first-light",
       "file": "first-light-at-496.9-to-504.7.mp4",
       "sources": [
-        { "url": "https://archive.org/download/16-p-854-r-1/16-p-854-r3.mp4",
-          "credit": "Power and the Land (1940, US Department of Agriculture), National Archives 1714 via archive.org, public domain" }
+        {
+          "url": "https://archive.org/download/16-p-854-r-1/16-p-854-r3.mp4",
+          "credit": "Power and the Land (1940, US Department of Agriculture), National Archives 1714 via archive.org, public domain"
+        }
+      ]
+    },
+    {
+      "id": "control-room",
+      "file": "control-room-at-330.9-to-342.0.mp4",
+      "sources": [
+        {
+          "url": "https://archive.org/download/PowertoS1957/PowertoS1957.mp4",
+          "credit": "The Power to Serve (1956, Jam Handy), Prelinger Archives, public domain"
+        }
+      ]
+    },
+    {
+      "id": "turbine-hall",
+      "file": "turbine-hall-at-574.2-to-591.4.mp4",
+      "sources": [
+        {
+          "url": "https://archive.org/download/PowertoS1957/PowertoS1957.mp4",
+          "credit": "The Power to Serve (1956, Jam Handy), Prelinger Archives, public domain"
+        }
+      ]
+    },
+    {
+      "id": "switch-on",
+      "file": "switch-on-at-303.6-to-308.95.mp4",
+      "sources": [
+        {
+          "url": "https://archive.org/download/PowertoS1957/PowertoS1957.mp4",
+          "credit": "The Power to Serve (1956, Jam Handy), Prelinger Archives, public domain"
+        }
+      ]
+    },
+    {
+      "id": "meter",
+      "file": "meter-at-984.3-to-990.1.mp4",
+      "sources": [
+        {
+          "url": "https://archive.org/download/PowertoS1957/PowertoS1957.mp4",
+          "credit": "The Power to Serve (1956, Jam Handy), Prelinger Archives, public domain"
+        }
+      ]
+    },
+    {
+      "id": "megawatts",
+      "file": "megawatts-at-354.4-to-365.8.mp4",
+      "sources": [
+        {
+          "url": "https://archive.org/download/PowertoS1957/PowertoS1957.mp4",
+          "credit": "The Power to Serve (1956, Jam Handy), Prelinger Archives, public domain"
+        }
+      ]
+    },
+    {
+      "id": "rack-walk",
+      "file": "rack-walk-at-90.2-to-104.2.mp4",
+      "sources": [
+        {
+          "url": "https://images-assets.nasa.gov/video/ARC-20190821-AAV3214-ModularSupercomputer-BRollResource-NASAWeb/ARC-20190821-AAV3214-ModularSupercomputer-BRollResource-NASAWeb~large.mp4",
+          "credit": "NASA Ames Research Center, supercomputing facility (2019), public domain"
+        },
+        {
+          "url": "https://images-assets.nasa.gov/video/ARC-20190821-AAV3214-ModularSupercomputer-BRollResource-NASAWeb/ARC-20190821-AAV3214-ModularSupercomputer-BRollResource-NASAWeb~orig.mp4",
+          "credit": "NASA Ames Research Center, supercomputing facility (2019), public domain"
+        }
+      ]
+    },
+    {
+      "id": "server-aisle",
+      "file": "server-aisle-at-163.7-to-172.9.mp4",
+      "sources": [
+        {
+          "url": "https://images-assets.nasa.gov/video/ARC-20190821-AAV3214-ModularSupercomputer-BRollResource-NASAWeb/ARC-20190821-AAV3214-ModularSupercomputer-BRollResource-NASAWeb~large.mp4",
+          "credit": "NASA Ames Research Center, supercomputing facility (2019), public domain"
+        },
+        {
+          "url": "https://images-assets.nasa.gov/video/ARC-20190821-AAV3214-ModularSupercomputer-BRollResource-NASAWeb/ARC-20190821-AAV3214-ModularSupercomputer-BRollResource-NASAWeb~orig.mp4",
+          "credit": "NASA Ames Research Center, supercomputing facility (2019), public domain"
+        }
+      ]
+    },
+    {
+      "id": "blackout-before",
+      "file": "blackout-before.jpg",
+      "crop": "800:450:180:480",
+      "sources": [
+        {
+          "url": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/3000/3719/NE_US_OLS2003226_lrg.jpg",
+          "credit": "Chris Elvidge, US Air Force, via NASA Earth Observatory, public domain"
+        }
+      ]
+    },
+    {
+      "id": "blackout-after",
+      "file": "blackout-after.jpg",
+      "crop": "800:450:180:480",
+      "sources": [
+        {
+          "url": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/3000/3719/NE_US_OLS2003227_lrg.jpg",
+          "credit": "Chris Elvidge, US Air Force, via NASA Earth Observatory, public domain"
+        }
+      ]
+    },
+    {
+      "id": "white-house",
+      "file": "white-house.jpg",
+      "sources": [
+        {
+          "url": "https://tile.loc.gov/image-services/iiif/service:pnp:highsm:13900:13962/full/pct:50/0/default.jpg",
+          "credit": "Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division"
+        }
+      ]
+    },
+    {
+      "id": "ironworkers",
+      "file": "ironworkers-at-573.3-to-581.0.mp4",
+      "sources": [
+        {
+          "url": "https://archive.org/download/TheColumbiaRiver/The%20Columbia%20River.mp4",
+          "credit": "The Columbia (1949, Bonneville Power Administration), public domain"
+        }
+      ]
+    },
+    {
+      "id": "generator",
+      "file": "generator-at-694.3-to-704.3.mp4",
+      "sources": [
+        {
+          "url": "https://archive.org/download/TheColumbiaRiver/The%20Columbia%20River.mp4",
+          "credit": "The Columbia (1949, Bonneville Power Administration), public domain"
+        }
       ]
     }
   ]
