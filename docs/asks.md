@@ -18,12 +18,14 @@ Newest first within each group. Last read: 22 Dec 2026.
    (elevenlabs.io, signed in to it, Subscription), or wait for its reset,
    about 7 Jan. Between 21 Dec 19:00 and 22 Dec 11:21 UTC it lost 1,419
    credits that no run in this repository spent, so something else uses
-   that account; its usage page says what. The longer fix: the Creator
-   account connected to Claude has about 109,000 credits left this month,
-   but not the channel's voice (searched, 22 Dec). Moving the pipeline
-   there needs the voice "aedificare-husky-american" shared to it, which
-   nobody has checked ElevenLabs allows, and a key from it stored as
-   `PLUTO`.
+   that account; its usage page says what. The Creator account connected to
+   Claude has about 109,000 credits left this month, and they cannot be used
+   for this: the voice is a designed one, and ElevenLabs shares those only
+   inside their own workspace, not by link (its help page "How do I share a
+   voice?", read 23 Dec). So the account to pay for
+   is the one that holds the voice. If nothing else needs the Creator plan
+   where it is, moving it there covers every film in the queue; that is the
+   owner's to judge, since other shows may be using it.
 
 0. **"Go" on the channel settings** (`docs/channel-settings.md`; the dry
    run of 21 Dec is clean): keywords, default language and four public
