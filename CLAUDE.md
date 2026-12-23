@@ -3841,6 +3841,16 @@ the four new probes (Acid, fonts, roses, reduced-motion stills).
   (`source/episodes/pjm-data-centres-footage.md` says what was passed over
   and why, the White House's own photograph among it, whose embedded notice
   contradicts its published licence).
+  **Two things the next day's look caught** (23 Dec). The render for this
+  film had gone green and filed nothing: the voice's account had 51 credits
+  left, one block of twenty was spoken, and the release kept the outdated
+  film. A run now opens by naming the shortfall
+  (`shortfall` in `tools/narrate_eleven.py`) and its warning says nothing
+  was filed; a green episode run is still not a filed film, so read the
+  release's asset times. And an episode rendered since 26 Oct had no end
+  card: the edition close had let the last cut run to the film's end, past
+  where the end card was laid. The render now refuses a timeline whose
+  shots overlap or leave a gap.
 
 ## Open
 

@@ -5,7 +5,7 @@ The handoff, rewritten at the end of every session (standing rule, owner,
 continue... always"). Read it after CLAUDE.md and `docs/asks.md`. Keep it
 to one screen: what is true now, what waits on whom, and the next move.
 
-Last written: 22 Dec 2026.
+Last written: 23 Dec 2026.
 
 ## State
 
@@ -32,7 +32,9 @@ Last written: 22 Dec 2026.
   around December's (`source/episodes/pjm-data-centres.md`), every number
   held to its source by the check, two skeptics' findings applied, every
   shot fetched from public archives (no clips needed from the owner).
-  **It has no voice yet**: the pipeline's ElevenLabs account had 51
+  The final script was rendered whole with a silent stand-in voice on 23
+  Dec (film 7:51, Short 1:42) and looked at on contact sheets, endings
+  included. **It has no voice yet**: the pipeline's ElevenLabs account had 51
   credits left and the narration needs about 670 (`episode.yml` run
   51198645239, 22 Dec, stopped after 1 of 20 blocks, kept in the cache).
   **The release `film-ep-pjm-data-centres` still holds the morning's
