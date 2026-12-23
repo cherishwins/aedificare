@@ -144,7 +144,7 @@ narration resumes after it, which is how a title drops.
 | `[[map: states PA, NJ, ... \| ALL OR PART OF 13 STATES AND DC]]` | those US states lit one after another in Malachite, by postal code; say "all or part of" when the region takes only part of one | computed |
 | `[[chart: bars \| Takeaway title \| src: s1, s2 \| unit: % \| Label=5.10 \| Label=9.75*]]` | a chart that builds up, the starred row last and in Acid, the source on screen | computed |
 | `[[fig: $18,214 \| PER RADIO]]` | a figure card | computed |
-| `[[card: SAME PHYSICS.]]` | a statement card | computed |
+| `[[card: SAME PHYSICS.]]` | a statement card; `\| ground: flash` sets it on Flash, once in a script, for the line the film turns on | computed |
 | `[[title: The $18,214 Radio]]` | the title card with the mark | computed |
 | `[[over: $5.1M \| USAF · FEB 2024]]` | type over the current shot, no cut, until the voice has said it: the end of the sentence that says its last number (or the sentence it lands in), at least 3.6 s, never past the next tag | computed |
 | `[[pop: THREE WORDS]]` | one to three words, no exclamation mark, landing on the word in 120 ms over the current shot, no cut; Flash over a shot that spends Acid (a figure, a chart, a page, a highlighted quote, a slate) or under an `over`, Acid over one that spends none; leaves once its words are said and read (0.9 s at least, `hold: 2` overrides), never past the next tag; two on one word fail `check`, and one left under half a second before the next tag stops the render | computed |
@@ -233,6 +233,13 @@ subject stands, in percent (`| focus: 47`): the Short's tall frame then
 holds on it and drifts, where without one it sweeps a wide picture from
 edge to edge, right for a skyline and wrong for a rocket. The film ignores
 it. The render names each wide shot in a Short that has none.
+
+**Type fills the frame.** A figure or a card is set as large as its words
+allow, so the fewer the better: `$2.08B` reads across a room, `$2,082,500,000`
+does not. A label under a figure is one line of plain facts, at most twelve
+words with the figure. Two typed shots in a row take the two dark grounds in
+turn by themselves. Write dates in tags as ISO or as "4 Sep 2026"; the
+screen always shows the second.
 
 ## What the owner supplies, and the rules for it
 

@@ -2,7 +2,7 @@
 title: SoftBank's ¥1 Trillion Bond Comes With a Free Tote Bag. Its Dollars Cost Up to 9.75%
 slug: short-softbank-bag
 date: 2026-10-01
-read: 2026-09-26
+read: 2026-12-23
 speed: 1.05
 short: A bond and a bag
 hook: SoftBank sold a trillion yen bond to savers in Japan at 4.75%, and every buyer is owed a tote bag. On 23 September, bond investors lent it 10 billion dollars at up to 9.75%, for OpenAI, on a day seven-year Treasuries yielded 5.05%. No bag. Narrated in a synthetic voice; every figure is sourced below.
@@ -43,7 +43,11 @@ points), because a second chart is a second film; settlement (scheduled for
 record-size claim and CDS move (s7), which the full film carries.
 Checked 1 Oct 2026: SoftBank's release of that day says the third OpenAI
 tranche was executed on 1 Oct, funded with the notes' proceeds, so "lent"
-and "for OpenAI" both stand. -->
+and "for OpenAI" both stand.
+Read again 23 Dec 2026: s1, s5 and s19 reopened by the full film's skeptic
+(research/softbank-975-skeptic.md), every line here among those that stand;
+s11's 7-year row for 23 September (5.05) held to the Treasury's file by
+`check --online`. -->
 
 # Sources
 

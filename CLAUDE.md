@@ -1196,7 +1196,25 @@ for a shortlist for bios and cards, which is a separate deliverable.
   over every script's 122 cards and 27 charts with no overrun and no
   overlap; the film's charts are pixel for pixel as they were, and its
   quote cards change only where a lit phrase opens the quote: the bar no
-  longer covers part of the quotation mark. A block that cannot be read whole at that size gives way to the
+  longer covers part of the quotation mark. **The same day the film's type
+  followed** (`full` in `shotContext`, which `tools/episode.mjs` passes and
+  `tools/cuts.mjs` does not, so an edition's re-cut builds as it always did:
+  468 shots of every script and The Floor's list hashed the same with it
+  off, before and after). Looked at whole, the SoftBank film had its numbers
+  at a third of the frame's width over 26 px labels, which a phone shows at
+  the size of a caption. So a figure is set as large as its room allows, to
+  620 px (`figSize`, from `DISPLAY_ADV`, the display face's measured
+  advances), a statement to 340, a quote to 150; bars of three rows or
+  fewer, stacks, timelines and diagrams of three parties are set half as
+  large again; two typed shots back to back take the two grounds in turn;
+  one card in a script may be the Flash slap (`| ground: flash`); dates are
+  written "4 Sep 2026"; a source line names a publisher once with its dates
+  after it; and a quote that already names its publisher and year drops the
+  second line. **A diagram's labels find their own place** (`placeLabels`):
+  each tries the length of its arrow on both sides, on one line or two, and
+  takes what touches no box, no arrow's head, no other label and not the
+  source line; at the apex and nowhere else, as before, the Countersign
+  pilot's ran over boxes and one another. A block that cannot be read whole at that size gives way to the
   cells that hold the words, with the row's label (its first cell) and
   everything between them, because a figure is not shown without the
   name of its row (The Markup's ledger showed its 43.3 cell with no
@@ -1764,7 +1782,9 @@ for a shortlist for bios and cards, which is a separate deliverable.
   the SoftBank film's in one afternoon, and one drop had been a slate), and a
   `crop` works on a video as on a still, its times unmoved; untyped bytes
   (`octet-stream`, what DVIDS's host answers for its video) pass and must
-  still decode. Dispatch it with `upload=no` to review a
+  still decode; shots cut from one file share the download, and those with
+  the same crop share the encode, where the CleanSpark film's four from one
+  635 MB programme had each fetched and encoded it again. Dispatch it with `upload=no` to review a
   render before anything reaches the channel; the input defaults to
   `film`.
 - `.github/workflows/film-meta.yml`: manual dispatch, `slugs` and `dry`
@@ -3916,6 +3936,22 @@ the four new probes (Acid, fonts, roses, reduced-motion stills).
   card: the edition close had let the last cut run to the film's end, past
   where the end card was laid. The render now refuses a timeline whose
   shots overlap or leave a gap.
+  **A finished script goes stale in its thesis, not only its numbers** (23
+  Dec). `cleanspark-meta`, written on 26 Sep and never rendered, said Meta's
+  guarantee had a limit nobody could see; CleanSpark's annual report of 24
+  Nov prints it, and prints who does not guarantee the notes: neither
+  CleanSpark nor its tenant's parent. That is the film's opening now. And
+  on 8 Dec a second data centre leased to a Meta subsidiary sold notes due
+  the same year, at a yield of about 9.6% against CleanSpark's 8.25% (both
+  our arithmetic from the coupon and the price), with the five-year Treasury
+  a hundredth of a point away from where it had been: the ending. Two
+  skeptics found the first, one of them the second, and neither could read
+  the indenture past Section 4.12, so the builder opened Section 4.16
+  itself, where the 75% consent the script leaned on has exceptions, one of
+  them any change the borrower decides, "in good faith", does not hurt the
+  lenders. **A source that dies takes its claims with it**: the Bloomberg
+  story behind the order book and the yield answers 404, so the orders are
+  out and the yield is worked out from the filing.
 
 ## Open
 

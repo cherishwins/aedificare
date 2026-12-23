@@ -44,13 +44,16 @@ const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim().split(' '
  * the Shorts feed (1080x1920), `dir` the work directory whose footage/ folder holds the owner's files. `slug` and
  * `pages` say where tools/capture.mjs wrote a page shot's PNG and JSON (brand/youtube/<slug>/pages/ by default);
  * `capture` is what tools/capture.mjs is given to shoot them (the edition's slug, or an episode's script), for the
- * message that names a capture still to make.
+ * message that names a capture still to make. `full` sets the computed type to fill the frame (figSize, cardSize,
+ * quoteSize, the charts of three rows or fewer), turns the ground when one type card follows another, and writes dates
+ * as the editions do: the episodes ask for it, the re-cuts of the edition films do not, so one already looked at and
+ * waiting on the owner builds again as it was (2026-12-23).
  */
-export function shotContext({ S, short = false, dir, slug = S?.meta?.slug, pages = path.join(dir, 'pages'), capture = slug }) {
+export function shotContext({ S, short = false, dir, slug = S?.meta?.slug, pages = path.join(dir, 'pages'), capture = slug, full = false }) {
   const F = short ? FORMATS.tall : FORMATS.wide, W = F.W, H = F.H, M = short ? 64 : 120;
   // Type sized to the frame: tall frames are narrower, and the bottom third of a Short sits under YouTube's own controls.
   const TY = short ? { quote: 62, stmt: 170, title: 190, end: 130, slate: 44, low: Math.round(H * 0.3) } : { quote: 84, stmt: 170, title: 200, end: 150, slate: 56, low: M + 150 };
-  return { S, SHORT: short, F, W, H, M, TY, DIR: dir, FOOT: path.join(dir, 'footage'), SLUG: slug, PAGES: pages, CAPTURE: capture };
+  return { S, SHORT: short, F, W, H, M, TY, DIR: dir, FOOT: path.join(dir, 'footage'), SLUG: slug, PAGES: pages, CAPTURE: capture, FULL: full };
 }
 /** A figure's size: its base, or smaller if the string would not fit between the margins (condensed digits run about half an em). */
 export const fit = (C, value, base) => Math.min(base, Math.floor((C.W - 2 * C.M) / (Math.max(1, value.length) * 0.5)));
@@ -63,7 +66,7 @@ export function parseTag(inner) {
   if (!m || !KINDS.includes(m[1])) return { bad: inner };
   const parts = m[3].split('|').map((x) => x.trim()).filter(Boolean);
   const opts = {}, args = [];
-  for (const p of parts) { const kv = /^(find|at|hl|say|by|raw|focus|hold|src|unit|prefix|note|sub|ref)\s*:\s*([\s\S]*)$/.exec(p); if (kv) opts[kv[1]] = kv[2].trim(); else args.push(p); }
+  for (const p of parts) { const kv = /^(find|at|hl|say|by|raw|focus|ground|hold|src|unit|prefix|note|sub|ref)\s*:\s*([\s\S]*)$/.exec(p); if (kv) opts[kv[1]] = kv[2].trim(); else args.push(p); }
   const tag = { kind: m[1], args, ...opts };
   if (tag.say) tag.say = tag.say.replace(/^["“]|["”]$/g, '');
   if (OWNER.includes(tag.kind)) {
@@ -87,6 +90,7 @@ export function parseTag(inner) {
   }
   if (tag.kind === 'fig' || tag.kind === 'over') { tag.value = args[0] || ''; tag.label = args[1] || ''; }
   if (tag.kind === 'card' || tag.kind === 'title') { tag.text = args[0] || ''; tag.label = args[1] || ''; }
+  if (tag.ground !== undefined && !(tag.kind === 'card' && tag.ground === 'flash')) tag.errors = [...(tag.errors || []), `ground: takes one value, flash, on a card (the slap, for a film's one line that earns it), got "${tag.ground}" on a ${tag.kind}`];
   if (tag.kind === 'chart') { tag.type = args[0] || ''; tag.title = args[1] || ''; Object.assign(tag, parseChart(tag.type, args.slice(2))); tag.srcs = (tag.src || '').split(',').map((x) => x.trim()).filter(Boolean); }
   if (tag.kind === 'pop') {
     // Keyword text is one to four words and never the sentence (sync rule 2); the kit's pop is three at most.
@@ -192,31 +196,60 @@ const quoteW = (s) => [...s].reduce((w, c) => w + (QUOTE_ADV[c.charCodeAt(0) - 3
  * A quote's type in the Short: as large as fits, between the 62 px every card had and 132, under the statement card's
  * 170. Four words at 62 px stood in the middle of a black 1080 by 1920 frame (the PJM Short, 2026-12-23), the weakest
  * picture in the format that has the least time to hold anyone. A card's words take at most a third of the frame's
- * height, so they stay clear of the lower quarter where the title and the caption sit. The film's 84 px is unchanged.
+ * height, so they stay clear of the lower quarter where the title and the caption sit. An episode's film (`full`)
+ * does the same up to 150 px and nearly half its height, where every card had 84.
  */
 export function quoteSize(C, text, width = quoteWidth(C)) {
   const { quote } = C.TY;
-  if (!C.SHORT) return quote;
+  if (!C.SHORT && !C.FULL) return quote;
   const words = `“${text}”`.split(/\s+/).filter(Boolean).map(quoteW), gap = quoteW(' ');
-  for (let size = 132; size > quote; size -= 2) {
+  const [cap, high] = C.SHORT ? [132, C.H / 3] : [150, C.H * 0.46];
+  for (let size = cap; size > quote; size -= 2) {
     const room = width / size - 0.08; // the lit bar's own overhang (.h padding)
     let lines = 1, x = 0;
     for (const w of words) { if (x && x + gap + w > room) { lines++; x = w; } else x += (x ? gap : 0) + w; }
-    if (Math.max(...words) <= room && lines * 1.12 * size <= C.H / 3) return size;
+    if (Math.max(...words) <= room && lines * 1.12 * size <= high) return size;
   }
   return quote;
 }
+/**
+ * The display face's advance per character (Bricolage Grotesque, opsz 96, wdth 75, wght 800: `.stmt` and `.big`), in
+ * hundredths of an em, space to grave accent (its capitals; a card is set in them), then the marks beyond, measured
+ * in Chromium (2026-12-23); the face is tracked 0.02 em in.
+ */
+const DISPLAY_ADV = '15 19 30 51 41 73 58 15 24 24 36 35 15 21 17 26 42 24 42 40 45 42 44 36 43 43 17 17 35 35 35 32 72 44 43 42 43 32 31 43 43 20 27 43 33 63 48 44 42 44 43 41 38 43 44 67 46 45 35 26 26 26 41 45 28'.split(' ').map((n) => +n / 100);
+const DISPLAY_MARKS = { '·': 0.17, '‘': 0.17, '’': 0.17, '“': 0.31, '”': 0.31, '–': 0.33, '…': 0.51, '¥': 0.44, '£': 0.53, '€': 0.46, '¢': 0.39 };
+const displayW = (s) => [...String(s).toUpperCase()].reduce((w, c) => w + (DISPLAY_ADV[c.charCodeAt(0) - 32] ?? DISPLAY_MARKS[c] ?? 0.67) - 0.02, 0) * 1.01;
+/** The width type may take: the Short's right 120 px sit under YouTube's buttons. */
+const typeRoom = (C) => (C.SHORT ? C.W - C.M - 120 : C.W - 2 * C.M);
+/**
+ * An episode's figure, as large as the frame holds: "$30B" stood at 360 px in the corner of a black 1920 by 1080, under
+ * a third of its width, and the SoftBank film had five such cards in a row (2026-12-23).
+ */
+const figSize = (C, value) => Math.floor(Math.min(C.SHORT ? 560 : 620, typeRoom(C) / (displayW(value) + 0.02 * String(value).length))); // untracked: at this size two ones fuse
+/** An episode's statement card: the largest size its words wrap at inside the frame, never under the 170 every card had. */
+function cardSize(C, text, cap = C.SHORT ? 300 : 340) {
+  const words = text.split(/\s+/).filter(Boolean).map(displayW), gap = displayW(' '), room = typeRoom(C);
+  for (let size = cap; size > C.TY.stmt; size -= 4) {
+    let lines = 1, x = 0;
+    for (const w of words) { if (x && (x + gap + w) * size > room) { lines++; x = w; } else x += (x ? gap : 0) + w; }
+    if (Math.max(...words) * size <= room && lines * 0.88 * size <= C.H * (C.SHORT ? 0.42 : 0.6)) return size;
+  }
+  return C.TY.stmt;
+}
+/** A mono label under a figure: as large as one line allows, 38 px to 26 (30 in the Short, where it may wrap). */
+const labelSize = (C, text) => Math.max(C.SHORT ? 30 : 26, Math.floor(Math.min(38, typeRoom(C) / (Math.max(1, text.length) * 0.75))));
 const quoteType = (C, text, width) => { const n = quoteSize(C, text, width); return n === C.TY.quote ? '' : `.q .t{font-size:${n}px}`; };
 export const page = (C, body, ground = VOID, extra = '') => {
-  const { F, W, H, M, TY, SHORT } = C;
+  const { F, W, H, M, TY, SHORT, FULL } = C;
   return `<!doctype html><html><head><meta charset="utf-8"><style>${css(F, ground, FLASH)}
 .q{position:absolute;left:${M}px;top:50%;transform:translateY(-50%);width:${quoteWidth(C)}px}
-.q .src{font-size:${SHORT ? 30 : 22}px;color:${MAL};margin-bottom:44px}
+.q .src{font-size:${SHORT || FULL ? 30 : 22}px;color:${MAL};margin-bottom:44px}
 .q .t{font-size:${TY.quote}px;line-height:1.12;font-variation-settings:'opsz' 48,'wdth' 100,'wght' 500;letter-spacing:-.005em}
 .q .t .h:first-child,.q .t .h[data-k="0"]{padding-left:.08em;margin-left:-.08em}
 .q .t.o .h[data-k="0"]{margin-left:.03em}
 .q .t .h.on{background:${ACID};color:${VOID}}
-.q .by{margin-top:44px;font-size:${SHORT ? 30 : 24}px}
+.q .by{margin-top:44px;font-size:${SHORT || FULL ? 30 : 24}px}${FULL ? '\n.q .t,.stmt{text-wrap:balance}\n.figb{position:absolute;left:' + M + 'px;bottom:' + (SHORT ? TY.low - 60 : 150) + 'px;width:' + typeRoom(C) + 'px}\n.figb .big{position:static;margin-left:-6px;letter-spacing:0}\n.figb .mono{margin-top:48px;line-height:1.45}' : ''}
 .big{position:absolute;left:${M - 6}px;bottom:${TY.low}px;font-variation-settings:'opsz' 96,'wdth' 75,'wght' 800;line-height:.86;letter-spacing:-.02em;white-space:nowrap}
 .sub{position:absolute;left:${M}px;bottom:${TY.low - 60}px;font-size:26px}
 .stmt{position:absolute;left:${M - 6}px;top:50%;transform:translateY(-50%);max-width:${W - 2 * M}px;font-size:${TY.stmt}px;line-height:.88;letter-spacing:-.02em;text-transform:uppercase;font-variation-settings:'opsz' 96,'wdth' 75,'wght' 800}
@@ -254,7 +287,9 @@ export function quoteHtml(C, tag, at = 0, sweeps = null, ground = VOID, extra = 
     // One span per word, each carrying the space after it, so the sweep reads as one bar and not a row of boxes.
     inner = esc(text.slice(0, i)) + words.map((w, k) => `<span class="h" data-k="${k}">${esc(w)}${k < n - 1 ? ' ' : ''}</span>`).join('') + esc(text.slice(i + hl.length));
   }
-  const html = cardGround(C, `<div class="q"><div class="src mono">${esc(src ? [src.pub, src.date].filter(Boolean).join(' · ') : '')}</div><div class="t${n && text.startsWith(hl) ? ' o' : ''}">“${inner}”</div><div class="by mono">${esc(tag.by)}</div></div>
+  // An episode's card says its source once: where the speaker's line already gives the publisher and the year, it does.
+  const twice = C.FULL && src && tag.by.toLowerCase().includes(src.pub.toLowerCase()) && tag.by.includes(String(src.date).slice(0, 4));
+  const html = cardGround(C, `<div class="q"><div class="src mono">${esc(src && !twice ? [src.pub, C.FULL ? givenDate(src.date) || src.date : src.date].filter(Boolean).join(' · ') : '')}</div><div class="t${n && text.startsWith(hl) ? ' o' : ''}">“${inner}”</div><div class="by mono">${esc(tag.by)}</div></div>
 <script>window.__frame=(ms)=>{const n=${n};document.querySelectorAll('.h').forEach((e)=>{e.classList.toggle('on',ms>=${at ? `${Math.round(at)}+` : ''}(+e.dataset.k/Math.max(1,n))*900)})};window.__frame(0);window.__ready=true;</script>`, ground, extra);
   return { html, anim: n > 0, live: true, ground };
 }
@@ -388,18 +423,39 @@ export function chartHtml(C, tag, landMs = null, held = [], { spoken = [], ring 
   const num = (v) => v.toLocaleString('en-US', { maximumFractionDigits: 3 });
   // A typed string (the value as the source prints it) passes through; a computed tick is formatted.
   const fmt = (v) => `${tag.prefix || ''}${typeof v === 'string' ? v : num(v)}${tag.unit || ''}`;
-  const sourceLine = 'SOURCE: ' + tag.srcs.map((id) => C.S.sources[id]).filter(Boolean).map((s) => `${s.pub}, ${s.date}`).join(' · ');
+  const cited = tag.srcs.map((id) => C.S.sources[id]).filter(Boolean);
+  const sourceLine = 'SOURCE: ' + (C.FULL ? foldSources(cited) : cited.map((s) => `${s.pub}, ${s.date}`).join(' · '));
   const ref = tag.ref ? (() => { const m = /^(-?[\d.]+)\s*(.*)$/.exec(tag.ref); return m ? { v: +m[1], r: m[1], label: m[2] } : null; })() : null;
-  const { body, animMs, landed, ring: placed, overlap } = chartBody({ type: tag.type, title: tag.title, sub: tag.sub, note: tag.note, sourceLine, rows: tag.rows, fmt, W, H, M, ref, landMs, held, spoken, ring });
+  const { body, animMs, landed, ring: placed, overlap } = chartBody({ type: tag.type, title: tag.title, sub: tag.sub, note: tag.note, sourceLine, rows: tag.rows, fmt, W, H, M, ref, landMs, held, spoken, ring, full: C.FULL });
   return { html: page(C, body, VOID, chartCss(W, H, M)), anim: true, live: true, animMs, landMs: landed ? landMs : null, ring: placed, overlap };
 }
 
-export const figHtml = (C, tag) => ({ html: page(C, `<div class="big" style="font-size:${fit(C, tag.value, tag.value.length > 8 ? 260 : 360)}px;color:${ACID}">${esc(tag.value)}</div>${tag.label ? `<div class="sub mono" style="color:${MAL}">${esc(tag.label)}</div>` : ''}`) });
-export const cardHtml = (C, tag) => ({ html: page(C, `<div class="stmt">${esc(tag.text)}</div>${tag.label ? `<div class="sub mono" style="bottom:${C.M}px;color:${MAL}">${esc(tag.label)}</div>` : ''}`) });
-export const titleHtml = (C) => ({ html: page(C, `<div class="stmt" style="font-size:${C.TY.title}px">${esc(C.S.meta.title)}</div><div class="sub mono" style="bottom:${C.M}px;color:${MAL}">${esc(C.S.meta.date)}</div>${`<div class="mast mono" style="color:${FLASH}"><svg viewBox="0 0 100 100"><path d="${markPath(100)}" fill="none" stroke="${FLASH}" stroke-width="6"/></svg>AEDIFICARE</div>`}`) });
+/** A chart's sources with a publisher named once: "SoftBank Group, 27 Feb, 1 Apr and 1 Oct 2026 · Reuters, 23 Sep 2026". */
+function foldSources(list) {
+  const by = new Map();
+  for (const s of list) by.set(s.pub, [...(by.get(s.pub) || []), givenDate(s.date) || s.date]);
+  return [...by].map(([pub, dates]) => {
+    const all = [...new Set(dates)], year = (x) => (/ (\d{4})$/.exec(x) || [])[1];
+    const short = all.map((x, i) => (i < all.length - 1 && year(x) && year(x) === year(all[i + 1]) ? x.replace(/ \d{4}$/, '') : x));
+    return `${pub}, ${short.length > 1 ? `${short.slice(0, -1).join(', ')} and ${short[short.length - 1]}` : short[0]}`;
+  }).join(' · ');
+}
+/** On Bottle a mono label is Flash (small Malachite there is under AA); `ground` is what renderSegment gives a card that follows another. */
+const onGround = (ground) => (ground === BOTTLE ? FLASH : MAL);
+export const figHtml = (C, tag, ground = VOID) => {
+  if (!C.FULL) return { html: page(C, `<div class="big" style="font-size:${fit(C, tag.value, tag.value.length > 8 ? 260 : 360)}px;color:${ACID}">${esc(tag.value)}</div>${tag.label ? `<div class="sub mono" style="color:${MAL}">${esc(tag.label)}</div>` : ''}`) };
+  return { html: page(C, `<div class="figb"><div class="big" style="font-size:${figSize(C, tag.value)}px;color:${ACID}">${esc(tag.value)}</div>${tag.label ? `<div class="mono" style="font-size:${labelSize(C, tag.label)}px;color:${onGround(ground)}">${esc(tag.label)}</div>` : ''}</div>`, ground), ground };
+};
+export const cardHtml = (C, tag, ground = VOID) => {
+  const label = (colour) => (tag.label ? `<div class="sub mono" style="bottom:${C.M}px;color:${colour}">${esc(tag.label)}</div>` : '');
+  if (tag.ground === 'flash') return { html: page(C, `<div class="stmt" style="font-size:${cardSize(C, tag.text)}px">${esc(tag.text)}</div>${label(BOTTLE)}`, FLASH, `body{color:${VOID}}`), ground: FLASH };
+  if (!C.FULL) return { html: page(C, `<div class="stmt">${esc(tag.text)}</div>${label(MAL)}`) };
+  return { html: page(C, `<div class="stmt" style="font-size:${cardSize(C, tag.text)}px">${esc(tag.text)}</div>${label(onGround(ground))}`, ground), ground };
+};
+export const titleHtml = (C) => ({ html: page(C, `<div class="stmt" style="font-size:${C.TY.title}px">${esc(C.S.meta.title)}</div><div class="sub mono" style="bottom:${C.M}px;color:${MAL}">${esc(C.FULL ? givenDate(C.S.meta.date) || C.S.meta.date : C.S.meta.date)}</div>${`<div class="mast mono" style="color:${FLASH}"><svg viewBox="0 0 100 100"><path d="${markPath(100)}" fill="none" stroke="${FLASH}" stroke-width="6"/></svg>AEDIFICARE</div>`}`) });
 export const slateHtml = (C, tag) => ({ html: page(C, `<div class="slate"><div class="k mono">${tag.kind === 'clip' ? 'Clip needed' : tag.kind === 'gag' ? 'Gag needed' : 'Footage needed'} · ${esc(tag.id)}</div><div class="d">${esc(tag.desc)}</div>${tag.say ? `<div class="f mono">Says: ${esc(tag.say)}</div>` : ''}${tag.find ? `<div class="f mono">Find: ${esc(tag.find)}</div>` : ''}</div>`, BOTTLE) });
 export const endHtml = (C) => ({ html: page(C, `<div class="stmt" style="font-size:${C.TY.end}px;text-transform:none">${esc(new URL(SITE.origin).host)}</div><div class="mast mono" style="color:${FLASH}"><svg viewBox="0 0 100 100"><path d="${markPath(100)}" fill="none" stroke="${FLASH}" stroke-width="6"/></svg>AEDIFICARE</div>`) });
-export const overHtml = (C, tag) => page(C, `${tag.value ? `<div class="big" style="font-size:${fit(C, tag.value, tag.value.length > 9 ? 200 : 300)}px;color:${ACID}">${esc(tag.value)}</div>` : ''}${tag.label ? `<div class="sub mono" style="color:${FLASH}">${esc(tag.label)}</div>` : ''}`, 'transparent');
+export const overHtml = (C, tag) => page(C, `${tag.value ? `<div class="big" style="font-size:${fit(C, tag.value, tag.value.length > 9 ? 200 : 300)}px;color:${ACID}">${esc(tag.value)}</div>` : ''}${tag.label ? `<div class="sub mono" style="${C.FULL ? `font-size:${Math.min(34, labelSize(C, tag.label))}px;` : ''}color:${FLASH}">${esc(tag.label)}</div>` : ''}`, 'transparent');
 /**
  * The edition close (tools/episode.mjs, `edition:`, 2026-10-26): the record on Flash as the edition film draws it
  * (tools/lib/film.mjs recordHtml, with the seed line in Bottle; the ink is Void, which page() sets Flash), and then
@@ -1752,8 +1808,8 @@ export async function shotHtml(C, s, landMs = null, held = [], opts = {}) {
   if (k === 'quote') return quoteHtml(C, s.tag, 0, null, opts.ground);
   if (k === 'map') return mapHtml(C, s.tag);
   if (k === 'chart') return chartHtml(C, s.tag, landMs, held, { spoken: opts.spoken, ring: opts.ring });
-  if (k === 'fig') return figHtml(C, s.tag);
-  if (k === 'card') return cardHtml(C, s.tag);
+  if (k === 'fig') return figHtml(C, s.tag, opts.ground);
+  if (k === 'card') return cardHtml(C, s.tag, opts.ground);
   if (k === 'title') return titleHtml(C);
   if (k === 'end') return endHtml(C);
   if (k === 'record') return recordShotHtml(C, s.tag);
@@ -1841,7 +1897,8 @@ export const warnOnce = (m) => { if (warned.has(m)) return; warned.add(m); conso
  * so a chart that comes back keeps the rows it already showed (chart.mjs, held), and `flowRing`, the angle each party
  * of a flow was given, so a loop that comes back keeps its places (chart.mjs, flowRing). `lastCard` is set here:
  * a quote card, or a page shot shown as its card, that starts on the frame the card before it ended is set on the
- * other ground, so two cards back to back read as two pictures (The Floor's Short, 2026-10-20). Sets `s.builtMs` on a
+ * other ground, so two cards back to back read as two pictures (The Floor's Short, 2026-10-20); in an episode a
+ * figure or a statement card is one of them. Sets `s.builtMs` on a
  * computed shot, for longHolds.
  */
 export async function renderSegment(C, R, s, i) {
@@ -1914,7 +1971,7 @@ export async function renderSegment(C, R, s, i) {
     // Two boxes met at the places the earlier flows gave them, so this flow was laid out evenly (chart.mjs, overlap).
     for (const [a, b] of h.overlap || []) console.warn(`episode: flow "${s.tag.title}": ${a} and ${b} would overlap at the places the earlier flows gave them, so it is laid out evenly, not as the flow before it; rename, reorder or split`);
     if (!h.landMs) land = null;
-    if (s.tag.kind === 'quote' || h.card) R.lastCard = { f: Math.round(s.end * FPS), ground: h.ground || VOID };
+    if (s.tag.kind === 'quote' || h.card || (C.FULL && ['fig', 'card'].includes(s.tag.kind))) R.lastCard = { f: Math.round(s.end * FPS), ground: h.ground || VOID };
     // What check-brand reads: our own type only. A page shot's capture and a quote's words are someone else's.
     fs.writeFileSync(path.join(brandDir, `${i}.html`), h.brand ?? (s.tag.kind === 'quote' ? h.html.replace(/<div class="t[^"]*">[\s\S]*?<\/div>/, '<div class="t"></div>') : h.html));
     await show({ id: `${i}`, html: h.html, live: h.live, dove: h.dove });

@@ -49,6 +49,9 @@ const ARCHIVES = [
   'live.staticflickr.com',  // a government account's photographs (DOE posts as United States Government Work)
   'mediasvc.eurekalert.org',
   'www.energy.gov',         // the Energy Department's own pages: its photographs are US government work (23 Dec 2026)
+  'imagery.nationalmap.gov', // the US Geological Survey's National Map: the NAIP aerials, public domain (23 Dec 2026)
+  'svs.gsfc.nasa.gov',      // NASA's Scientific Visualization Studio at Goddard
+  'voa-video-ns.akamaized.net', // where Voice of America, whose own video is public domain, keeps its programmes
   'd34w7g4gy10iej.cloudfront.net', // where DVIDS, the military's public-domain library, keeps its video files
 ];
 const REFUSED = /(^|\.)(youtube\.com|youtu\.be|googlevideo\.com|ytimg\.com)$/i;
@@ -125,6 +128,8 @@ const credits = path.join(dir, 'credits.txt');
 const credited = new Set((fs.existsSync(credits) ? fs.readFileSync(credits, 'utf8') : '').split('\n')
   .map((l) => norm(l.split(':')[0].trim())).filter(Boolean));
 let fetched = 0, kept = 0, missing = 0;
+const wholes = []; // the files crops were cut from, removed at the end
+const cut = new Map(); // url and crop -> the file already cut that way
 
 for (const it of manifest.items) {
   const id = norm(it.id);
@@ -142,14 +147,22 @@ for (const it of manifest.items) {
     if (!dims) { fs.rmSync(tmp, { force: true }); warn(`${it.id}: ${src.url} does not decode as a picture`); continue; }
     const out = path.join(dir, it.file);
     if (it.crop) {
-      const stop = /-to-([\d.]+?)\.[a-z0-9]+$/i.exec(it.file); // nothing past a named out-point is ever shown, so nothing past it is encoded
+      const key = `${src.url}|${it.crop}`;
       const moving = !/\.(jpe?g|png|webp|tiff?)$/i.test(it.file);
-      const how = moving
-        ? [...(stop ? ['-t', String(+stop[1] + 1)] : []), '-map', '0:v:0', '-map', '0:a:0?', '-c:v', 'libx264', '-crf', '16', '-preset', 'fast', '-pix_fmt', 'yuv420p', '-c:a', 'copy']
-        : ['-q:v', '2'];
-      const c = spawnSync('ffmpeg', ['-v', 'error', '-y', '-i', tmp, '-vf', `crop=${it.crop}`, ...how, out]);
-      fs.rmSync(tmp, { force: true });
-      if (c.status !== 0) { warn(`${it.id}: the crop ${it.crop} failed on ${dims}`); continue; }
+      if (moving && cut.has(key)) fs.copyFileSync(cut.get(key), out); // an earlier shot has cut this film to this crop already
+      else {
+        // Nothing past a named out-point is ever shown, so nothing past the last one this crop needs is encoded.
+        const stops = manifest.items.filter((o) => o.crop === it.crop && o.sources.some((x) => x.url === src.url)).map((o) => /-to-([\d.]+?)\.[a-z0-9]+$/i.exec(o.file));
+        const how = moving
+          ? [...(stops.every(Boolean) ? ['-t', String(Math.max(...stops.map((m) => +m[1])) + 1)] : []), '-map', '0:v:0', '-map', '0:a:0?', '-c:v', 'libx264', '-crf', '16', '-preset', 'fast', '-pix_fmt', 'yuv420p', '-c:a', 'copy']
+          : ['-q:v', '2'];
+        const c = spawnSync('ffmpeg', ['-v', 'error', '-y', '-i', tmp, '-vf', `crop=${it.crop}`, ...how, out]);
+        if (c.status !== 0) { fs.rmSync(tmp, { force: true }); warn(`${it.id}: the crop ${it.crop} failed on ${dims}`); continue; }
+        if (moving) cut.set(key, out);
+      }
+      // The whole file stays until the last shot is cut: four shots of the CleanSpark film come from one 635 MB
+      // programme, and each crop used to throw it away, ask the archive for it again and encode it again (23 Dec 2026).
+      if (got.get(src.url) === tmp) { const whole = path.join(dir, `.whole-${wholes.length}`); fs.renameSync(tmp, whole); wholes.push(whole); got.set(src.url, whole); } else fs.rmSync(tmp, { force: true });
     } else { fs.renameSync(tmp, out); got.set(src.url, out); }
     if (!credited.has(id)) fs.appendFileSync(credits, `${it.id}: ${src.credit}\n`);
     console.log(`${it.id}: ${it.file} (${dims.replace(',', ' x ')}${it.crop ? `, cropped ${it.crop}` : ''}) from ${new URL(src.url).hostname}`);
@@ -159,4 +172,5 @@ for (const it of manifest.items) {
   }
   if (!done) { warn(`${it.id}: no source supplied it, so it renders as a slate`); missing++; }
 }
+for (const w of wholes) fs.rmSync(w, { force: true });
 console.log(`fetch-footage: ${fetched} fetched, ${kept} the owner's, ${missing} still to find`);

@@ -184,7 +184,7 @@ async function check(S, { quiet = false } = {}) {
   const used = new Set();
   // The script's flows walked in both frames as the render walks them, each party keeping its place (chart.mjs,
   // flowRing), to say where two boxes would meet at those places and the flow is laid out evenly instead.
-  const frames = [false, true].map((short) => ({ C: shotContext({ S, short, dir: DIR }), ring: null, name: short ? 'the Short' : 'the film' }));
+  const frames = [false, true].map((short) => ({ C: shotContext({ S, short, dir: DIR, full: true }), ring: null, name: short ? 'the Short' : 'the film' }));
   // The words spoken while a cut tag's shot is on screen: from its word to the next cut, across paragraphs
   // (a tags-only line holds in silence and the next paragraph plays over it); a clip or a cutting tags line ends it.
   const onScreen = (bi, e) => {
@@ -249,12 +249,14 @@ async function check(S, { quiet = false } = {}) {
         issues.push(...e.tag.errors);
         if (b.events.some((o) => o !== e && o.anchor === e.anchor && o.tag.kind === 'pop' && b.events.indexOf(o) > b.events.indexOf(e))) issues.push(`two pops on one word; they would land on each other: "${e.tag.text}"`);
       }
-      if (OWNER.includes(e.tag.kind) && e.tag.errors) issues.push(...e.tag.errors);
+      if ((OWNER.includes(e.tag.kind) || e.tag.ground !== undefined) && e.tag.errors) issues.push(...e.tag.errors.filter((x) => !issues.includes(x)));
       if (e.tag.kind === 'page') checkPage(S, e, issues, warnings, used);
       if (['fig', 'over', 'pop'].includes(e.tag.kind) && /\d/.test(e.tag.value ?? e.tag.text) && !cites.length) issues.push(`figure "${e.tag.value ?? e.tag.text}" sits in a paragraph with no citation`);
     }
   }
   for (const id of Object.keys(S.sources)) if (!used.has(id)) issues.push(`${id} is listed but never cited`);
+  const slaps = S.blocks.flatMap((b) => b.events || []).filter((e) => e.tag.ground === 'flash');
+  if (slaps.length > 1) issues.push(`${slaps.length} cards on Flash; it is the one line a film turns on, so one a script ("${slaps[1].tag.args[0]}" is the second)`);
   const bytes = measuredDescription();
   if (bytes > 5000) issues.push(`the description will run about ${bytes.toLocaleString('en')} bytes and YouTube takes 5,000; shorten the source titles or the credit lines`);
   for (const x of overlongShots()) (x.over > 0.1 ? issues : warnings).push(x.text);
@@ -390,7 +392,7 @@ function checkPage(S, e, issues, warnings, used) {
   }
   if (rec.self && !rec.greyText) { issues.push(`${where}: our page ${rec.page}'s capture (${rec.readAt.slice(0, 10)}) predates grey text, so its type carries colours the kit does not have; capture it again (node tools/capture.mjs ${FILE} --page "${e.tag.body}")`); return; }
   for (const short of [false, true]) {
-    const v = pageView(shotContext({ S, short, dir: DIR, slug: SLUG, capture: FILE }), rec, shot);
+    const v = pageView(shotContext({ S, short, dir: DIR, slug: SLUG, capture: FILE, full: true }), rec, shot);
     if (v.error) issues.push(`${where}: ${v.error}`);
     else if (v.card) warnings.push(`${where}: the ${short ? 'Short' : 'film'} shows the shot's quote card (${CARD_WHY[v.card]})`);
   }
@@ -402,7 +404,7 @@ const SLUG = S.meta.slug || path.basename(FILE, '.md');
 const DIR = path.join('brand/youtube', `ep-${SLUG}`);
 // What every shot is built from: the script, the frame with its margins and type sizes, the footage folder, and the
 // pages tools/capture.mjs shot for this script (DIR/pages).
-const C = shotContext({ S, short: SHORT, dir: DIR, slug: SLUG, capture: FILE });
+const C = shotContext({ S, short: SHORT, dir: DIR, slug: SLUG, capture: FILE, full: true });
 const FOOT = C.FOOT;
 fs.mkdirSync(FOOT, { recursive: true });
 const SEED = (S.meta.date || '').replace(/-/g, '').slice(2) || '0';
@@ -670,7 +672,7 @@ function measuredDescription() {
   const heads = S.blocks.filter((x) => x.kind === 'h2');
   return Buffer.byteLength(descriptionText({
     chapterLines: heads.length > 2 ? [...heads.map((h) => `00:00 ${h.text}`), ''] : [], credits,
-    voice: 'eleven_v4_turbo sacfsNbCahgH0qw7PIO8', bedLine: 'Music: computed from r = cos(kθ), seed 20261223; no third-party audio.',
+    voice: `eleven_v4_turbo ${NARRATE_AS.split(':').pop()}`, bedLine: 'Music: computed from r = cos(kθ), seed 20261223; no third-party audio.',
   }));
 }
 
