@@ -459,14 +459,18 @@ export function chartBody({ type, title, sub, note, sourceLine, rows, fmt, W, H,
     const roomy = full && !tall && type === 'bars' && rows.length <= 3;
     const bigH = Math.min(270, (bottom - top) / rows.length), bigBar = Math.max(52, Math.min(120, bigH - 58 - 44));
     const bigV = Math.min(104, bigBar, (0.32 * (X1 - X0)) / (Math.max(...rows.map((r) => val(r).length)) * ADV.cv));
-    const vsize = (r) => (roomy ? Math.round(r.hot ? bigV : bigV * 0.82) : r.hot ? Z.hot : Z.value);
+    // Four rows and more keep the label beside the bar, in a column, at the largest size up to 52 px that a third of the
+    // width holds; labels too long for that at the base size sit above their bars as before.
+    const wideLab = full && !tall && type === 'bars' && !roomy ? Math.min(52, Math.floor((0.33 * (X1 - X0)) / (Math.max(...rows.map((r) => r.label.length)) * 0.5))) : 0;
+    const rung = wideLab > Z.label;
+    const vsize = (r) => (roomy ? Math.round(r.hot ? bigV : bigV * 0.82) : rung ? (r.hot ? 72 : 58) : r.hot ? Z.hot : Z.value);
     const max = few || roomy ? hi : Math.ceil(hi / step) * step;
     const f = (v) => v / max;
     // Wide frames give short labels a column of their own (a range always has one), so five rows fit at full
     // size; long labels sit above their bar, where they have the width of the frame.
-    const longest = Math.max(...rows.map((r) => r.label.length * Z.label * 0.5));
-    const column = !tall && !roomy && (type === 'range' || longest <= 0.24 * (X1 - X0));
-    const colW = column ? Math.min(Math.max(longest, 160), 0.3 * (X1 - X0)) + 40 : 0;
+    const colLab = rung ? wideLab : Z.label, longest = Math.max(...rows.map((r) => r.label.length * colLab * 0.5));
+    const column = rung || (!tall && !roomy && (type === 'range' || longest <= 0.24 * (X1 - X0)));
+    const colW = column ? Math.min(Math.max(longest, 160), (rung ? 0.33 : 0.3) * (X1 - X0)) + 40 : 0;
     // The scale leaves room for every value label inside the margins: a bar's value right of its end, a
     // range's low value left of its first dot (clear of the label column) and its high value right of its last.
     let px0 = X0 + colW, px1 = X1;
@@ -479,7 +483,7 @@ export function chartBody({ type, title, sub, note, sourceLine, rows, fmt, W, H,
     }
     const sx = (v) => px0 + (px1 - px0) * f(v);
     const band = type === 'range' ? 60 : 0; // a range's tick labels run under its rows
-    const rowH = Math.min(few ? 350 : roomy ? 270 : column ? 120 : tall ? 230 : 150, (bottom - top - band) / rows.length);
+    const rowH = Math.min(few ? 350 : roomy ? 270 : rung ? 150 : column ? 120 : tall ? 230 : 150, (bottom - top - band) / rows.length);
     // Tall frames centre the block in the space they have; wide frames hang it under the title.
     const ptop = tall ? blockTop(rowH * rows.length + band) : top;
     const lab = roomy ? 50 : Z.label, above = lab * 0.8 + (roomy ? 18 : 16); // a label above its mark: its baseline, then the gap to the mark
@@ -506,9 +510,9 @@ export function chartBody({ type, title, sub, note, sourceLine, rows, fmt, W, H,
         els.push(`<rect id="${e}" x="${px0}" y="${by.toFixed(1)}" width="${len.toFixed(1)}" height="${bh.toFixed(0)}" rx="2" fill="${colour}" data-w="${len.toFixed(1)}"/>`);
         rowSteps(i, r, e, 'grow', v, at, 900, keep);
       } else if (type === 'bars') {
-        const bh = roomy ? bigBar : Math.max(24, Math.min(Z.bar, column ? rowH - 36 : rowH - above - 24));
+        const bh = roomy ? bigBar : rung ? Math.min(84, rowH - 36) : Math.max(24, Math.min(Z.bar, column ? rowH - 36 : rowH - above - 24));
         const by = column ? y + (rowH - bh) / 2 : y + above, len = sx(r.a) - px0;
-        if (column) els.push(text(X0, by + bh / 2 + Z.label * 0.35, r.label, { fit: colW - 24 }));
+        if (column) els.push(text(X0, by + bh / 2 + colLab * 0.35, r.label, { fit: colW - 24, size: rung && colLab }));
         else els.push(text(px0, y + lab * 0.8, r.label, { fit: X1 - px0, size: roomy && lab }));
         els.push(`<rect id="${e}" x="${px0}" y="${by.toFixed(1)}" width="${len.toFixed(1)}" height="${bh}" rx="2" fill="${colour}" data-w="${len.toFixed(1)}"/>`);
         els.push(`<g id="${v}">${text(px0 + len + 18, by + bh / 2 + size * 0.36, val(r), { cls: 'cv', size: size !== Z.value && size })}</g>`);
@@ -625,7 +629,7 @@ export function chartBody({ type, title, sub, note, sourceLine, rows, fmt, W, H,
     const names = [];
     for (const r of rows) for (const n of [r.from, r.to]) if (!names.includes(n)) names.push(n);
     // Two or three parties in an episode's film have the room to be read from across one (`full`).
-    const T = full && !tall && names.length <= 3 ? { name: 60, hot: 64, mono: 36 } : Z;
+    const T = !full || tall || names.length > 4 ? Z : names.length > 3 ? { name: 50, hot: 58, mono: 34 } : { name: 60, hot: 64, mono: 36 };
     const boxW = (s) => Math.max(200, Math.round(s.length * T.name * 0.5 + 64)), boxH = Math.round(T.name * 1.9);
     const half = Math.max(...names.map(boxW)) / 2;
     // A flow has no subtitle band to keep clear: it takes the frame from under the title to above the source line.

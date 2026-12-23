@@ -1,0 +1,400 @@
+{
+  "about": "The public-domain shots tools/fetch-footage.mjs fetches for cleanspark-meta.md: all of them, so nothing waits on the owner. Each in-point, out-point and crop was set by eye from contact sheets of the file itself on 23 Dec 2026, with the cuts inside each stretch measured.",
+  "items": [
+    {
+      "id": "sandersville-landsat",
+      "file": "sandersville-landsat.jpg",
+      "sources": [
+        {
+          "url": "https://wvs.earthdata.nasa.gov/api/v1/snapshot?REQUEST=GetSnapshot&TIME=2025-10-20T00:00:00Z&BBOX=32.83,-83.13,33.13,-82.50&CRS=EPSG:4326&LAYERS=HLS_L30_Nadir_BRDF_Adjusted_Reflectance&WRAP=day&FORMAT=image/jpeg&WIDTH=1968&HEIGHT=1107",
+          "credit": "Landsat 8 (USGS/NASA), 20 Oct 2025, through NASA Worldview Snapshots, public domain"
+        }
+      ]
+    },
+    {
+      "id": "sandersville-landsat-2",
+      "file": "sandersville-landsat-2.jpg",
+      "sources": [
+        {
+          "url": "https://wvs.earthdata.nasa.gov/api/v1/snapshot?REQUEST=GetSnapshot&TIME=2025-10-20T00:00:00Z&BBOX=32.90,-82.98,33.06,-82.64&CRS=EPSG:4326&LAYERS=HLS_L30_Nadir_BRDF_Adjusted_Reflectance&WRAP=day&FORMAT=image/jpeg&WIDTH=1920&HEIGHT=1080",
+          "credit": "Landsat 8 (USGS/NASA), 20 Oct 2025, through NASA Worldview Snapshots, public domain"
+        }
+      ]
+    },
+    {
+      "id": "sandersville-aerial",
+      "file": "sandersville-aerial.jpg",
+      "sources": [
+        {
+          "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-82.8450,32.9560,-82.8110,32.9753&bboxSR=4326&imageSR=3857&size=3840,2160&format=jpg&f=image",
+          "credit": "USDA NAIP aerial, USGS The National Map, public domain"
+        }
+      ]
+    },
+    {
+      "id": "georgia-lines",
+      "file": "georgia-lines.jpg",
+      "sources": [
+        {
+          "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-82.71150,32.96458,-82.69450,32.97422&bboxSR=4326&imageSR=3857&size=3840,2160&format=jpg&f=image",
+          "credit": "USDA NAIP aerial, USGS The National Map, public domain"
+        }
+      ]
+    },
+    {
+      "id": "texas-coast",
+      "file": "texas-coast.jpg",
+      "sources": [
+        {
+          "url": "https://images-assets.nasa.gov/image/iss064e015994/iss064e015994~orig.jpg",
+          "credit": "NASA, ISS064-E-15994, 2020, public domain"
+        }
+      ]
+    },
+    {
+      "id": "tokyo-night",
+      "file": "tokyo-night.jpg",
+      "sources": [
+        {
+          "url": "https://images-assets.nasa.gov/image/iss073e0918643/iss073e0918643~orig.jpg",
+          "credit": "NASA, ISS073-E-918643, 2025, public domain"
+        }
+      ]
+    },
+    {
+      "id": "georgia-pines-road",
+      "file": "georgia-pines-road.jpg",
+      "sources": [
+        {
+          "url": "https://tile.loc.gov/image-services/iiif/service:pnp:highsm:47500:47527/full/pct:50/0/default.jpg",
+          "credit": "Carol M. Highsmith Archive, Library of Congress, no known restrictions"
+        }
+      ]
+    },
+    {
+      "id": "georgia-pines-road-2",
+      "file": "georgia-pines-road-2.jpg",
+      "sources": [
+        {
+          "url": "https://tile.loc.gov/image-services/iiif/service:pnp:highsm:44300:44340/full/pct:50/0/default.jpg",
+          "credit": "Carol M. Highsmith Archive, Library of Congress, no known restrictions"
+        }
+      ]
+    },
+    {
+      "id": "rigs-aisle",
+      "file": "rigs-aisle-at-225.7-to-231.6.mp4",
+      "crop": "1568:882:0:0",
+      "sources": [
+        {
+          "url": "https://voa-video-ns.akamaized.net/pangeavideo/2022/01/a/a2/a2e43475-8d1d-4974-82aa-824c939b72e5_1080p.mp4?cb=ed97d0f47&download=1",
+          "credit": "Voice of America, VOA Connect, 'A Cleaner Bitcoin', 21 Jan 2022, public domain"
+        }
+      ]
+    },
+    {
+      "id": "rigs-fans",
+      "file": "rigs-fans-at-237.1-to-245.7.mp4",
+      "crop": "1568:882:0:0",
+      "sources": [
+        {
+          "url": "https://voa-video-ns.akamaized.net/pangeavideo/2022/01/a/a2/a2e43475-8d1d-4974-82aa-824c939b72e5_1080p.mp4?cb=ed97d0f47&download=1",
+          "credit": "Voice of America, VOA Connect, 'A Cleaner Bitcoin', 21 Jan 2022, public domain"
+        }
+      ]
+    },
+    {
+      "id": "rigs-crew",
+      "file": "rigs-crew-at-259.1-to-266.3.mp4",
+      "crop": "1568:882:0:0",
+      "sources": [
+        {
+          "url": "https://voa-video-ns.akamaized.net/pangeavideo/2022/01/a/a2/a2e43475-8d1d-4974-82aa-824c939b72e5_1080p.mp4?cb=ed97d0f47&download=1",
+          "credit": "Voice of America, VOA Connect, 'A Cleaner Bitcoin', 21 Jan 2022, public domain"
+        }
+      ]
+    },
+    {
+      "id": "rigs-ladder",
+      "file": "rigs-ladder-at-447.3-to-455.mp4",
+      "crop": "1568:882:0:0",
+      "sources": [
+        {
+          "url": "https://voa-video-ns.akamaized.net/pangeavideo/2022/01/a/a2/a2e43475-8d1d-4974-82aa-824c939b72e5_1080p.mp4?cb=ed97d0f47&download=1",
+          "credit": "Voice of America, VOA Connect, 'A Cleaner Bitcoin', 21 Jan 2022, public domain"
+        }
+      ]
+    },
+    {
+      "id": "notes-press",
+      "file": "notes-press-at-430.7-to-445.2.mp4",
+      "crop": "984:554:143:90",
+      "sources": [
+        {
+          "url": "https://archive.org/download/WashingtonStoriesBureauOfEngravingAndPrintingEngraving/Washington%20Stories%20Bureau%20of%20Engraving%20and%20Printing--Engraving.mp4",
+          "credit": "National Archives, Bureau of Engraving and Printing, public domain"
+        }
+      ]
+    },
+    {
+      "id": "board-notebook",
+      "file": "board-notebook-at-281.5-to-289.1.mp4",
+      "sources": [
+        {
+          "url": "https://archive.org/download/big_board/big_board.mp4",
+          "credit": "'The Big Board' (1958), Prelinger Archives, public domain"
+        }
+      ]
+    },
+    {
+      "id": "bond-certificate",
+      "file": "bond-certificate-at-225.3-to-239.6.mp4",
+      "sources": [
+        {
+          "url": "https://archive.org/download/big_board/big_board.mp4",
+          "credit": "'The Big Board' (1958), Prelinger Archives, public domain"
+        }
+      ]
+    },
+    {
+      "id": "board-ticker",
+      "file": "board-ticker-at-307-to-312.2.mp4",
+      "sources": [
+        {
+          "url": "https://archive.org/download/big_board/big_board.mp4",
+          "credit": "'The Big Board' (1958), Prelinger Archives, public domain"
+        }
+      ]
+    },
+    {
+      "id": "board-price",
+      "file": "board-price-at-311.9-to-316.8.mp4",
+      "sources": [
+        {
+          "url": "https://archive.org/download/big_board/big_board.mp4",
+          "credit": "'The Big Board' (1958), Prelinger Archives, public domain"
+        }
+      ]
+    },
+    {
+      "id": "board-ring",
+      "file": "board-ring-at-219.3-to-221.9.mp4",
+      "sources": [
+        {
+          "url": "https://archive.org/download/big_board/big_board.mp4",
+          "credit": "'The Big Board' (1958), Prelinger Archives, public domain"
+        }
+      ]
+    },
+    {
+      "id": "board-phones",
+      "file": "board-phones-at-222.6-to-225.1.mp4",
+      "sources": [
+        {
+          "url": "https://archive.org/download/big_board/big_board.mp4",
+          "credit": "'The Big Board' (1958), Prelinger Archives, public domain"
+        }
+      ]
+    },
+    {
+      "id": "board-floor",
+      "file": "board-floor-at-245.5-to-253.mp4",
+      "sources": [
+        {
+          "url": "https://archive.org/download/big_board/big_board.mp4",
+          "credit": "'The Big Board' (1958), Prelinger Archives, public domain"
+        }
+      ]
+    },
+    {
+      "id": "vault-plates",
+      "file": "vault-plates-at-194.8-to-206.2.mp4",
+      "sources": [
+        {
+          "url": "https://archive.org/download/Usingthe1947/Usingthe1947.mp4",
+          "credit": "'Using the Bank' (1947), Prelinger Archives, public domain"
+        }
+      ]
+    },
+    {
+      "id": "vault-door",
+      "file": "vault-door-at-160.2-to-179.5.mp4",
+      "sources": [
+        {
+          "url": "https://archive.org/download/Usingthe1947/Usingthe1947.mp4",
+          "credit": "'Using the Bank' (1947), Prelinger Archives, public domain"
+        }
+      ]
+    },
+    {
+      "id": "ledger-hand",
+      "file": "ledger-hand-at-385-to-401.mp4",
+      "sources": [
+        {
+          "url": "https://archive.org/download/Usingthe1947/Usingthe1947.mp4",
+          "credit": "'Using the Bank' (1947), Prelinger Archives, public domain"
+        }
+      ]
+    },
+    {
+      "id": "signing-desk",
+      "file": "signing-desk-at-370-to-384.mp4",
+      "sources": [
+        {
+          "url": "https://archive.org/download/Usingthe1947/Usingthe1947.mp4",
+          "credit": "'Using the Bank' (1947), Prelinger Archives, public domain"
+        }
+      ]
+    },
+    {
+      "id": "vault-wheel",
+      "file": "vault-wheel-at-713.5-to-720.6.mpeg",
+      "sources": [
+        {
+          "url": "https://archive.org/download/gov.frb.stlouis.fr-36-f/gov.frb.stlouis.fr-36-f.mpeg",
+          "credit": "'Where the Bankers Bank' (1989), Federal Reserve Bank of St. Louis, public domain"
+        }
+      ]
+    },
+    {
+      "id": "signing-hand",
+      "file": "signing-hand-at-404.7-to-434.9.mp4",
+      "sources": [
+        {
+          "url": "https://archive.org/download/Usingthe1947/Usingthe1947.mp4",
+          "credit": "'Using the Bank' (1947), Prelinger Archives, public domain"
+        }
+      ]
+    },
+    {
+      "id": "steel-frame",
+      "file": "steel-frame-at-0-to-11.mp4",
+      "sources": [
+        {
+          "url": "https://d34w7g4gy10iej.cloudfront.net/video/2305/DOD_109630577/DOD_109630577.mp4",
+          "credit": "Lance Cpl. Jorge Borjas, US Marine Corps, DVIDS 883039, public domain"
+        }
+      ]
+    },
+    {
+      "id": "steel-hands",
+      "file": "steel-hands-at-116.9-to-124.9.mp4",
+      "sources": [
+        {
+          "url": "https://d34w7g4gy10iej.cloudfront.net/video/2305/DOD_109630577/DOD_109630577.mp4",
+          "credit": "Lance Cpl. Jorge Borjas, US Marine Corps, DVIDS 883039, public domain"
+        }
+      ]
+    },
+    {
+      "id": "steel-lift",
+      "file": "steel-lift-at-146.1-to-149.3.mp4",
+      "sources": [
+        {
+          "url": "https://d34w7g4gy10iej.cloudfront.net/video/2305/DOD_109630577/DOD_109630577.mp4",
+          "credit": "Lance Cpl. Jorge Borjas, US Marine Corps, DVIDS 883039, public domain"
+        }
+      ]
+    },
+    {
+      "id": "dozer-near",
+      "file": "dozer-near-at-13.3-to-19.8.mp4",
+      "sources": [
+        {
+          "url": "https://d34w7g4gy10iej.cloudfront.net/video/2606/DOD_111782697/DOD_111782697.mp4",
+          "credit": "Cpl. Brant Cushman, US Marine Corps, DVIDS 1011478, public domain"
+        }
+      ]
+    },
+    {
+      "id": "dozer-far",
+      "file": "dozer-far-at-60.9-to-76.9.mp4",
+      "sources": [
+        {
+          "url": "https://d34w7g4gy10iej.cloudfront.net/video/2606/DOD_111782697/DOD_111782697.mp4",
+          "credit": "Cpl. Brant Cushman, US Marine Corps, DVIDS 1011478, public domain"
+        }
+      ]
+    },
+    {
+      "id": "dozer-blade",
+      "file": "dozer-blade-at-77.2-to-89.2.mp4",
+      "sources": [
+        {
+          "url": "https://d34w7g4gy10iej.cloudfront.net/video/2606/DOD_111782697/DOD_111782697.mp4",
+          "credit": "Cpl. Brant Cushman, US Marine Corps, DVIDS 1011478, public domain"
+        }
+      ]
+    },
+    {
+      "id": "server-lights",
+      "file": "server-lights-at-17.7-to-34.6.mov",
+      "sources": [
+        {
+          "url": "https://svs.gsfc.nasa.gov/vis/a010000/a010500/a010568/broll_supercomputer-H.264-1280x720_30fps.mov",
+          "credit": "NASA/Goddard Space Flight Center, SVS 10568, public domain"
+        }
+      ]
+    },
+    {
+      "id": "server-cables",
+      "file": "server-cables-at-36-to-43.9.mov",
+      "sources": [
+        {
+          "url": "https://svs.gsfc.nasa.gov/vis/a010000/a010500/a010568/broll_supercomputer-H.264-1280x720_30fps.mov",
+          "credit": "NASA/Goddard Space Flight Center, SVS 10568, public domain"
+        }
+      ]
+    },
+    {
+      "id": "server-close",
+      "file": "server-close-at-45.2-to-52.5.mov",
+      "sources": [
+        {
+          "url": "https://svs.gsfc.nasa.gov/vis/a010000/a010500/a010568/broll_supercomputer-H.264-1280x720_30fps.mov",
+          "credit": "NASA/Goddard Space Flight Center, SVS 10568, public domain"
+        }
+      ]
+    },
+    {
+      "id": "substation",
+      "file": "substation-at-592.6-to-605.4.mp4",
+      "sources": [
+        {
+          "url": "https://archive.org/download/PowertoS1957/PowertoS1957.mp4",
+          "credit": "The Power to Serve (1956, Jam Handy), Prelinger Archives, public domain"
+        }
+      ]
+    },
+    {
+      "id": "tower",
+      "file": "tower-at-888-to-898.mp4",
+      "sources": [
+        {
+          "url": "https://archive.org/download/PowertoS1957/PowertoS1957.mp4",
+          "credit": "The Power to Serve (1956, Jam Handy), Prelinger Archives, public domain"
+        }
+      ]
+    },
+    {
+      "id": "keaton-stare",
+      "file": "keaton-stare-at-1492.mp4",
+      "sources": [
+        {
+          "url": "https://archive.org/download/The_General_Buster_Keaton/The_General.mp4",
+          "credit": "'The General' (1926), public domain in the United States"
+        }
+      ]
+    },
+    {
+      "id": "gold-rush-boot",
+      "file": "gold-rush-boot-at-998.mp4",
+      "sources": [
+        {
+          "url": "https://archive.org/download/the-gold-rush-film-1925/The-Gold-Rush-1925.mp4",
+          "credit": "'The Gold Rush' (1925), public domain in the United States"
+        }
+      ]
+    }
+  ]
+}

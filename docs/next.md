@@ -25,11 +25,11 @@ Last written: 23 Dec 2026.
   11 Dec, the 42 self captures shot again with their source links. Every
   insert looked at on contact sheets, two full size; nothing regressed
   against the review of 21 Dec. Nothing on YouTube.
-- **Three films are finished but for their voice.** Each was rendered whole
+- **Four films are finished but for their voice.** Each was rendered whole
   with a silent stand-in and looked at on contact sheets on 23 Dec; each
   script's facts passed a skeptic and `check --online`; every shot comes
   from a public archive, so no clip waits on the owner.
-  - *PJM* (`pjm-data-centres`), about 630 credits. It is news: rewritten
+  - *PJM* (`pjm-data-centres`), about 570 credits. It is news: rewritten
     around PJM's auction of 22 Dec. **The release
     `film-ep-pjm-data-centres` still holds that morning's outdated film: do
     not upload it.**
@@ -38,6 +38,14 @@ Last written: 23 Dec 2026.
     with figures from its own S-1/A and no characterisation.
   - *SoftBank* (`softbank-975`), about 800 credits: read again on 23 Dec,
     one wrong chart and four lines corrected, two December items added.
+  - *CleanSpark* (`cleanspark-meta`), about 800 credits: rewritten on 23 Dec.
+    A bitcoin miner's notes, secured on Meta's rent, sold in September to
+    yield 8.25%; a second data centre leased to Meta paid 9.6% in December
+    (our arithmetic from both filings), and its power is not approved yet.
+- **Film type fills the frame since 23 Dec** (`full` in `shotContext`):
+  numbers to 620 px, longer charts at half as large again, a diagram's
+  labels clear of its boxes. The re-cuts keep the old sizes until the owner
+  has judged The Floor's.
 - **The pipeline's ElevenLabs account has 51 credits left** (reset about 7
   Jan). A green `episode.yml` run is not a filed film; read the release's
   asset times.
@@ -54,7 +62,7 @@ Last written: 23 Dec 2026.
 
 ## Waiting on the owner (shortest first)
 
-1. **Voice credits**, about 1,550 for all three films (`docs/asks.md` 0a).
+1. **Voice credits**, about 2,300 for all four films (`docs/asks.md` 0a).
    PJM is news, so sooner is better; without them they wait for the reset,
    about 7 Jan.
 2. **"Go" on the channel settings** (type "go"; no clicks).
@@ -81,7 +89,8 @@ Last written: 23 Dec 2026.
    first. Then the Countersign pilot.
 5. **When there are credits**: `episode.yml` with `slug=pjm-data-centres`
    and `upload=no`, look at the film and the Short, and send them to the
-   owner; then `short-spacex-google` and `softbank-975` the same way. **On "upload PJM"** after that: first read again the three things the script's own
+   owner; then `short-spacex-google`, `cleanspark-meta` and `softbank-975` the same
+   way. **On "upload PJM"** after that: first read again the three things the script's own
    comment lists (FERC's ruling in ER27-454, the monitor's rerun of
    December, the board's answer to the states), then `episode.yml` with
    `slug=pjm-data-centres` and `upload=film`, which stages film and Short
@@ -90,6 +99,8 @@ Last written: 23 Dec 2026.
 6. Before the SpaceX Short goes up, look for anything newer than 23 Dec: a
    notice from Google or SpaceX (the right to give one opens after 31 Dec)
    or the fourth quarter's report. Before SoftBank's: its ratings, its cost
-   of insurance, OpenAI's filing.
+   of insurance, OpenAI's filing. Before CleanSpark's: any newer notes on a
+   Meta lease, Louisiana's ruling on Applied Digital's power contract, and
+   CleanSpark's December quarter (due early February).
 7. Older owner items still open: the Tie-In verdict list, The Night Pin's
    View, title and NCSL counts, The Middleman's title, LOADOUT's full pass, NS-03 and Edition 12 (`docs/ledger.md`).

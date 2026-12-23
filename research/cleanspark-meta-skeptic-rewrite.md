@@ -1,0 +1,44 @@
+# cleanspark-meta: skeptic check of the 23 Dec 2026 rewrite
+
+Checked 23 December 2026 against /home/user/aedificare/source/episodes/cleanspark-meta.md. The script was not edited. Long documents read from the on-disk extracts (10-K, indenture, Q4 release, Meta Q3, Applied Digital, Fortune); Treasury read from its CSV at the s12 URL. Work in progress: later sections added as checked.
+
+## Fix these before voicing
+
+1. **"The next one", chart title "81 days later, Meta's promise cost more"** — WRONG (implication). The yields are two different issuers, buildings and leases; Fortune gives reasons the second paid more that have nothing to do with Meta's promise: s20 "despite Meta guaranteeing its subsidiary Crossers LLC's payments, credit rating agency Fitch gave Applied Digital's proposed debt a preliminary junk-grade rating of BB- ... This is partly because of electricity demand." Say: "81 days later, a second Meta-leased building paid more".
+
+2. **"The next one", card "SAME PROMISE. HIGHER PRICE."** — WRONG. No source shows the promise is the same. CleanSpark's is a 20-year lease with a guarantee capped at remaining rent and operating costs (s16); Applied Digital's is, per s20, "a 15-year, $7.5 billion lease" across two buildings, and Fortune gives no terms for Meta's guarantee of Crossers. Say: "SAME GUARANTOR. HIGHER PRICE."
+
+3. **"The next one", "a supply contract the regulator has yet to approve. [s20]"** — AMEND (hides the gap). The same Fortune paragraph says what follows if it is not approved, and that most of the money is locked up: s20 "if that doesn't happen by June 2027, the debt 'will be subject to mandatory repayment,' per Fitch . Until then, Fitch said $989 million of the debt's proceeds will be held in escrow." A note that may have to be repaid within months is not a plain five-year note; our 9.6% "to 2031" ignores this. Add, in the script's voice: "If it is not approved by June 2027, the notes must be repaid. Until then, 989 million of the money sits in escrow, Fortune reported." Fortune also reports the junk rating (preliminary BB- from Fitch); CleanSpark's notes have none found. Consider: "Fitch rated them junk." [s20]
+
+4. **"The next one", "In December, it cost more than the 9.25% SoftBank paid. [s11]"** — AMEND. "It" is "borrowing on Meta's rent", but the December figure is one issuer's yield on a building with the power and repayment risk above; SoftBank's 9.25% is a September coupon. Say: "In December, Applied Digital paid more than the 9.25% SoftBank paid in September. [s19, s11]"
+
+5. **Front matter hook "In December, the next borrower on the same promise paid more."** — AMEND, for the reason in 2. Say: "In December, another borrower on a Meta guarantee paid more." (On "next", see the search below.)
+
+6. **title3 "What a Meta Guarantee Costs: 8.25% in September, 9.6% in December"; thumb3 "SEPT 8.25% / DEC 9.6%"** — WRONG (implication): attributes the yield to the guarantee. Say: "Two Data Centres for Meta, Two Prices: 8.25% in September, 9.6% in December". thumb3 can stand only under that title.
+
+7. **"The lease", "In November, the annual report went back to calling it a leading global technology company. [s16]"** — AMEND. The 10-K calls the tenant "a global technology company (the 'Tenant')" (Item 1 and the lease note), and in the debt note "a subsidiary of a leading global technology company". It never calls the tenant "a leading global technology company". Say: "In November, the annual report went back to calling it a global technology company. [s16]"
+
+8. **"Who is on the hook", "There are exceptions. One is a change that does not hurt them. [s4]"** — AMEND. s4 4.16(b)(i): "in a manner that is not materially adverse to the interests of the Holders (as determined by the Issuer in good faith)". A change that hurts them immaterially is allowed; and 4.16(c) deems "any Permitted Development Changes" not materially adverse. Say: "One is a change that does not materially hurt them. [s4]" The next line can stay: "And who decides whether it does? The borrower, in good faith. [s4]"
+
+9. **Card "FULLY FUNDED. THEN REFUNDED."** — AMEND (screen drops the voice's "some"). s2: "to reimburse the Company for certain prior equity contributions"; s16: "to reimburse the Company for prior equity contributions used to fund capital expenditures". Say: "FULLY FUNDED. THEN PARTLY REFUNDED."
+
+10. **Ending, "The first interest is due in April. [s3]" and card "THE FIRST INTEREST IS DUE IN APRIL."** — AMEND (reads as April 2028). It follows "By February 2028 ... The rent, by then, should have started", so a viewer hears the April after February 2028. s3/s16: "Interest is payable semiannually in arrears on April 1 and October 1, beginning April 1, 2027." Say: "The first interest is due next April, before any rent. [s3, s1]" Card: "THE FIRST INTEREST IS DUE IN APRIL 2027."
+
+11. **Stack chart title "What the lenders held on 30 September: mostly cash"** — AMEND. The lenders do not hold it; it is pledged to them. s16: "the carrying amount of assets pledged as collateral was $ 2,436,585 , inclusive of $ 2,139,581 of cash and restricted c ash." Say: "What was pledged to the lenders on 30 September: mostly cash".
+
+## Lines tested that stand
+
+| Line | Source's words | URL |
+|---|---|---|
+| "CleanSpark does not guarantee the notes. [s16]" | s16: "The 2031 Notes are not guaranteed by CleanSpark, Inc., or by the Sandersville Tenant (as defined below), its parent company, or their affiliates." The completion guarantee "is not a guarantee of the 2031 Notes". (A CleanSpark subsidiary, the "Subsidiary Guarantor", does guarantee them; the script's "CleanSpark" is the parent, as in the 10-K.) | https://www.sec.gov/Archives/edgar/data/827876/000119312526476040/clsk-20260930.htm |
+| "Neither does Meta. [s16, s1]" | s16 as above ("its parent company"); s1 names Meta as guarantor of the rent; s4 names Meta Platforms, Inc. as Datacenter Lease Guarantor | as above; https://www.sec.gov/Archives/edgar/data/827876/000119312526402944/clsk-ex4_1.htm |
+| Card "META GUARANTEES THE RENT." / "What Meta guarantees is the rent, on a building that is not finished. [s1, s17]" | s1: "Guarantor of rent and operating expenses"; s16 cap "equal to the remaining unpaid base rent and operating expenses"; s17: "on track to meet first planned data hall in November 2027" | https://www.sec.gov/Archives/edgar/data/827876/000119312526475677/clsk-ex99_1.htm |
+| "That promise has no cap, and it ends when the full rent begins. [s16]" | s16: "The Company has provided an uncapped completion guarantee to the collateral agent for the benefit of the holders of the 2031 Notes" ... "terminates upon full rent commencement" | 10-K as above |
+| Quote card 4.16 and "Changing the lease or the guarantee needs the holders of 75% of the notes to agree. [s4]" | s4 4.16(a): "Except as provided in Section 4.16(b) , the Company Parties may not terminate, amend, restate, modify, supplement or replace the Datacenter Lease or the Datacenter Lease Guarantee without the consent of the Holders of at least 75% of the aggregate principal amount of Notes then outstanding." Quote card verbatim. "The Issuer" is CSDC Finance I, the borrower. | https://www.sec.gov/Archives/edgar/data/827876/000119312526402944/clsk-ex4_1.htm |
+| "It has one data centre customer. This is it. [s16]" | s16: "as of September 30, 2026, we had one global technology company tenant under the Sandersville Lease" | 10-K as above |
+| "By February 2028, the mining there stops. [s16]" | s16: "our plan to cease bitcoin mining operations at the site by February 2028" | 10-K as above |
+| Yields 8.25 and 9.6 (ours) | Checked: 7.875% at 98.5, 10 semiannual periods, gives 8.247%; 8.5% at 95.607 gives 9.628%. Arithmetic right, on the stated assumption of five full years (s19 gives "due 2031", no month). | https://www.sec.gov/Archives/edgar/data/1144879/000149315226055870/ex99-1.htm |
+| Treasury 4.86% on 18 Sep, 4.85% on 8 Dec | CSV: "09/18/2026,...,4.86" and "12/08/2026,...,4.85" in the 5 Yr column. Voice "now" for 8 Dec: the latest row, 12/22/2026, is also 4.86, so "hardly moved" holds either way. | s12 URL |
+| "81 days" | 18 Sep to 8 Dec 2026 is 81 days | ours |
+| Meta Q3: 32.79, 34.91, -2.12, "at least 135 billion" | s18: "Cash flow from operating activities was $32.79 billion, and free cash flow was negative $2.12 billion"; capex "in the range of $135-145 billion" | https://www.sec.gov/Archives/edgar/data/1326801/000162828026066700/meta-09302026xexhibit991.htm |
+| "-25%", "576.5", "-$987.1M" | s17: "Total revenue of $120.9 million and $576.5 million for the fourth quarter and full year, respectively, representing year-over-year decreases of 46% and 25%"; "net loss of ($987.1) million" | https://www.sec.gov/Archives/edgar/data/827876/000119312526475677/clsk-ex99_1.htm |

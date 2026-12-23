@@ -3944,12 +3944,18 @@ the four new probes (Acid, fonts, roses, reduced-motion stills).
   on 8 Dec a second data centre leased to a Meta subsidiary sold notes due
   the same year, at a yield of about 9.6% against CleanSpark's 8.25% (both
   our arithmetic from the coupon and the price), with the five-year Treasury
-  a hundredth of a point away from where it had been: the ending. Two
+  a hundredth of a point away from where it had been. Two
   skeptics found the first, one of them the second, and neither could read
   the indenture past Section 4.12, so the builder opened Section 4.16
   itself, where the 75% consent the script leaned on has exceptions, one of
-  them any change the borrower decides, "in good faith", does not hurt the
-  lenders. **A source that dies takes its claims with it**: the Bloomberg
+  them any change the borrower decides, "in good faith", does not materially
+  hurt the lenders. **The builder then wrote the new chapter wrong, and the
+  second skeptic caught it before a render**: it called the gap between the
+  two bonds the price of Meta's promise, when the source for the second
+  names a power contract that, unapproved by June 2027, sends the notes
+  back, with 989 million dollars in escrow until then. Two true numbers side
+  by side make a claim of their own, and that claim needs a source too. The
+  chapter now ends on what a guarantee of the rent leaves out. **A source that dies takes its claims with it**: the Bloomberg
   story behind the order book and the yield answers 404, so the orders are
   out and the yield is worked out from the filing.
 
