@@ -62,6 +62,11 @@ Last written: 23 Dec 2026.
 
 ## Waiting on the owner (shortest first)
 
+0. **The video process** (`docs/video-process.md`, 24 Dec): four
+   questions at its end. The first is to watch a silent test render the
+   builder files in the week of 28 Dec. The channel check is now weekly,
+   on Mondays (the owner, 24 Dec).
+
 1. **Voice credits**, about 2,350 for all four films (`docs/asks.md` 0a).
    PJM is news, so sooner is better; without them they wait for the reset,
    about 7 Jan.

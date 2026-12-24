@@ -1610,6 +1610,12 @@ for a shortlist for bios and cards, which is a separate deliverable.
 - `docs/next.md`: the handoff, rewritten at the end of every session:
   what is true now, what waits on the owner, and the builder's next moves
   in order (the standing rule of 21 Dec 2026, Decisions log).
+- `docs/video-process.md`: the proposed weekly process for the films (24
+  Dec 2026, after the owner called the daily check "way too much" and
+  asked for "real videos with a repeatable process"): one episode a week
+  the builder can make with no download by the owner, its gates, costs,
+  first four videos and the owner's four questions; a proposal until
+  those are answered.
 - `docs/channel-settings.md`: the channel's settings as audited on 21 Dec
   2026 (what the channel reported, what the builder sets through
   `youtube.yml action=settings set=apply`, what the owner sets in Studio,
