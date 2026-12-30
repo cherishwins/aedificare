@@ -17,6 +17,12 @@ screen and speed to the news. Most of it is budget and permission, not
 software: the PJM film, news on 22 Dec, has waited since then for 570 voice
 credits. In order of effect:
 
+**Answered 30 Dec 2026: "Yes to both"**, to "will you top up the voice
+credits and say yes to the five things I build myself?" F1 is agreed and
+F4 approved. **The top-up went to an account without the channel's voice**
+(item 0a below, which has the two ways out). F2, F3, F5 and F6 are still
+open.
+
 F1. **A voice budget that never runs dry.** Item 0a below, and question 2
    of `docs/video-process.md`. A script at Fireship's density is about
    1,100 words, some 700 credits; a film and a Short a week is about 4,500
@@ -33,15 +39,30 @@ F3. **Modern footage: a free Pexels API key**, stored as the repository
    commercial use without a fee; the builder reads the licence page again
    before the first clip and credits each one. It is a new class of source
    beside override 8's public domain, so it needs the owner's yes.
-F4. **A yes on what the builder makes itself, no account needed**:
+F4. **A yes on what the builder makes itself, no account needed**
+   (approved 30 Dec 2026):
    (a) screen recordings of the real page (a filing scrolled, a repository,
    a price page), made with the Chromium already here, where a film now
-   shows a still; (b) a dozen sound effects on cuts, made once and reused
-   (the October plan held these for the owner); (c) the voice at
-   ElevenLabs' speed 1.2, about 175 words a minute against today's 145 and
-   Fireship's 200, tried on one block first; (d) company logos (Simple
-   Icons, CC0) and a code shot; (e) a snap zoom, which the kit's "nothing
-   eases" allows only if it is a cut and not a glide.
+   shows a still; (b) sound effects on cuts, made once and reused:
+   **built the same day as `sfx: on`, and it needs the owner's ear**. Six
+   sounds, computed like the bed, the same in every film (`tools/sfx.py`);
+   a sheet of the six and 48 seconds of voice, bed and sounds went to the
+   owner in chat. Until the owner says they sound right, no script turns
+   them on. (c) the voice faster:
+   **built the same day as `pace:`, and it needs the owner's ear**. The
+   plan was ElevenLabs' speed 1.2, but its own guide says Eleven v4 does
+   not apply that setting (v4 Turbo, the voice's model, is not named; a
+   trial costs credits), and a quarter of a narration is silence anyway, so
+   the pace is made after the voice has spoken, at no
+   credit (`tools/pace.py`): pauses capped, tempo up to 1.2 with the pitch
+   kept. Four samples of the same 173 words went to the owner in chat (A
+   as spoken, 120 words a minute; B pauses capped, 145; C capped and 10
+   percent faster, 159; D tighter and 15 percent, 173). **The owner picks
+   one by ear; until then no script carries a `pace:` line.** (d) company
+   logos (Simple Icons, CC0) and a code shot: not built yet; (e) a snap
+   zoom: **built the same day** as `| snap: phrase` on a footage or gag
+   tag, a cut closer on the word that says it, once or twice, never a
+   glide (`source/episodes/FORMAT.md`). (a) is not built yet.
 F5. **Optional: a gag library.** Fireship's memes are copyrighted clips
    used for a second or two. The builder does not download films or rip
    YouTube, so either the owner drops twenty or thirty favourites once on a
@@ -59,22 +80,48 @@ it, and it is the opposite of showing the evidence.
 
 ## Blocking
 
-0a. **Voice credits, for four finished films** (22 Dec 2026; about 2,300
-   for all four: PJM 570, the SpaceX Short 110, CleanSpark 800, SoftBank
-   800). The ElevenLabs
-   account behind the repository secret `PLUTO` (pay as you go, 10,000
-   credits) had used 9,949 on 22 Dec, and the voice costs 0.11 a character. Either top that account up
-   (elevenlabs.io, signed in to it, Subscription), or wait for its reset,
-   about 7 Jan. Between 21 Dec 19:00 and 22 Dec 11:21 UTC it lost 1,419
-   credits that no run in this repository spent, so something else uses
-   that account; its usage page says what. The Creator account connected to
-   Claude has about 109,000 credits left this month, and they cannot be used
-   for this: the voice is a designed one, and ElevenLabs shares those only
-   inside their own workspace, not by link (its help page "How do I share a
-   voice?", read 23 Dec). So the account to pay for
-   is the one that holds the voice. If nothing else needs the Creator plan
-   where it is, moving it there covers every film in the queue; that is the
-   owner's to judge, since other shows may be using it.
+0a. **Voice credits, on the account that holds the voice** (30 Dec 2026;
+   about 2,400 for the four finished films: PJM 670, the SpaceX Short 110,
+   CleanSpark 800, SoftBank 800). **The 40,000 the owner added on 30 Dec
+   are on an account that cannot speak in the channel's voice.** Three
+   ElevenLabs accounts are in play, read that day:
+   - the pipeline's, behind the secret `PLUTO`: plan "payg", 9,994 of
+     10,000 used, 6 left, reset 7 Jan 2027. It holds the channel's voice,
+     `aedificare-husky-american`. Today's PJM render stopped there and
+     filed nothing.
+   - a Starter account connected to Claude: 0 of 40,000 used, reset 29 Jan.
+     No voice of ours in it.
+   - a Creator account connected to Claude: 106,310 of 131,000 used, reset
+     22 Jan. No voice of ours in it; other shows use it.
+   The voice is a designed one, and ElevenLabs shares those only inside
+   their own workspace, never by link to another account (its help page
+   "How do I share a voice?", read 23 and 30 Dec). Two ways out, and the
+   million credits that are coming should land wherever this ends up:
+   - **A. Put credits where the voice is.** Sign in to the ElevenLabs
+     account whose Voices, My Voices lists `aedificare-husky-american`
+     (its Subscription page says pay as you go, 10,000), and add the plan
+     or the credits there. Nothing else changes; films render the same
+     hour. If the million comes from ElevenLabs, ask them to credit that
+     account, or to move the voice.
+   - **B. Rebuild the same voice in the account with the 40,000.** Its
+     design is on record: the description, the seed (20261017), the model
+     and the three candidate recordings, on the release `voice-samples`,
+     and the passage it was designed on is still what the tool sends
+     (checked 30 Dec). In that account: Developers, API keys, create a
+     key; in this repository: Settings, Secrets and variables, Actions,
+     New repository secret named `ELEVENLABS_API_KEY_TEST`; never paste it
+     in chat. The builder then runs the same design there and compares the
+     three candidates with the three on record. If they are the same
+     recordings, the voice can be saved there under a new id, proved
+     against the old one on one line for the owner's ear, and the
+     pipeline moved to that key. If they differ, ElevenLabs does not
+     reproduce a design across accounts, B is dead, and nothing was
+     changed. A design costs credits on that account (under 2,000, by
+     October's run of the same tool). The builder never designs a different
+     voice for the channel: ten public films speak in this one.
+   Between 21 Dec 19:00 and 22 Dec 11:21 UTC the pipeline's account lost
+   1,419 credits that no run in this repository spent, so something else
+   uses it; its usage page says what.
 
 0. **"Go" on the channel settings** (`docs/channel-settings.md`; the dry
    run of 21 Dec is clean): keywords, default language and four public

@@ -79,7 +79,7 @@ import { CHART_TYPES, findPoint, hasPoint, findSaid, rowPhrase } from './lib/cha
 import { pageFacts, facts, numbersIn, missingNumbers } from './lib/facts.mjs';
 // The shots themselves (the tag, the computed cards, the footage cut, one shot to one segment) live in
 // tools/lib/shots.mjs, so the edition films' cut lists build them the same way.
-import { FPS, CUTS, OWNER, ACID_KINDS, GRADE, shotContext, fit, parseTag, page, footageFile, pastOutPoint, hasAudio, overEnd, popEnd, pageSource, pageView, namesAuthor, ff, warnOnce, renderSegment, renderOverlay, renderPop, chartHtml } from './lib/shots.mjs';
+import { FPS, CUTS, OWNER, ACID_KINDS, GRADE, shotContext, fit, parseTag, page, footageFile, pastOutPoint, hasAudio, overEnd, popEnd, spokenWord, pageSource, pageView, namesAuthor, ff, warnOnce, renderSegment, renderOverlay, renderPop, chartHtml } from './lib/shots.mjs';
 // A page tag's capture is found by the name tools/capture.mjs gave it, from the tag it parsed.
 import { parsePage, shotName } from './capture.mjs';
 // What the cited documents say, for `check --online`.
@@ -169,6 +169,13 @@ async function check(S, { quiet = false } = {}) {
   const issues = [...S.issues];
   const warnings = []; // printed after the issues; they do not fail the check
   for (const k of ['title', 'date']) if (!S.meta[k]) issues.push(`front matter needs ${k}:`);
+  if (S.meta.sfx !== undefined && !['on', 'off'].includes(S.meta.sfx)) issues.push(`sfx: "${S.meta.sfx}" is neither on nor off`);
+  // pace: the pause a sentence keeps and the tempo. 1.2 is the fastest ElevenLabs itself offers; past it speech reads as sped up.
+  if (S.meta.pace !== undefined) {
+    const m = /^(\d*\.?\d+)\s+(\d*\.?\d+)$/.exec(S.meta.pace);
+    if (!m) issues.push(`pace: "${S.meta.pace}" is not two numbers, the pause a sentence keeps in seconds and the tempo, as in "pace: 0.3 1.1"`);
+    else if (+m[1] < 0.1 || +m[1] > 1 || +m[2] < 1 || +m[2] > 1.2) issues.push(`pace: ${S.meta.pace}: the pause is 0.1 to 1 s and the tempo 1 to 1.2`);
+  }
   // What the videos API refuses at the end of a two-hour render, caught here: a title over 100 characters, and < or >
   // anywhere in a title or the description (developers.google.com/youtube/v3/docs/videos).
   for (const k of ['title', 'title2', 'title3']) if (S.meta[k]) {
@@ -249,7 +256,12 @@ async function check(S, { quiet = false } = {}) {
         issues.push(...e.tag.errors);
         if (b.events.some((o) => o !== e && o.anchor === e.anchor && o.tag.kind === 'pop' && b.events.indexOf(o) > b.events.indexOf(e))) issues.push(`two pops on one word; they would land on each other: "${e.tag.text}"`);
       }
-      if ((OWNER.includes(e.tag.kind) || e.tag.ground !== undefined) && e.tag.errors) issues.push(...e.tag.errors.filter((x) => !issues.includes(x)));
+      if (e.tag.kind !== 'chart' && e.tag.errors) issues.push(...e.tag.errors.filter((x) => !issues.includes(x)));
+      // A snap cuts closer on the word that says its phrase; one nobody says while the shot is up is a cut that never comes.
+      if (Array.isArray(e.tag.snap)) {
+        const said = onScreen(bi, e).map((w, k) => ({ w, s: k, e: k + 1 }));
+        for (const text of e.tag.snap) if (!spokenWord(said, text, 0, Infinity)) warnings.push(`${e.tag.id}: snap "${text}" is not spoken while the shot is on screen (its tag to the next cut), so it will not cut closer`);
+      }
       if (e.tag.kind === 'page') checkPage(S, e, issues, warnings, used);
       if (['fig', 'over', 'pop'].includes(e.tag.kind) && /\d/.test(e.tag.value ?? e.tag.text) && !cites.length) issues.push(`figure "${e.tag.value ?? e.tag.text}" sits in a paragraph with no citation`);
     }
@@ -535,6 +547,22 @@ function narrate() {
   fs.writeFileSync(path.join(DIR, 'script.json'), spoken());
   const r = spawnSync('uv', ['run', '-q', 'tools/narrate.py', DIR], { stdio: 'inherit', env: { ...process.env, NARRATOR: NARRATE_AS } });
   if (r.status !== 0) { console.error('episode: narration failed'); process.exit(r.status === 75 ? 75 : 1); }
+  pace();
+}
+
+/**
+ * `pace: 0.3 1.1` in the front matter: the pause a sentence keeps, in seconds, and the tempo (tools/pace.py). It is
+ * made after the voice has spoken and is no part of script.json, so changing it never speaks a word again: the voice
+ * as spoken is kept beside the paced one and paced afresh from there. The channel's voice reads at about 120 words a
+ * minute as spoken, a quarter of it silence, and ElevenLabs' guide says Eleven v4 does not apply its speed setting.
+ */
+const VOICE_PACE = (() => { const m = /^(\d*\.?\d+)\s+(\d*\.?\d+)$/.exec(S.meta.pace || ''); return m ? { gap: +m[1], tempo: +m[2] } : null; })();
+function pace() {
+  const has = JSON.parse(fs.readFileSync(path.join(DIR, 'narration.json'), 'utf8')).pace || null;
+  if (has ? VOICE_PACE && has.gap === VOICE_PACE.gap && has.tempo === VOICE_PACE.tempo : !VOICE_PACE) return;
+  const want = VOICE_PACE || { gap: 0, tempo: 1 }; // no pace asked for: the voice as spoken, put back
+  const r = spawnSync('uv', ['run', '-q', 'tools/pace.py', DIR, '--gap', String(want.gap), '--tempo', String(want.tempo)], { stdio: 'inherit' });
+  if (r.status !== 0) { console.error('episode: pacing the narration failed'); process.exit(1); }
 }
 
 /* ---- render ------------------------------------------------------------------ */
@@ -679,7 +707,7 @@ async function render() {
   if (issues.length) { await check(S); console.error('episode: fix the check before rendering'); process.exit(1); }
   // The Short is cut from the film's narration; speaking it again here could only change the voice or spend the quota.
   if (stale() && SHORT) { console.error('episode: the narration is stale or missing for this narrator; render the film first, then the Short'); process.exit(1); }
-  if (stale()) narrate();
+  if (stale()) narrate(); else pace();
   const FFx = findFfmpeg();
   if (FFx.codec !== 'libx264') { console.error('episode: needs an ffmpeg with libx264'); process.exit(1); }
   const T = timeline();
@@ -796,6 +824,32 @@ async function render() {
   const voice = path.join(work, 'voice.wav');
   ff([...ins, '-filter_complex', parts.join(';'), '-map', '[v]', '-ar', '48000', voice], 'voice');
 
+  // The sounds on the cuts (tools/sfx.py), where the script says `sfx: on`: a whoosh into a title or a gag, a thud under
+  // a figure or a statement card (a slam under the one on Flash), a tick on a quote, a page, a chart, a map or a snap, a blip
+  // where a chart's point lands on its word, a pop on a pop. Footage cuts get none: nineteen a minute would be noise.
+  // Two within a fifth of a second are one moment, and the heavier sound has it.
+  let sfxFile = null;
+  if (S.meta.sfx === 'on') {
+    const fx = [];
+    for (const s of T.shots.filter(wanted)) {
+      const k = s.tag.kind;
+      if (s.t < 0.5) { /* the film's first frame lands on nothing */ }
+      else if (k === 'title' || k === 'gag') fx.push({ t: s.t, kind: 'whoosh' });
+      else if (k === 'card' || k === 'fig') fx.push({ t: s.t, kind: s.tag.ground === 'flash' ? 'slam' : 'thud' });
+      else if (['quote', 'page', 'chart', 'map'].includes(k)) fx.push({ t: s.t, kind: 'tick' });
+      if (k === 'chart' && s.landMs != null) fx.push({ t: s.t + s.landMs / 1000, kind: 'blip' });
+      for (const x of s.snapAt || []) fx.push({ t: s.t + x, kind: 'tick' });
+    }
+    for (const o of T.pops.filter(wanted)) fx.push({ t: o.t, kind: 'pop' });
+    const weight = ['tick', 'blip', 'pop', 'whoosh', 'thud', 'slam'];
+    fx.sort((a, b) => a.t - b.t);
+    const events = fx.filter((e, i) => !fx.some((o, j) => j !== i && Math.abs(o.t - e.t) < 0.2 && (weight.indexOf(o.kind) > weight.indexOf(e.kind) || (weight.indexOf(o.kind) === weight.indexOf(e.kind) && j < i))));
+    const sd = path.join(work, 'sfx'); fs.mkdirSync(sd);
+    fs.writeFileSync(path.join(sd, 'sfx.json'), JSON.stringify({ duration: T.end, events }));
+    if (spawnSync('uv', ['run', '-q', 'tools/sfx.py', sd], { stdio: 'inherit' }).status === 0) sfxFile = path.join(sd, 'sfx.wav');
+    else console.warn('episode: the sounds could not be made (tools/sfx.py), so this render has none');
+  }
+
   let bedFile = null;
   if (music === 'bed') {
     const bd = path.join(work, 'bed'); fs.mkdirSync(bd);
@@ -808,13 +862,15 @@ async function render() {
   const film = SHORT ? path.join(work, 'full-tall.mp4') : path.join(DIR, `${SLUG}.mp4`);
   const fin = ['-i', body, '-i', voice];
   if (bedFile) fin.push('-i', bedFile);
+  if (sfxFile) fin.push('-i', sfxFile);
+  const firstStill = 2 + (bedFile ? 1 : 0) + (sfxFile ? 1 : 0); // the inputs before it are the picture and the sound
   const ov = [];
   let last = '0:v';
   // Each overlay's still is read once and its one frame held (overlay's eof_action is repeat), shown between its times.
   // Looped, it was decoded again for every frame of the film: about 8 s of a minute's encode apiece (measured 26 Oct 2026).
   overs.forEach((o, j) => {
     fin.push('-i', o.png);
-    const idx = 2 + (bedFile ? 1 : 0) + j;
+    const idx = firstStill + j;
     ov.push(`[${last}][${idx}:v]overlay=0:0:enable='between(t,${o.t.toFixed(3)},${o.end.toFixed(3)})'[o${j}]`);
     last = `o${j}`;
   });
@@ -832,11 +888,15 @@ async function render() {
     put(clear, Math.max(1, total - at));
     fs.writeFileSync(path.join(work, 'pops.ffconcat'), lines.join('\n') + '\n');
     fin.push('-f', 'concat', '-safe', '0', '-i', path.join(work, 'pops.ffconcat'));
-    ov.push(`[${last}][${2 + (bedFile ? 1 : 0) + overs.length}:v]overlay=0:0:eof_action=repeat:format=auto[pl]`);
+    ov.push(`[${last}][${firstStill + overs.length}:v]overlay=0:0:eof_action=repeat:format=auto[pl]`);
     last = 'pl';
   }
   const graph = [...ov];
-  graph.push(bedFile ? `[2:a]aresample=48000,volume=0.35,apad=whole_dur=${T.end}[b];[1:a][b]amix=inputs=2:normalize=0:duration=first[a]` : '[1:a]anull[a]');
+  // The voice, the bed under it at 0.35, and the sounds at the level tools/sfx.py made them (peaks near -12 dBFS).
+  const under = [];
+  if (bedFile) { graph.push(`[2:a]aresample=48000,volume=0.35,apad=whole_dur=${T.end}[b]`); under.push('[b]'); }
+  if (sfxFile) { graph.push(`[${bedFile ? 3 : 2}:a]aresample=48000,apad=whole_dur=${T.end}[x]`); under.push('[x]'); }
+  graph.push(under.length ? `[1:a]${under.join('')}amix=inputs=${under.length + 1}:normalize=0:duration=first[a]` : '[1:a]anull[a]');
   ff([...fin, '-filter_complex', graph.join(';'), '-map', ov.length ? `[${last}]` : '0:v', '-map', '[a]',
     '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-maxrate', '8M', '-bufsize', '16M', '-pix_fmt', 'yuv420p', '-r', String(FPS),
     '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', '-t', String(T.end), film], 'final mix');

@@ -46,9 +46,21 @@ Last written: 30 Dec 2026.
   numbers to 620 px, longer charts at half as large again, a diagram's
   labels clear of its boxes. The re-cuts keep the old sizes until the owner
   has judged The Floor's.
-- **The pipeline's ElevenLabs account has 51 credits left** (reset about 7
-  Jan). A green `episode.yml` run is not a filed film; read the release's
-  asset times.
+- **The credits and the voice are in different ElevenLabs accounts** (30
+  Dec). The pipeline's account (`PLUTO`, plan "payg") has 6 credits left
+  and resets on 7 Jan; the 40,000 the owner added are on a Starter account
+  that holds no voice of ours, and a designed voice cannot be shared across
+  accounts. `episode.yml` run 52769174303 (PJM, `upload=no`) stopped at the
+  voice and filed nothing. `docs/asks.md` 0a has the two ways out. A green
+  `episode.yml` run is not a filed film; read the release's asset times.
+- **Three of the five Fireship builds are in** (30 Dec, PR 121), each off
+  unless a script asks: `pace: 0.3 1.1` (pauses capped and tempo raised
+  after the voice has spoken, free, `tools/pace.py`), `sfx: on` (six
+  computed sounds on the cuts, `tools/sfx.py`) and `| snap: phrase` (the
+  same footage cut closer on a word). **No script carries `pace:` or
+  `sfx:`**: both change what a film sounds like, and seven samples went to
+  the owner in chat on 30 Dec (four paces, A to D; the six sounds; a mix
+  with and without them). `source/episodes/FORMAT.md` has all three.
 - **`episode.mjs check` now fails before a credit is spent** on the faults
   that used to stop a render afterwards (CLAUDE.md, "A script is held to
   its sources"). Run it on a script first, always.
@@ -68,13 +80,18 @@ Last written: 30 Dec 2026.
    on Mondays (the owner, 24 Dec).
 
 0b. **What Fireship-grade episodes need** (`docs/asks.md`, F1 to F6, 30
-   Dec): a voice budget, retention data, a free Pexels key, a yes on five
-   things the builder makes itself, an optional gag library, and a
-   one-word publish.
+   Dec). Answered "Yes to both" for the voice budget and the five builds;
+   still open: retention data, a free Pexels key, a gag library or not,
+   and a one-word publish.
 
-1. **Voice credits**, about 2,350 for all four films (`docs/asks.md` 0a).
-   PJM is news, so sooner is better; without them they wait for the reset,
-   about 7 Jan.
+0c. **An ear on the samples of 30 Dec**: which pace (A as spoken, B, C or
+   D), and whether the six sounds stay, change or go.
+
+1. **Voice credits where the voice is**, about 2,400 for all four films
+   (`docs/asks.md` 0a): either credits on the pipeline's own account, or
+   the 40,000 account's key as the secret `ELEVENLABS_API_KEY_TEST` so the
+   builder can try rebuilding the voice there. PJM is news, so sooner is
+   better; with neither, the films wait for 7 Jan.
 2. **"Go" on the channel settings** (type "go"; no clicks).
 3. **Whether The Floor's re-cut replaces the public film**: watch it on
    the release `film-the-floor`, then say "replace" (it goes up private
@@ -97,6 +114,29 @@ Last written: 30 Dec 2026.
    the print's canonical to `vercel.json`, and build.
 4. Once Analytics is on: the retention curves pick which film to fix
    first. Then the Countersign pilot.
+4b. **If the key arrives** (`ELEVENLABS_API_KEY_TEST`): dispatch
+   `voice-samples.yml` with `only=eleven`, `previews=true`,
+   `label=husky-rebuild` and `eleven_voice` set to the description in
+   `index-eleven-husky-american.txt` on the release `voice-samples`, then
+   compare `12-elevenlabs-husky-rebuild-preview-*.mp3` with the three
+   `husky-american` previews there (bytes first, then waveforms). The same
+   recordings: find which candidate is the channel's voice (save each,
+   read one line, compare with the release's narration), send the owner an
+   A/B, and only on a yes change `NARRATOR` in `src/config.mjs` and the
+   key the workflows read. Different recordings: stop, say so, route A.
+4c. **On a pace and a yes or no to the sounds**: add the lines to the four
+   waiting scripts, silent-render each once (`pace.py` and `sfx.py` run for
+   real in a silent render; only `narrate.py` is stood in for) and look.
+4d. **The two builds still owed**: a scrolling page shot and logo and code
+   shots. A capture is one viewport, 1440 by 1600 CSS px, so a real scroll
+   needs a taller capture (`run.height` in `tools/capture.mjs`), a path
+   that keeps to the text column, a decision on the Void blocks where
+   pictures were painted out, and the type floor during the move; build it
+   as an option on the `page` tag, as the snap is on footage, not as a new
+   kind. A logo needs Simple Icons pinned and fetched like the map data, a
+   check that fails a slug the set dropped (many large marks were removed
+   at their owners' request), one colour from the kit, and a look at
+   whether it belongs on a card or as its own shot.
 5. **When there are credits**: `episode.yml` with `slug=pjm-data-centres`
    and `upload=no`, look at the film and the Short, and send them to the
    owner; then `short-spacex-google`, `cleanspark-meta` and `softbank-975` the same

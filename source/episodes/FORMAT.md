@@ -46,7 +46,9 @@ slug: markup-radio                # the work directory and the release names
 date: 2026-09-27                  # the day it is issued; also seeds the computed music
 read: 2026-09-26                  # the day its sources were last opened; see Sources
 ours: 499 (131,965.6 less 131,466.2) | 10.1 (16.4 less 6.3)   # our own arithmetic, and how it was made
-speed: 1.05                       # am_michael's pace
+speed: 1.05                       # the old Kokoro voice's pace; the channel's voice does not read it
+pace: 0.3 1.1                     # optional: the pause a sentence keeps, in seconds, and the tempo; see The pace
+sfx: on                           # optional: the channel's six sounds on the cuts; see The sounds
 hook: optional first line of the description (defaults to the first paragraph)
 thumb: $18,214 / FOR ONE RADIO    # the thumbnail's two lines, split on /
 thumbframe: airmen-helmet-at-2.5  # which footage file, and how far in, the thumbnail is cut from
@@ -58,6 +60,32 @@ thumbframe2: …                     # the first one's); sheet.txt lists every v
 edition: the-countersign           # optional: a film written FROM that edition; see below
 ---
 ```
+
+## The pace
+
+The channel's voice reads at about 120 words a minute as it comes, and a quarter of that is silence: the pauses the
+model leaves at commas and full stops, and the gaps between paragraphs. ElevenLabs' guide says Eleven v4 does not
+apply its speed setting (it does not name v4 Turbo, which the voice runs on, and a trial costs credits), so the pace
+is made after the voice has spoken, at no credit, where it works whatever the model does (`tools/pace.py`).
+`pace: 0.3 1.1` caps the pause after a sentence at 0.3 s (a paragraph's end keeps half as much again, a comma six
+tenths, a pause inside a phrase half) and raises the tempo by a tenth with the pitch kept. Only the middle of a
+silence is ever cut, at least 38 dB under the voice's own level, and each run prints how loud the loudest 20 ms it
+cut was. Every word's time moves with the sound, so cuts, charts and pops still land on their words. The voice as
+spoken is kept beside the paced one (`narration-raw.*`), so changing `pace:` paces afresh from the voice and speaks
+nothing again; taking the line out puts the voice back as spoken. The pause is 0.1 to 1 s and the tempo 1 to 1.2,
+the fastest ElevenLabs itself offers; `check` fails anything else. Measured on The Countersign's narration (30 Dec
+2026): 116 words a minute as spoken, 137 at `0.3 1`, 151 at `0.3 1.1`, 163 at `0.2 1.15`.
+
+## The sounds
+
+`sfx: on` puts the channel's own six sounds on a film's cuts (`tools/sfx.py`). They are computed, as the bed is, from
+a fixed seed, so they are the same in every film and carry no licence: a **whoosh** rising into a title or a gag, a
+**thud** under a figure or a statement card, a **slam** under the one card set on Flash, a **tick** on a quote, a
+page, a chart, a map or a snap, a **blip** where a chart's point lands on the word that says it, a **pop** on a pop. Footage
+cuts get none. Two within a fifth of a second are one moment and the heavier sound has it. Each is under half a
+second, nothing above about 5 kHz, peaking between -19 and -11 dBFS under a voice levelled to -16 LUFS; the low hits
+carry a third of their energy above 150 Hz so a phone still plays them. They are off unless the script says so, and
+a re-cut of an edition film never has them: its sound is the clean render's, copied.
 
 ## An edition film
 
@@ -232,7 +260,21 @@ the id is the first five words of the description. `raw` on a footage tag
 subject stands, in percent (`| focus: 47`): the Short's tall frame then
 holds on it and drifts, where without one it sweeps a wide picture from
 edge to edge, right for a skyline and wrong for a rocket. The film ignores
-it. The render names each wide shot in a Short that has none.
+it unless the shot snaps. The render names each wide shot in a Short that
+has none.
+
+**A snap cuts closer on a word.** `| snap: billion` on a footage or gag tag
+punches in on the frame the voice says "billion": the same footage, in
+time, 1.3 times closer, held on its focus. It is a cut and never a glide,
+because in the kit nothing eases. `| snap: rockets ; billion` cuts closer
+twice; `| zoom: 1.4` sets how much closer each time (1.1 to 2); `| focus:
+41 60` says where, across and then down, in percent (the middle without
+it). A phrase is matched as a chart's is, by one of its own words or its
+number, said while the shot is on screen; `check` warns of one nobody says,
+and the render of one under a quarter second from a cut, which would be a
+flash. A shot that snaps plays as one stretch of its file and is not spread
+into pieces, so name its out-point if the file runs on. With `sfx: on` a
+snap carries a tick.
 
 **Type fills the frame.** A figure or a card is set as large as its words
 allow, so the fewer the better: `$2.08B` reads across a room, `$2,082,500,000`
