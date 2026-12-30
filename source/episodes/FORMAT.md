@@ -81,7 +81,7 @@ the fastest ElevenLabs itself offers; `check` fails anything else. Measured on T
 `sfx: on` puts the channel's own six sounds on a film's cuts (`tools/sfx.py`). They are computed, as the bed is, from
 a fixed seed, so they are the same in every film and carry no licence: a **whoosh** rising into a title or a gag, a
 **thud** under a figure or a statement card, a **slam** under the one card set on Flash, a **tick** on a quote, a
-page, a chart or a map, a **blip** where a chart's point lands on the word that says it, a **pop** on a pop. Footage
+page, a chart, a map or a snap, a **blip** where a chart's point lands on the word that says it, a **pop** on a pop. Footage
 cuts get none. Two within a fifth of a second are one moment and the heavier sound has it. Each is under half a
 second, nothing above about 5 kHz, peaking between -19 and -11 dBFS under a voice levelled to -16 LUFS; the low hits
 carry a third of their energy above 150 Hz so a phone still plays them. They are off unless the script says so, and
@@ -260,7 +260,21 @@ the id is the first five words of the description. `raw` on a footage tag
 subject stands, in percent (`| focus: 47`): the Short's tall frame then
 holds on it and drifts, where without one it sweeps a wide picture from
 edge to edge, right for a skyline and wrong for a rocket. The film ignores
-it. The render names each wide shot in a Short that has none.
+it unless the shot snaps. The render names each wide shot in a Short that
+has none.
+
+**A snap cuts closer on a word.** `| snap: billion` on a footage or gag tag
+punches in on the frame the voice says "billion": the same footage, in
+time, 1.3 times closer, held on its focus. It is a cut and never a glide,
+because in the kit nothing eases. `| snap: rockets ; billion` cuts closer
+twice; `| zoom: 1.4` sets how much closer each time (1.1 to 2); `| focus:
+41 60` says where, across and then down, in percent (the middle without
+it). A phrase is matched as a chart's is, by one of its own words or its
+number, said while the shot is on screen; `check` warns of one nobody says,
+and the render of one under a quarter second from a cut, which would be a
+flash. A shot that snaps plays as one stretch of its file and is not spread
+into pieces, so name its out-point if the file runs on. With `sfx: on` a
+snap carries a tick.
 
 **Type fills the frame.** A figure or a card is set as large as its words
 allow, so the fewer the better: `$2.08B` reads across a room, `$2,082,500,000`

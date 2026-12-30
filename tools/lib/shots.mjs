@@ -66,7 +66,7 @@ export function parseTag(inner) {
   if (!m || !KINDS.includes(m[1])) return { bad: inner };
   const parts = m[3].split('|').map((x) => x.trim()).filter(Boolean);
   const opts = {}, args = [];
-  for (const p of parts) { const kv = /^(find|at|hl|say|by|raw|focus|ground|hold|src|unit|prefix|note|sub|ref)\s*:\s*([\s\S]*)$/.exec(p); if (kv) opts[kv[1]] = kv[2].trim(); else args.push(p); }
+  for (const p of parts) { const kv = /^(find|at|hl|say|by|raw|focus|snap|zoom|ground|hold|src|unit|prefix|note|sub|ref)\s*:\s*([\s\S]*)$/.exec(p); if (kv) opts[kv[1]] = kv[2].trim(); else args.push(p); }
   const tag = { kind: m[1], args, ...opts };
   if (tag.say) tag.say = tag.say.replace(/^["“]|["”]$/g, '');
   if (OWNER.includes(tag.kind)) {
@@ -75,11 +75,25 @@ export function parseTag(inner) {
     if (dur) tag.dur = parseFloat(dur);
     tag.id = m[2] || slug(tag.desc);
     if (tag.focus !== undefined) {
-      const f = /^(\d{1,3})\s*%?$/.exec(tag.focus);
-      tag.errors = f && +f[1] <= 100 ? [] : [`${tag.id}: focus: is how far across the picture its subject stands, 0 to 100, got "${tag.focus}"`];
+      // One number is how far across; a second, how far down, for a punch-in (snap:) on something off the middle line.
+      const f = /^(\d{1,3})\s*%?(?:\s+(\d{1,3})\s*%?)?$/.exec(tag.focus);
+      tag.errors = f && +f[1] <= 100 && +(f[2] ?? 50) <= 100 ? [] : [`${tag.id}: focus: is how far across the picture its subject stands, 0 to 100, and optionally how far down, got "${tag.focus}"`];
       tag.focus = f ? +f[1] / 100 : undefined;
+      if (f && f[2] !== undefined) tag.focusY = +f[2] / 100;
     }
-  }
+    // `snap: phrase` punches in on the word that says it: the same footage, closer, from that frame. A cut, never a
+    // glide (the kit: nothing eases). `snap: a ; b` punches in twice; `zoom:` is how much closer each time (1.3).
+    if (tag.snap !== undefined) {
+      tag.snap = tag.snap.split(';').map((x) => x.trim()).filter(Boolean);
+      const z = tag.zoom === undefined ? 1.3 : +tag.zoom;
+      const bad = [];
+      if (!tag.snap.length || tag.snap.length > 2) bad.push(`${tag.id}: snap: names one phrase, or two as "first ; second"`);
+      if (!(z >= 1.1 && z <= 2)) bad.push(`${tag.id}: zoom: is how much closer a snap cuts, 1.1 to 2, got "${tag.zoom}"`);
+      if (tag.kind === 'clip') bad.push(`${tag.id}: snap: lands on a narrated word, and the narration waits while a clip plays; use it on footage or a gag`);
+      tag.errors = [...(tag.errors || []), ...bad];
+      tag.zoom = z;
+    } else if (tag.zoom !== undefined) tag.errors = [...(tag.errors || []), `${tag.id}: zoom: goes with snap:, the phrase to cut closer on`];
+  } else if (opts.snap !== undefined || opts.zoom !== undefined) tag.errors = [...(tag.errors || []), `snap: and zoom: are for footage and gags, not a ${tag.kind}`];
   if (tag.kind === 'quote') { tag.src = args[0]; tag.text = (args[1] || '').replace(/^["“]|["”]$/g, ''); tag.by = tag.by || args[2] || ''; }
   if (tag.kind === 'map') {
     tag.stops = (args[0] || '').split('>').map((s) => { const q = /^(.*?)\s+(-?[\d.]+)\s*,\s*(-?[\d.]+)$/.exec(s.trim()); return q ? { name: q[1], lat: +q[2], lon: +q[3] } : null; });
@@ -492,7 +506,7 @@ const STOP = new Set('with from that this have been were will your what when whi
  * word of four letters or more that carries meaning. The source's words and the narration's rarely match whole,
  * so one shared word is the cue.
  */
-function spokenWord(words, phrase, t0, t1) {
+export function spokenWord(words, phrase, t0, t1) {
   const want = phrase.split(/[\s\u2013\u2014/-]+/).map((w) => ({ k: wordKey(w), n: numKey(w) })).filter((x) => x.n !== null || (x.k.length >= 4 && !STOP.has(x.k)));
   if (!want.length) return null;
   for (const w of words) {
@@ -1939,13 +1953,28 @@ export async function renderSegment(C, R, s, i) {
     // A portrait picture in a wide frame is pillarboxed on Void, not cropped to a sliver of its middle (a phone
     // video filled 29 percent of itself, found 2026-10-03). A wide picture in the Short is cropped, as before.
     const tall = f.h > f.w && W > H;
+    // A snap: the frames at which the picture cuts closer, each on the word that says its phrase, a quarter second
+    // clear of the shot's ends and of each other (nearer is a flash, not a cut). The shot then plays as one stretch
+    // of its file, in time, cut at those frames, never spread into pieces from later moments.
+    const f0 = Math.round(s.t * FPS);
+    const snaps = [];
+    for (const text of (tall ? [] : s.tag.snap || [])) {
+      const w = spokenWord(R.words, text, s.t, s.end), k = w ? Math.round(w.s * FPS) - f0 : null;
+      if (k === null) console.warn(`episode: ${s.tag.id}: snap "${text}" is not spoken while the shot is on screen, so it does not cut closer`);
+      else if (k < 6 || k > frames - 6 || snaps.some((x) => k - x < 6)) console.warn(`episode: ${s.tag.id}: snap "${text}" lands ${(k / FPS).toFixed(2)} s into a ${d.toFixed(2)} s shot, under a quarter second from a cut, so it does not cut closer`);
+      else snaps.push(k);
+    }
+    if (tall && s.tag.snap) warnOnce(`episode: ${s.tag.id} is a tall picture in the wide film, set whole on Void; it is not punched in`);
+    s.snapAt = snaps.map((k) => k / FPS);
+    const marks = [0, ...snaps, frames];
+    const m = snaps.length ? marks.length - 1 : n; // pieces: the spread of a long shot, or the stretches between snaps
     const pieces = [];
-    for (let k = 0; k < n; k++) {
-      const dk = (Math.round(((k + 1) * frames) / n) - Math.round((k * frames) / n)) / FPS;
+    for (let k = 0; k < m; k++) {
+      const dk = snaps.length ? (marks[k + 1] - marks[k]) / FPS : (Math.round(((k + 1) * frames) / n) - Math.round((k * frames) / n)) / FPS;
       // A frame short of the end: a last piece cut to end on the file's last frame never decodes that frame, and
       // -stream_loop fills it with a frame from elsewhere in the file, one frame of flash (found 2026-12-21).
       const spread = Math.max(0, len - f.inPoint - dk - 1 / FPS);
-      const from = f.inPoint + (n > 1 ? (spread * k) / (n - 1) : 0);
+      const from = snaps.length ? f.inPoint + marks[k] / FPS : f.inPoint + (n > 1 ? (spread * k) / (n - 1) : 0);
       // A wide picture in the Short is 3.5 frames wide, so a sweep edge to edge has its subject on screen for a third of
       // the shot: the SpaceX Short opened on a launch tower and found the rocket four seconds in (2026-12-23). `focus:`
       // holds the frame on the subject and moves it a tenth of its width; the film's own 10 percent margin needs none.
@@ -1955,14 +1984,18 @@ export async function renderSegment(C, R, s, i) {
       // A still is decoded and scaled once and that frame repeated: `-loop 1` did both again for every frame, a minute
       // and more for three seconds of a 24-megapixel photograph (2026-12-23; the frames are identical).
       const held = f.still ? 'loop=loop=-1:size=1:start=0,' : '';
-      const fit = tall ? `scale=-2:${H},${held}pad=${W}:${H}:(ow-iw)/2:0:color=${VOID}` : `scale=${Math.round(W * 1.1)}:${Math.round(H * 1.1)}:force_original_aspect_ratio=increase,${held}crop=${W}:${H}:x='${pan}':y='(in_h-out_h)/2'`;
-      const piece = n === 1 ? out : out.replace(/\.mp4$/, `-${k}.mp4`);
+      // After a snap the picture is held closer, on its focus, and does not drift: the cut is the move.
+      const z = snaps.length && k ? s.tag.zoom ** k : 1, even = (x) => 2 * Math.round(x / 2);
+      const fit = tall ? `scale=-2:${H},${held}pad=${W}:${H}:(ow-iw)/2:0:color=${VOID}`
+        : z > 1 ? `scale=${even(W * 1.1 * z)}:${even(H * 1.1 * z)}:force_original_aspect_ratio=increase,${held}crop=${W}:${H}:x='clip(in_w*${s.tag.focus ?? 0.5}-out_w/2,0,in_w-out_w)':y='clip(in_h*${s.tag.focusY ?? 0.5}-out_h/2,0,in_h-out_h)'`
+        : `scale=${Math.round(W * 1.1)}:${Math.round(H * 1.1)}:force_original_aspect_ratio=increase,${held}crop=${W}:${H}:x='${pan}':y='(in_h-out_h)/2'`;
+      const piece = m === 1 ? out : out.replace(/\.mp4$/, `-${k}.mp4`);
       ff([...(f.still ? ['-framerate', String(FPS)] : ['-ss', String(from), '-stream_loop', '-1']), '-i', f.file, '-t', String(dk), '-vf',
         `${fit},${look},fps=${FPS},format=yuv420p`,
         '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '16', '-pix_fmt', 'yuv420p', '-r', String(FPS), '-an', piece], s.tag.id);
-      if (n > 1) pieces.push(piece);
+      if (m > 1) pieces.push(piece);
     }
-    if (n > 1) { process.stdout.write(`  ${String(i).padStart(3)} ${s.t.toFixed(2).padStart(7)} ${d.toFixed(2).padStart(6)}s ${s.tag.kind} ${s.tag.id} (${n} cuts)\n`); return pieces; }
+    if (m > 1) { process.stdout.write(`  ${String(i).padStart(3)} ${s.t.toFixed(2).padStart(7)} ${d.toFixed(2).padStart(6)}s ${s.tag.kind} ${s.tag.id} (${snaps.length ? `cut closer at ${s.snapAt.map((x) => x.toFixed(2)).join(' and ')} s, ${s.tag.zoom}x each` : `${n} cuts`})\n`); return pieces; }
   } else {
     if (OWNER.includes(s.tag.kind)) R.missing.add(s.tag.id);
     if (s.tag.kind === 'chart') {

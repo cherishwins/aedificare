@@ -79,7 +79,7 @@ import { CHART_TYPES, findPoint, hasPoint, findSaid, rowPhrase } from './lib/cha
 import { pageFacts, facts, numbersIn, missingNumbers } from './lib/facts.mjs';
 // The shots themselves (the tag, the computed cards, the footage cut, one shot to one segment) live in
 // tools/lib/shots.mjs, so the edition films' cut lists build them the same way.
-import { FPS, CUTS, OWNER, ACID_KINDS, GRADE, shotContext, fit, parseTag, page, footageFile, pastOutPoint, hasAudio, overEnd, popEnd, pageSource, pageView, namesAuthor, ff, warnOnce, renderSegment, renderOverlay, renderPop, chartHtml } from './lib/shots.mjs';
+import { FPS, CUTS, OWNER, ACID_KINDS, GRADE, shotContext, fit, parseTag, page, footageFile, pastOutPoint, hasAudio, overEnd, popEnd, spokenWord, pageSource, pageView, namesAuthor, ff, warnOnce, renderSegment, renderOverlay, renderPop, chartHtml } from './lib/shots.mjs';
 // A page tag's capture is found by the name tools/capture.mjs gave it, from the tag it parsed.
 import { parsePage, shotName } from './capture.mjs';
 // What the cited documents say, for `check --online`.
@@ -256,7 +256,12 @@ async function check(S, { quiet = false } = {}) {
         issues.push(...e.tag.errors);
         if (b.events.some((o) => o !== e && o.anchor === e.anchor && o.tag.kind === 'pop' && b.events.indexOf(o) > b.events.indexOf(e))) issues.push(`two pops on one word; they would land on each other: "${e.tag.text}"`);
       }
-      if ((OWNER.includes(e.tag.kind) || e.tag.ground !== undefined) && e.tag.errors) issues.push(...e.tag.errors.filter((x) => !issues.includes(x)));
+      if (e.tag.kind !== 'chart' && e.tag.errors) issues.push(...e.tag.errors.filter((x) => !issues.includes(x)));
+      // A snap cuts closer on the word that says its phrase; one nobody says while the shot is up is a cut that never comes.
+      if (Array.isArray(e.tag.snap)) {
+        const said = onScreen(bi, e).map((w, k) => ({ w, s: k, e: k + 1 }));
+        for (const text of e.tag.snap) if (!spokenWord(said, text, 0, Infinity)) warnings.push(`${e.tag.id}: snap "${text}" is not spoken while the shot is on screen (its tag to the next cut), so it will not cut closer`);
+      }
       if (e.tag.kind === 'page') checkPage(S, e, issues, warnings, used);
       if (['fig', 'over', 'pop'].includes(e.tag.kind) && /\d/.test(e.tag.value ?? e.tag.text) && !cites.length) issues.push(`figure "${e.tag.value ?? e.tag.text}" sits in a paragraph with no citation`);
     }
@@ -820,7 +825,7 @@ async function render() {
   ff([...ins, '-filter_complex', parts.join(';'), '-map', '[v]', '-ar', '48000', voice], 'voice');
 
   // The sounds on the cuts (tools/sfx.py), where the script says `sfx: on`: a whoosh into a title or a gag, a thud under
-  // a figure or a statement card (a slam under the one on Flash), a tick on a quote, a page, a chart or a map, a blip
+  // a figure or a statement card (a slam under the one on Flash), a tick on a quote, a page, a chart, a map or a snap, a blip
   // where a chart's point lands on its word, a pop on a pop. Footage cuts get none: nineteen a minute would be noise.
   // Two within a fifth of a second are one moment, and the heavier sound has it.
   let sfxFile = null;
@@ -828,11 +833,12 @@ async function render() {
     const fx = [];
     for (const s of T.shots.filter(wanted)) {
       const k = s.tag.kind;
-      if (s.t < 0.5) continue; // the film's first frame lands on nothing
-      if (k === 'title' || k === 'gag') fx.push({ t: s.t, kind: 'whoosh' });
+      if (s.t < 0.5) { /* the film's first frame lands on nothing */ }
+      else if (k === 'title' || k === 'gag') fx.push({ t: s.t, kind: 'whoosh' });
       else if (k === 'card' || k === 'fig') fx.push({ t: s.t, kind: s.tag.ground === 'flash' ? 'slam' : 'thud' });
       else if (['quote', 'page', 'chart', 'map'].includes(k)) fx.push({ t: s.t, kind: 'tick' });
       if (k === 'chart' && s.landMs != null) fx.push({ t: s.t + s.landMs / 1000, kind: 'blip' });
+      for (const x of s.snapAt || []) fx.push({ t: s.t + x, kind: 'tick' });
     }
     for (const o of T.pops.filter(wanted)) fx.push({ t: o.t, kind: 'pop' });
     const weight = ['tick', 'blip', 'pop', 'whoosh', 'thud', 'slam'];

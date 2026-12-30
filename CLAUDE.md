@@ -701,7 +701,12 @@ for a shortlist for bios and cards, which is a separate deliverable.
   point and its pops, never on a footage cut, and mix them under the
   voice; `--test`, in `verify.yml`, holds what can be measured without an
   ear, and the owner's ear holds the rest, so nothing carries them by
-  default), `lib/film.mjs` (what the two film
+  default; and, the same day, **a snap**: `| snap: phrase` on a footage or
+  gag tag cuts the same footage 1.3 times closer on the frame the voice
+  says the phrase, held on `focus: across down`, once or twice, a cut and
+  never a glide because nothing eases; built inside the footage shot in
+  `tools/lib/shots.mjs`, so the timeline and every other kind are as they
+  were, and looked at on frame strips in both frames), `lib/film.mjs` (what the two film
   generators share: palette, ffmpeg search, surface CSS, the Chromium
   context, the encoder, and, since 26 Oct 2026, the record: its spoken
   line, its shot on Flash and the seed line, written once so an episode
@@ -4022,7 +4027,10 @@ the four new probes (Acid, fonts, roses, reduced-motion stills).
   brings a licence into the file and the house rule since the bed is that
   nothing is sampled; a sheet of the six and a mix under the voice went to
   the owner, and `sfx: on` is off by default until the owner has heard
-  them. Why
+  them. **The snap zoom is a cut inside the shot**, on a spoken word,
+  not a new kind of shot and not a scale that moves: the kit's motion
+  rule (120 or 900 ms, nothing eases) leaves a punch-in exactly one honest
+  form. Why
   not ask the model to read faster in the text: a style note is part of
   what is spoken and paid for, changes every cached block, and the house
   rule is one voice, never restyled between films.

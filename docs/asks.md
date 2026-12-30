@@ -59,8 +59,10 @@ F4. **A yes on what the builder makes itself, no account needed**
    as spoken, 120 words a minute; B pauses capped, 145; C capped and 10
    percent faster, 159; D tighter and 15 percent, 173). **The owner picks
    one by ear; until then no script carries a `pace:` line.** (d) company
-   logos (Simple Icons, CC0) and a code shot; (e) a snap zoom, which the
-   kit's "nothing eases" allows only if it is a cut and not a glide.
+   logos (Simple Icons, CC0) and a code shot: not built yet; (e) a snap
+   zoom: **built the same day** as `| snap: phrase` on a footage or gag
+   tag, a cut closer on the word that says it, once or twice, never a
+   glide (`source/episodes/FORMAT.md`). (a) is not built yet.
 F5. **Optional: a gag library.** Fireship's memes are copyrighted clips
    used for a second or two. The builder does not download films or rip
    YouTube, so either the owner drops twenty or thirty favourites once on a
