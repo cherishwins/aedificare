@@ -169,6 +169,12 @@ async function check(S, { quiet = false } = {}) {
   const issues = [...S.issues];
   const warnings = []; // printed after the issues; they do not fail the check
   for (const k of ['title', 'date']) if (!S.meta[k]) issues.push(`front matter needs ${k}:`);
+  // pace: the pause a sentence keeps and the tempo. 1.2 is the fastest ElevenLabs itself offers; past it speech reads as sped up.
+  if (S.meta.pace !== undefined) {
+    const m = /^(\d*\.?\d+)\s+(\d*\.?\d+)$/.exec(S.meta.pace);
+    if (!m) issues.push(`pace: "${S.meta.pace}" is not two numbers, the pause a sentence keeps in seconds and the tempo, as in "pace: 0.3 1.1"`);
+    else if (+m[1] < 0.1 || +m[1] > 1 || +m[2] < 1 || +m[2] > 1.2) issues.push(`pace: ${S.meta.pace}: the pause is 0.1 to 1 s and the tempo 1 to 1.2`);
+  }
   // What the videos API refuses at the end of a two-hour render, caught here: a title over 100 characters, and < or >
   // anywhere in a title or the description (developers.google.com/youtube/v3/docs/videos).
   for (const k of ['title', 'title2', 'title3']) if (S.meta[k]) {
@@ -535,6 +541,22 @@ function narrate() {
   fs.writeFileSync(path.join(DIR, 'script.json'), spoken());
   const r = spawnSync('uv', ['run', '-q', 'tools/narrate.py', DIR], { stdio: 'inherit', env: { ...process.env, NARRATOR: NARRATE_AS } });
   if (r.status !== 0) { console.error('episode: narration failed'); process.exit(r.status === 75 ? 75 : 1); }
+  pace();
+}
+
+/**
+ * `pace: 0.3 1.1` in the front matter: the pause a sentence keeps, in seconds, and the tempo (tools/pace.py). It is
+ * made after the voice has spoken and is no part of script.json, so changing it never speaks a word again: the voice
+ * as spoken is kept beside the paced one and paced afresh from there. The channel's voice reads at about 120 words a
+ * minute as spoken, a quarter of it silence, and ElevenLabs' guide says Eleven v4 does not apply its speed setting.
+ */
+const VOICE_PACE = (() => { const m = /^(\d*\.?\d+)\s+(\d*\.?\d+)$/.exec(S.meta.pace || ''); return m ? { gap: +m[1], tempo: +m[2] } : null; })();
+function pace() {
+  const has = JSON.parse(fs.readFileSync(path.join(DIR, 'narration.json'), 'utf8')).pace || null;
+  if (has ? VOICE_PACE && has.gap === VOICE_PACE.gap && has.tempo === VOICE_PACE.tempo : !VOICE_PACE) return;
+  const want = VOICE_PACE || { gap: 0, tempo: 1 }; // no pace asked for: the voice as spoken, put back
+  const r = spawnSync('uv', ['run', '-q', 'tools/pace.py', DIR, '--gap', String(want.gap), '--tempo', String(want.tempo)], { stdio: 'inherit' });
+  if (r.status !== 0) { console.error('episode: pacing the narration failed'); process.exit(1); }
 }
 
 /* ---- render ------------------------------------------------------------------ */
@@ -679,7 +701,7 @@ async function render() {
   if (issues.length) { await check(S); console.error('episode: fix the check before rendering'); process.exit(1); }
   // The Short is cut from the film's narration; speaking it again here could only change the voice or spend the quota.
   if (stale() && SHORT) { console.error('episode: the narration is stale or missing for this narrator; render the film first, then the Short'); process.exit(1); }
-  if (stale()) narrate();
+  if (stale()) narrate(); else pace();
   const FFx = findFfmpeg();
   if (FFx.codec !== 'libx264') { console.error('episode: needs an ffmpeg with libx264'); process.exit(1); }
   const T = timeline();

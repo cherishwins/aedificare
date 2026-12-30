@@ -64,6 +64,13 @@ jobs:
       - name: Narrator forms
         run: python3 -I tools/test-narrate.py
 
+      # The pace cuts sound out of a narration and moves every word's time with it (tools/pace.py). On a voice of tone
+      # bursts, one a word: every word still whole and on its new time, every pause at its allowance, nothing above the
+      # silence line cut, and the voice as spoken put back byte for byte (tools/test-pace.py).
+      - uses: astral-sh/setup-uv@v6
+      - name: Pace
+        run: uv run -q tools/test-pace.py
+
       # The forms a script speaks against the forms a filing prints, and the near misses (tools/test-sources.mjs): what an
       # episode's `check --online` calls the same number.
       - name: Source readings

@@ -46,7 +46,8 @@ slug: markup-radio                # the work directory and the release names
 date: 2026-09-27                  # the day it is issued; also seeds the computed music
 read: 2026-09-26                  # the day its sources were last opened; see Sources
 ours: 499 (131,965.6 less 131,466.2) | 10.1 (16.4 less 6.3)   # our own arithmetic, and how it was made
-speed: 1.05                       # am_michael's pace
+speed: 1.05                       # the old Kokoro voice's pace; the channel's voice does not read it
+pace: 0.3 1.1                     # optional: the pause a sentence keeps, in seconds, and the tempo; see The pace
 hook: optional first line of the description (defaults to the first paragraph)
 thumb: $18,214 / FOR ONE RADIO    # the thumbnail's two lines, split on /
 thumbframe: airmen-helmet-at-2.5  # which footage file, and how far in, the thumbnail is cut from
@@ -58,6 +59,21 @@ thumbframe2: …                     # the first one's); sheet.txt lists every v
 edition: the-countersign           # optional: a film written FROM that edition; see below
 ---
 ```
+
+## The pace
+
+The channel's voice reads at about 120 words a minute as it comes, and a quarter of that is silence: the pauses the
+model leaves at commas and full stops, and the gaps between paragraphs. ElevenLabs' guide says Eleven v4 does not
+apply its speed setting (it does not name v4 Turbo, which the voice runs on, and a trial costs credits), so the pace
+is made after the voice has spoken, at no credit, where it works whatever the model does (`tools/pace.py`).
+`pace: 0.3 1.1` caps the pause after a sentence at 0.3 s (a paragraph's end keeps half as much again, a comma six
+tenths, a pause inside a phrase half) and raises the tempo by a tenth with the pitch kept. Only the middle of a
+silence is ever cut, at least 38 dB under the voice's own level, and each run prints how loud the loudest 20 ms it
+cut was. Every word's time moves with the sound, so cuts, charts and pops still land on their words. The voice as
+spoken is kept beside the paced one (`narration-raw.*`), so changing `pace:` paces afresh from the voice and speaks
+nothing again; taking the line out puts the voice back as spoken. The pause is 0.1 to 1 s and the tempo 1 to 1.2,
+the fastest ElevenLabs itself offers; `check` fails anything else. Measured on The Countersign's narration (30 Dec
+2026): 116 words a minute as spoken, 137 at `0.3 1`, 151 at `0.3 1.1`, 163 at `0.2 1.15`.
 
 ## An edition film
 

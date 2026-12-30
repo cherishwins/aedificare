@@ -681,7 +681,19 @@ for a shortlist for bios and cards, which is a separate deliverable.
   quota; the owner asked on 2026-10-17 whether ElevenLabs, #1 on the
   arena, is worth paying for, and the free plan's credits cover the test
   but carry no commercial rights), `bed.py` (the
-  computed music bed, through `uv`), `lib/film.mjs` (what the two film
+  computed music bed, through `uv`), `pace.py` (the pace, 30 Dec 2026,
+  through `uv`: the channel's voice reads at about 120 words a minute as it
+  comes, a quarter of it silence, and ElevenLabs' guide, read that day, says
+  Eleven v4 does not apply its speed setting (v4 Turbo, the voice's model,
+  is not named, and a trial costs credits), so an
+  episode's `pace: 0.3 1.1` caps each pause by what the script puts there
+  and raises the tempo with the pitch kept, after the voice has spoken and
+  at no credit; only the middle of a stretch at least 38 dB under the
+  voice's own level is cut, every word's time moves with the sound, the
+  voice as spoken is kept beside the paced one so a change of pace speaks
+  nothing again, and taking the line out puts it back byte for byte;
+  `source/episodes/FORMAT.md`, "The pace"; `tools/test-pace.py` holds it in
+  `verify.yml` on a voice of tone bursts, one pitch a word), `lib/film.mjs` (what the two film
   generators share: palette, ffmpeg search, surface CSS, the Chromium
   context, the encoder, and, since 26 Oct 2026, the record: its spoken
   line, its shot on Flash and the seed line, written once so an episode
@@ -1674,6 +1686,7 @@ for a shortlist for bios and cards, which is a separate deliverable.
   audit through `tools/check-audit.cjs`, actionlint over every workflow
   (pinned by checksum; the film workflows run unattended and no longer
   prove themselves on a push), `tools/film-meta.mjs --test`,
+  `tools/test-pace.py` (the pace, above),
   `tools/test-narrate.py` (the narrator's number normaliser on every money
   and unit form the pages print, added 2026-10-26 when "$1 billion" was
   found to have reached three released films as "1 dollars billion": The
@@ -3972,6 +3985,32 @@ the four new probes (Acid, fonts, roses, reduced-motion stills).
   the film now ends on what happened to that number. **A source that dies takes its claims with it**: the Bloomberg
   story behind the order book and the yield answers 404, so the orders are
   out and the yield is worked out from the filing.
+
+- **2026-12-30 · The episodes are to be like Fireship's, built in house,
+  and the pace is made after the voice.** The owner: "We need to make this
+  channel 100x better and I want it to be like fireship what tools do you
+  need to make those kind of episodes". The answer was that it is mostly
+  not tools: a voice budget that does not run dry, speed to the news, and
+  a yes on five things the builder makes itself (`docs/asks.md`, F1 to
+  F6). Asked "Will you top up the voice credits and say yes to the five
+  things I build myself?", the owner answered **"Yes to both"**: screen
+  recordings of the real page, sound effects on cuts made once and reused,
+  the voice faster, logos and a code shot, and a snap zoom that is a cut.
+  Still the owner's: retention data, a Pexels key (a new class of source
+  beside override 8's public domain), a gag library or the silent-film
+  gags as the signature, and a one-word publish. **The voice faster was
+  planned as ElevenLabs' speed 1.2 and built otherwise.** ElevenLabs' own
+  guide says Eleven v4 does not apply `voice_settings.speed` (it does not
+  name v4 Turbo, the voice's model; a trial costs credits), and measured
+  on The Countersign's narration 124 of 486 seconds lie in pauses quieter
+  than -45 dBFS, so capping pauses alone moves 116 words a minute to 137 where
+  the setting, had it worked, would have given 139; `tools/pace.py` does
+  both, free, on a narration already spoken (File map). It cuts sound, so
+  the bar is the owner's ear: four samples of one passage went to the
+  owner, and no script carries a `pace:` line until one is picked. Why
+  not ask the model to read faster in the text: a style note is part of
+  what is spoken and paid for, changes every cached block, and the house
+  rule is one voice, never restyled between films.
 
 ## Open
 
