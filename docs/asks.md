@@ -43,8 +43,12 @@ F4. **A yes on what the builder makes itself, no account needed**
    (approved 30 Dec 2026):
    (a) screen recordings of the real page (a filing scrolled, a repository,
    a price page), made with the Chromium already here, where a film now
-   shows a still; (b) a dozen sound effects on cuts, made once and reused
-   (the October plan held these for the owner); (c) the voice faster:
+   shows a still; (b) sound effects on cuts, made once and reused:
+   **built the same day as `sfx: on`, and it needs the owner's ear**. Six
+   sounds, computed like the bed, the same in every film (`tools/sfx.py`);
+   a sheet of the six and 48 seconds of voice, bed and sounds went to the
+   owner in chat. Until the owner says they sound right, no script turns
+   them on. (c) the voice faster:
    **built the same day as `pace:`, and it needs the owner's ear**. The
    plan was ElevenLabs' speed 1.2, but its own guide says Eleven v4 does
    not apply that setting (v4 Turbo, the voice's model, is not named; a

@@ -48,6 +48,7 @@ read: 2026-09-26                  # the day its sources were last opened; see So
 ours: 499 (131,965.6 less 131,466.2) | 10.1 (16.4 less 6.3)   # our own arithmetic, and how it was made
 speed: 1.05                       # the old Kokoro voice's pace; the channel's voice does not read it
 pace: 0.3 1.1                     # optional: the pause a sentence keeps, in seconds, and the tempo; see The pace
+sfx: on                           # optional: the channel's six sounds on the cuts; see The sounds
 hook: optional first line of the description (defaults to the first paragraph)
 thumb: $18,214 / FOR ONE RADIO    # the thumbnail's two lines, split on /
 thumbframe: airmen-helmet-at-2.5  # which footage file, and how far in, the thumbnail is cut from
@@ -74,6 +75,17 @@ spoken is kept beside the paced one (`narration-raw.*`), so changing `pace:` pac
 nothing again; taking the line out puts the voice back as spoken. The pause is 0.1 to 1 s and the tempo 1 to 1.2,
 the fastest ElevenLabs itself offers; `check` fails anything else. Measured on The Countersign's narration (30 Dec
 2026): 116 words a minute as spoken, 137 at `0.3 1`, 151 at `0.3 1.1`, 163 at `0.2 1.15`.
+
+## The sounds
+
+`sfx: on` puts the channel's own six sounds on a film's cuts (`tools/sfx.py`). They are computed, as the bed is, from
+a fixed seed, so they are the same in every film and carry no licence: a **whoosh** rising into a title or a gag, a
+**thud** under a figure or a statement card, a **slam** under the one card set on Flash, a **tick** on a quote, a
+page, a chart or a map, a **blip** where a chart's point lands on the word that says it, a **pop** on a pop. Footage
+cuts get none. Two within a fifth of a second are one moment and the heavier sound has it. Each is under half a
+second, nothing above about 5 kHz, peaking between -19 and -11 dBFS under a voice levelled to -16 LUFS; the low hits
+carry a third of their energy above 150 Hz so a phone still plays them. They are off unless the script says so, and
+a re-cut of an edition film never has them: its sound is the clean render's, copied.
 
 ## An edition film
 

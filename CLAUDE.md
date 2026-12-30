@@ -693,7 +693,15 @@ for a shortlist for bios and cards, which is a separate deliverable.
   voice as spoken is kept beside the paced one so a change of pace speaks
   nothing again, and taking the line out puts it back byte for byte;
   `source/episodes/FORMAT.md`, "The pace"; `tools/test-pace.py` holds it in
-  `verify.yml` on a voice of tone bursts, one pitch a word), `lib/film.mjs` (what the two film
+  `verify.yml` on a voice of tone bursts, one pitch a word), `sfx.py` (the
+  sounds on the cuts, 30 Dec 2026, through `uv`: six of them, computed as
+  the bed is and from one fixed seed, so the same in every film and under
+  no licence: tick, thud, slam, whoosh, pop, blip; an episode's `sfx: on`
+  has `tools/episode.mjs` land them on its typed cuts, a chart's spoken
+  point and its pops, never on a footage cut, and mix them under the
+  voice; `--test`, in `verify.yml`, holds what can be measured without an
+  ear, and the owner's ear holds the rest, so nothing carries them by
+  default), `lib/film.mjs` (what the two film
   generators share: palette, ffmpeg search, surface CSS, the Chromium
   context, the encoder, and, since 26 Oct 2026, the record: its spoken
   line, its shot on Flash and the seed line, written once so an episode
@@ -1686,7 +1694,8 @@ for a shortlist for bios and cards, which is a separate deliverable.
   audit through `tools/check-audit.cjs`, actionlint over every workflow
   (pinned by checksum; the film workflows run unattended and no longer
   prove themselves on a push), `tools/film-meta.mjs --test`,
-  `tools/test-pace.py` (the pace, above),
+  `tools/test-pace.py` (the pace, above), `tools/sfx.py --test` (the
+  sounds, above),
   `tools/test-narrate.py` (the narrator's number normaliser on every money
   and unit form the pages print, added 2026-10-26 when "$1 billion" was
   found to have reached three released films as "1 dollars billion": The
@@ -4007,7 +4016,13 @@ the four new probes (Acid, fonts, roses, reduced-motion stills).
   the setting, had it worked, would have given 139; `tools/pace.py` does
   both, free, on a narration already spoken (File map). It cuts sound, so
   the bar is the owner's ear: four samples of one passage went to the
-  owner, and no script carries a `pace:` line until one is picked. Why
+  owner, and no script carries a `pace:` line until one is picked. **The
+  sounds are computed, not bought or generated**: six, from one seed, as
+  the bed is (`tools/sfx.py`), because a sampled or generated effect
+  brings a licence into the file and the house rule since the bed is that
+  nothing is sampled; a sheet of the six and a mix under the voice went to
+  the owner, and `sfx: on` is off by default until the owner has heard
+  them. Why
   not ask the model to read faster in the text: a style note is part of
   what is spoken and paid for, changes every cached block, and the house
   rule is one voice, never restyled between films.

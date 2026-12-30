@@ -169,6 +169,7 @@ async function check(S, { quiet = false } = {}) {
   const issues = [...S.issues];
   const warnings = []; // printed after the issues; they do not fail the check
   for (const k of ['title', 'date']) if (!S.meta[k]) issues.push(`front matter needs ${k}:`);
+  if (S.meta.sfx !== undefined && !['on', 'off'].includes(S.meta.sfx)) issues.push(`sfx: "${S.meta.sfx}" is neither on nor off`);
   // pace: the pause a sentence keeps and the tempo. 1.2 is the fastest ElevenLabs itself offers; past it speech reads as sped up.
   if (S.meta.pace !== undefined) {
     const m = /^(\d*\.?\d+)\s+(\d*\.?\d+)$/.exec(S.meta.pace);
@@ -818,6 +819,31 @@ async function render() {
   const voice = path.join(work, 'voice.wav');
   ff([...ins, '-filter_complex', parts.join(';'), '-map', '[v]', '-ar', '48000', voice], 'voice');
 
+  // The sounds on the cuts (tools/sfx.py), where the script says `sfx: on`: a whoosh into a title or a gag, a thud under
+  // a figure or a statement card (a slam under the one on Flash), a tick on a quote, a page, a chart or a map, a blip
+  // where a chart's point lands on its word, a pop on a pop. Footage cuts get none: nineteen a minute would be noise.
+  // Two within a fifth of a second are one moment, and the heavier sound has it.
+  let sfxFile = null;
+  if (S.meta.sfx === 'on') {
+    const fx = [];
+    for (const s of T.shots.filter(wanted)) {
+      const k = s.tag.kind;
+      if (s.t < 0.5) continue; // the film's first frame lands on nothing
+      if (k === 'title' || k === 'gag') fx.push({ t: s.t, kind: 'whoosh' });
+      else if (k === 'card' || k === 'fig') fx.push({ t: s.t, kind: s.tag.ground === 'flash' ? 'slam' : 'thud' });
+      else if (['quote', 'page', 'chart', 'map'].includes(k)) fx.push({ t: s.t, kind: 'tick' });
+      if (k === 'chart' && s.landMs != null) fx.push({ t: s.t + s.landMs / 1000, kind: 'blip' });
+    }
+    for (const o of T.pops.filter(wanted)) fx.push({ t: o.t, kind: 'pop' });
+    const weight = ['tick', 'blip', 'pop', 'whoosh', 'thud', 'slam'];
+    fx.sort((a, b) => a.t - b.t);
+    const events = fx.filter((e, i) => !fx.some((o, j) => j !== i && Math.abs(o.t - e.t) < 0.2 && (weight.indexOf(o.kind) > weight.indexOf(e.kind) || (weight.indexOf(o.kind) === weight.indexOf(e.kind) && j < i))));
+    const sd = path.join(work, 'sfx'); fs.mkdirSync(sd);
+    fs.writeFileSync(path.join(sd, 'sfx.json'), JSON.stringify({ duration: T.end, events }));
+    if (spawnSync('uv', ['run', '-q', 'tools/sfx.py', sd], { stdio: 'inherit' }).status === 0) sfxFile = path.join(sd, 'sfx.wav');
+    else console.warn('episode: the sounds could not be made (tools/sfx.py), so this render has none');
+  }
+
   let bedFile = null;
   if (music === 'bed') {
     const bd = path.join(work, 'bed'); fs.mkdirSync(bd);
@@ -830,13 +856,15 @@ async function render() {
   const film = SHORT ? path.join(work, 'full-tall.mp4') : path.join(DIR, `${SLUG}.mp4`);
   const fin = ['-i', body, '-i', voice];
   if (bedFile) fin.push('-i', bedFile);
+  if (sfxFile) fin.push('-i', sfxFile);
+  const firstStill = 2 + (bedFile ? 1 : 0) + (sfxFile ? 1 : 0); // the inputs before it are the picture and the sound
   const ov = [];
   let last = '0:v';
   // Each overlay's still is read once and its one frame held (overlay's eof_action is repeat), shown between its times.
   // Looped, it was decoded again for every frame of the film: about 8 s of a minute's encode apiece (measured 26 Oct 2026).
   overs.forEach((o, j) => {
     fin.push('-i', o.png);
-    const idx = 2 + (bedFile ? 1 : 0) + j;
+    const idx = firstStill + j;
     ov.push(`[${last}][${idx}:v]overlay=0:0:enable='between(t,${o.t.toFixed(3)},${o.end.toFixed(3)})'[o${j}]`);
     last = `o${j}`;
   });
@@ -854,11 +882,15 @@ async function render() {
     put(clear, Math.max(1, total - at));
     fs.writeFileSync(path.join(work, 'pops.ffconcat'), lines.join('\n') + '\n');
     fin.push('-f', 'concat', '-safe', '0', '-i', path.join(work, 'pops.ffconcat'));
-    ov.push(`[${last}][${2 + (bedFile ? 1 : 0) + overs.length}:v]overlay=0:0:eof_action=repeat:format=auto[pl]`);
+    ov.push(`[${last}][${firstStill + overs.length}:v]overlay=0:0:eof_action=repeat:format=auto[pl]`);
     last = 'pl';
   }
   const graph = [...ov];
-  graph.push(bedFile ? `[2:a]aresample=48000,volume=0.35,apad=whole_dur=${T.end}[b];[1:a][b]amix=inputs=2:normalize=0:duration=first[a]` : '[1:a]anull[a]');
+  // The voice, the bed under it at 0.35, and the sounds at the level tools/sfx.py made them (peaks near -12 dBFS).
+  const under = [];
+  if (bedFile) { graph.push(`[2:a]aresample=48000,volume=0.35,apad=whole_dur=${T.end}[b]`); under.push('[b]'); }
+  if (sfxFile) { graph.push(`[${bedFile ? 3 : 2}:a]aresample=48000,apad=whole_dur=${T.end}[x]`); under.push('[x]'); }
+  graph.push(under.length ? `[1:a]${under.join('')}amix=inputs=${under.length + 1}:normalize=0:duration=first[a]` : '[1:a]anull[a]');
   ff([...fin, '-filter_complex', graph.join(';'), '-map', ov.length ? `[${last}]` : '0:v', '-map', '[a]',
     '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-maxrate', '8M', '-bufsize', '16M', '-pix_fmt', 'yuv420p', '-r', String(FPS),
     '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', '-t', String(T.end), film], 'final mix');

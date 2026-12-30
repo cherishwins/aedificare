@@ -1979,6 +1979,7 @@ export async function renderSegment(C, R, s, i) {
     // Two boxes met at the places the earlier flows gave them, so this flow was laid out evenly (chart.mjs, overlap).
     for (const [a, b] of h.overlap || []) console.warn(`episode: flow "${s.tag.title}": ${a} and ${b} would overlap at the places the earlier flows gave them, so it is laid out evenly, not as the flow before it; rename, reorder or split`);
     if (!h.landMs) land = null;
+    s.landMs = land ? land.ms : null; // where in the shot a chart's point lands, for the sound on it (tools/sfx.py)
     if (s.tag.kind === 'quote' || h.card || (C.FULL && ['fig', 'card'].includes(s.tag.kind))) R.lastCard = { f: Math.round(s.end * FPS), ground: h.ground || VOID };
     // What check-brand reads: our own type only. A page shot's capture and a quote's words are someone else's.
     fs.writeFileSync(path.join(brandDir, `${i}.html`), h.brand ?? (s.tag.kind === 'quote' ? h.html.replace(/<div class="t[^"]*">[\s\S]*?<\/div>/, '<div class="t"></div>') : h.html));

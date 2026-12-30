@@ -71,6 +71,11 @@ jobs:
       - name: Pace
         run: uv run -q tools/test-pace.py
 
+      # The six sounds an episode may put on its cuts (tools/sfx.py): each short, at its level, clean at both ends,
+      # nothing harsh, the same on every run, and on its time in a track. Whether they sound right is the owner's ear.
+      - name: Sounds
+        run: uv run -q tools/sfx.py --test
+
       # The forms a script speaks against the forms a filing prints, and the near misses (tools/test-sources.mjs): what an
       # episode's `check --online` calls the same number.
       - name: Source readings
