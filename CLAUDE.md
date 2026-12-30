@@ -4030,7 +4030,15 @@ the four new probes (Acid, fonts, roses, reduced-motion stills).
   them. **The snap zoom is a cut inside the shot**, on a spoken word,
   not a new kind of shot and not a scale that moves: the kit's motion
   rule (120 or 900 ms, nothing eases) leaves a punch-in exactly one honest
-  form. Why
+  form. **The credits and the voice are in different accounts** (read
+  off the PJM render and the two connected accounts the same day): the
+  pipeline's key, `PLUTO`, is on a plan ElevenLabs calls "payg" with
+  10,000 credits and 6 left, not the Starter plan override 6 records, and
+  the 40,000 the owner added are on a Starter account that holds no voice
+  of ours; a designed voice cannot be shared to another account, so
+  `docs/asks.md` 0a gives the two ways out, one of them rebuilding the
+  voice from its recorded seed and proving it against the recordings on
+  the release `voice-samples` before anything moves. Why
   not ask the model to read faster in the text: a style note is part of
   what is spoken and paid for, changes every cached block, and the house
   rule is one voice, never restyled between films.
