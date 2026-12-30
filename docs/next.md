@@ -5,7 +5,7 @@ The handoff, rewritten at the end of every session (standing rule, owner,
 continue... always"). Read it after CLAUDE.md and `docs/asks.md`. Keep it
 to one screen: what is true now, what waits on whom, and the next move.
 
-Last written: 23 Dec 2026.
+Last written: 30 Dec 2026.
 
 ## State
 
@@ -66,6 +66,11 @@ Last written: 23 Dec 2026.
    questions at its end. The first is to watch a silent test render the
    builder files in the week of 28 Dec. The channel check is now weekly,
    on Mondays (the owner, 24 Dec).
+
+0b. **What Fireship-grade episodes need** (`docs/asks.md`, F1 to F6, 30
+   Dec): a voice budget, retention data, a free Pexels key, a yes on five
+   things the builder makes itself, an optional gag library, and a
+   one-word publish.
 
 1. **Voice credits**, about 2,350 for all four films (`docs/asks.md` 0a).
    PJM is news, so sooner is better; without them they wait for the reset,
