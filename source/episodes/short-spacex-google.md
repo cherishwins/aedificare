@@ -9,6 +9,8 @@ ours: 5 (34.5% of 14,575 million, the filing's percentage of the filing's total,
 speed: 1.05
 short: The tenant
 hook: From July to September 2026, SpaceX's AI segment brought in 7.56 billion dollars, more than its rockets and Starlink together. One customer, which the filing does not name, was 34.5% of the company's revenue. The contracts typically run three years, and typically either side can end one on 90 days' notice.
+pace: 0.25 1.12
+sfx: on
 ---
 
 <!-- Native Short. Its two pictures are NASA's and the render fetches them

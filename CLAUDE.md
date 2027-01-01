@@ -4090,6 +4090,37 @@ the four new probes (Acid, fonts, roses, reduced-motion stills).
   field that must say what kind of thing this is; and whether the
   profile's public address joins the Organization's sameAs.
 
+- **2027-01-01 · "Go wild": the owner hands over the films' calls, and the
+  credits are where the voice is.** The owner, the same day, of the ten
+  films on the channel: "Nobody's gonna sit there and listen to that...
+  I want like fireship quality... As it stands now, the video quality
+  sucks. It's a waste." Then, having subscribed the account the pipeline
+  already uses (the key `PLUTO`, the one that holds the channel's voice)
+  to ElevenLabs' Creator plan, 121,006 credits, renewing 31 Jan 2027:
+  "I just upgraded so you can go wild. You can spin this however the fuck
+  you want. You don't need approval from me. Just make it excellent...
+  you could use all of it on one video if it's going to be as good as
+  Fireship... if you can redo all of them as good as Fireship, that'd be
+  even better." So the calls that waited on the owner's ear or eye are
+  the builder's from here, each still recorded with its reason: the pace
+  (`pace: 0.25 1.12`, between the samples C and D of 30 Dec, about 156
+  words a minute on The Countersign's narration where the voice speaks
+  116), the sounds on the cuts (`sfx: on`), the gags, and what a film
+  shows. What the delegation does not cover, because it was about making
+  and not about publishing: nothing is made public on YouTube by a
+  machine; a film is filed on its release for the owner to watch, and
+  going public stays the owner's press. Facts are still not free: the
+  gates in `tools/episode.mjs check` hold whatever the style.
+  The diagnosis the builder gave back, recorded so it is not relearned:
+  the ten public films are readings of essays (8 to 18 minutes at about
+  120 words a minute over a rose field), which is a format nobody
+  finishes; the episode format built since 26 Oct had never been seen
+  with a voice by the owner, because all four finished episodes were
+  stuck at the credits; and the assembly is already one command, so what
+  separates an episode from Fireship is material and writing (the real
+  page on screen, logos, gags, a script with a turn every ten seconds),
+  not a missing tool.
+
 ## Open
 
 1. **Resolved again 1 Nov 2026: the apex serves, `www` 308s to it.** The
