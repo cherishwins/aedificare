@@ -264,6 +264,25 @@ edge to edge, right for a skyline and wrong for a rocket. The film ignores
 it unless the shot snaps. The render names each wide shot in a Short that
 has none.
 
+**A headline is shot from the headline.** A page shot lights the first place
+its words stand on the page, and a news site often repeats its headline in
+a small "Reading" bar or a list of links before the real one. `| in: h1`
+keeps the search inside the page's own headline: `[[page: s2 | in: h1 | hl:
+Marc Andreessen Sends $50K]]`. In an episode's film a page is shown large
+(body type to 56 px, a headline to twice its capture's size), so a headline
+fills the frame; where it still cannot, set it as a `quote` card, as the
+Truth Terminal episode opens.
+
+**Gags the render can fetch.** Early cinema and US government film are in
+the public domain in the United States, and the Internet Archive serves
+both: the robot of Metropolis (1927), Keaton's falling house (1928),
+Chaplin's empty pocket (1917), a newsreel's rocket. List each in
+`<slug>.fetch.json` as `<id>-at-<in>-to-<out>.mp4`, its stretch chosen by
+eye on a contact sheet, and the render fetches the film for its seconds. A
+gag is one to three seconds, never on a real person's name, and its words
+must fit the stretch: `check` names one that does not. The Truth Terminal
+episode's manifest is the model (`countersign-pilot.fetch.json`).
+
 **A snap cuts closer on a word.** `| snap: billion` on a footage or gag tag
 punches in on the frame the voice says "billion": the same footage, in
 time, 1.3 times closer, held on its focus. It is a cut and never a glide,

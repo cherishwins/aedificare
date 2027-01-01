@@ -4121,6 +4121,55 @@ the four new probes (Acid, fonts, roses, reduced-motion stills).
   page on screen, logos, gags, a script with a turn every ten seconds),
   not a missing tool.
 
+- **2027-01-01 · The first films in the channel's voice, and what the Truth
+  Terminal episode settled.** With the credits on the voice's account, three
+  finished episodes were voiced and filed the same morning, `upload=no`:
+  PJM (459 credits), SoftBank (1,667) and CleanSpark (1,278), each with
+  `pace: 0.25 1.12` and `sfx: on`; the pace took the voice from 123, 127
+  and 119 words a minute to 150, 156 and 147. CleanSpark was filed with six
+  slates: the USGS map server answered 504 twice and VOA's address sent a
+  GitHub runner to `voa-video.voanews.eu`, so `tools/fetch-footage.mjs` now
+  asks a 502, 503 or 504 again three times, knows that host, and squares
+  non-square pixels when it crops. Then one episode was built to be watched,
+  `source/episodes/countersign-pilot.md` (version 4), and these are its
+  rules, each learned the hard way that day:
+  - **The real page is the picture.** Twenty-six page shots; in an
+    episode's film a page is shown to 56 px type and to twice its capture's
+    density (`pageFrame` in `tools/lib/shots.mjs`; a re-cut
+    keeps 42), and `| in: h1` shoots a headline from the headline, where
+    Decrypt's "Reading" bar and The Block's link list had been boxed first.
+  - **A logo lands on a name** (`[[logo: bitcoin | Bitcoin]]`): the mark
+    from Simple Icons, one pinned release (CC0), in Flash inside a pop's
+    Void field, never Acid; `check --online` fails a slug the release lacks.
+  - **The gags are fetched.** Early cinema and US government film, chosen
+    on contact sheets, in `source/episodes/countersign-pilot.fetch.json`.
+    Public domain in the United States is not public domain in Canada: Lang
+    and Chaplin died in 1976 and 1977, and Canada's term has been the
+    maker's life and seventy years since 30 Dec 2022, so the credits say
+    "public domain in the US" and there the seconds rest on override 8. The
+    Gold Rush was dropped (a restoration the estate claims); Metropolis is
+    its 2010 restoration, so a Content ID claim is possible, and an upload
+    is private first so a claim is seen before anything is public.
+  - **What a skeptic caught that no gate can.** A name heard is not a name
+    read: "ai16z", spoken after Andreessen's name, is his firm to the ear,
+    and the next two sentences put a dead token and a class action on him,
+    so the film does not say it. A highlight on an allegation must light the
+    word "alleges". A chart's one lit label ("SIM SWAP") undid the hedge the
+    voice kept, so it reads "VIA HIS CARRIER". A card under a publisher's
+    name must be its words. A value carries the day it was priced: $22M+ was
+    Decrypt's valuation two days after the transfer, and the edition prints
+    the same line, with "within four months" two days over: both are the
+    owner's to correct on the page.
+  - **Unopened is said.** CoinDesk answered 429 and The Defiant 403 again,
+    and X is never fetched, so their words rest on the edition's check of 26
+    Oct; none is shown as a page, and CoinDesk's sentence is a card that
+    keeps the edition's ellipsis. The foundation's own page opened and is
+    shown. GOAT on CoinGecko's public data interface that day: about 10.7
+    million dollars; the film keeps the page's reading of 16 Oct, dated.
+  - **A description holds about twenty sources.** Each line costs some 190
+    bytes of YouTube's 5,000, so the four X and Wikipedia lines the edition
+    already carries were left to the edition.
+
 ## Open
 
 1. **Resolved again 1 Nov 2026: the apex serves, `www` 308s to it.** The

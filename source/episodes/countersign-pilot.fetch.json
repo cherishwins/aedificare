@@ -1,0 +1,133 @@
+{
+  "about": "The public-domain shots tools/fetch-footage.mjs fetches for countersign-pilot.md, so nothing waits on a download. Every gag is early cinema or US government film, in the public domain in the United States (Metropolis, the two Chaplins and Angora Love are still in copyright where the term is the maker's life and seventy years, Canada among them: there the few seconds rest on override 8's use by the second, credited). Each in-point, out-point and crop was set by eye from contact sheets of the file itself (1 Jan 2027). A film is fetched whole for its seconds, about 3.7 GB in all. Each is served by the Internet Archive but the rover, which is NASA's.",
+  "items": [
+    {
+      "id": "mars-rover",
+      "file": "mars-rover-at-141.7-to-145.8.mp4",
+      "sources": [
+        {
+          "url": "https://images-assets.nasa.gov/video/JPL-20220405-M2020f-0001-How%20Perseverance%20Drives%20on%20Mars-1080cc/JPL-20220405-M2020f-0001-How%20Perseverance%20Drives%20on%20Mars-1080cc~medium.mp4",
+          "credit": "NASA/JPL-Caltech (2022), public domain"
+        }
+      ]
+    },
+    {
+      "id": "robot",
+      "file": "robot-at-2517.7-to-2520.5.mp4",
+      "sources": [
+        {
+          "url": "https://archive.org/download/metropolis-1927_202511/Metropolis%201927.ia.mp4",
+          "credit": "Metropolis (1927), public domain in the US"
+        }
+      ]
+    },
+    {
+      "id": "llama",
+      "file": "llama-at-567.3-to-569.9.mp4",
+      "crop": "616:462:12:0",
+      "sources": [
+        {
+          "url": "https://archive.org/download/6096_Hoofs_and_Horns_01_00_41_19/6096_Hoofs_and_Horns_01_00_41_19.mp4",
+          "credit": "Hoofs and Horns, Prelinger Archives, public domain"
+        }
+      ]
+    },
+    {
+      "id": "goat",
+      "file": "goat-at-719.1-to-720.9.mp4",
+      "crop": "704:576:12:0",
+      "sources": [
+        {
+          "url": "https://archive.org/download/angora-love_1929/angora-love_1929.ia.mp4",
+          "credit": "Angora Love (1929), public domain in the US"
+        }
+      ]
+    },
+    {
+      "id": "vanguard",
+      "file": "vanguard-at-47-to-51.mp4",
+      "crop": "624:468:6:6",
+      "sources": [
+        {
+          "url": "https://archive.org/download/1957-12-09_Satellite_A_Bust/1957-12-09_Satellite_A_Bust.mp4",
+          "credit": "Universal Newsreel (1957), public domain"
+        }
+      ]
+    },
+    {
+      "id": "vault",
+      "file": "vault-at-100-to-103.2.mp4",
+      "crop": "608:456:18:17",
+      "sources": [
+        {
+          "url": "https://archive.org/download/1915bank/1915bank.ia.mp4",
+          "credit": "The Bank (1915), public domain in the US"
+        }
+      ]
+    },
+    {
+      "id": "robbery",
+      "file": "robbery-at-803-to-805.3.mp4",
+      "sources": [
+        {
+          "url": "https://archive.org/download/0053_Great_Train_Robbery_The/0053_Great_Train_Robbery_The_05_38_48_00_3mb.mp4",
+          "credit": "The Great Train Robbery (1903), public domain"
+        }
+      ]
+    },
+    {
+      "id": "pockets",
+      "file": "pockets-at-1004.8-to-1010.5.mp4",
+      "crop": "568:426:39:28",
+      "sources": [
+        {
+          "url": "https://archive.org/download/TheImmigrant/The-Immigrant-v2.mp4",
+          "credit": "The Immigrant (1917), public domain in the US"
+        }
+      ]
+    },
+    {
+      "id": "moon",
+      "file": "moon-at-436.3-to-439.6.mp4",
+      "crop": "624:468:108:6",
+      "sources": [
+        {
+          "url": "https://archive.org/download/levoyagedanslalune_georgesmelies/1902%20-%20Le%20Voyage%20dans%20la%20Lune%20-%20fic%20cient.ia.mp4",
+          "credit": "A Trip to the Moon (1902), public domain"
+        }
+      ]
+    },
+    {
+      "id": "collapse",
+      "file": "collapse-at-3493-to-3497.mp4",
+      "sources": [
+        {
+          "url": "https://archive.org/download/steamboat-bill-jr.-1928_202505/Steamboat%20Bill%2C%20Jr.%20%281928%29.mp4",
+          "credit": "Steamboat Bill, Jr. (1928), public domain"
+        }
+      ]
+    },
+    {
+      "id": "machines",
+      "file": "machines-at-424.1-to-427.2.mp4",
+      "crop": "700:480:18:0",
+      "sources": [
+        {
+          "url": "https://archive.org/download/gov.dod.dimoc.26250/gov.dod.dimoc.26250.mpeg",
+          "credit": "US Air Force film (1960), public domain"
+        }
+      ]
+    },
+    {
+      "id": "airdrop",
+      "file": "airdrop-at-36.7-to-39.8.mp4",
+      "crop": "720:480:0:0",
+      "sources": [
+        {
+          "url": "https://archive.org/download/111-adc-9361/111-adc-9361.mp4",
+          "credit": "US Army Signal Corps (1951), public domain"
+        }
+      ]
+    }
+  ]
+}

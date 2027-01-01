@@ -19,9 +19,17 @@ credits. In order of effect:
 
 **Answered 30 Dec 2026: "Yes to both"**, to "will you top up the voice
 credits and say yes to the five things I build myself?" F1 is agreed and
-F4 approved. **The top-up went to an account without the channel's voice**
-(item 0a below, which has the two ways out). F2, F3, F5 and F6 are still
-open.
+F4 approved. On 1 Jan 2027 the owner put the credits on the account that
+holds the voice and handed the films' calls to the builder ("go wild",
+CLAUDE.md, Decisions log), so F1 is met for now and F5 is settled: the
+gags are public-domain early cinema and US government film, fetched by
+the render. F2, F3 and F6 are still open.
+
+**One small thing found on 1 Jan**: the first Firecrawl account connected
+to Claude ran out of its daily credits mid-session (it refills daily; two
+other Firecrawl accounts are connected and were not used, because nobody
+said which is for this work). Say which one is Aedificare's, or nothing:
+the built-in web search covered the gap.
 
 F1. **A voice budget that never runs dry.** Item 0a below, and question 2
    of `docs/video-process.md`. A script at Fireship's density is about
@@ -80,48 +88,15 @@ it, and it is the opposite of showing the evidence.
 
 ## Blocking
 
-0a. **Voice credits, on the account that holds the voice** (30 Dec 2026;
-   about 2,400 for the four finished films: PJM 670, the SpaceX Short 110,
-   CleanSpark 800, SoftBank 800). **The 40,000 the owner added on 30 Dec
-   are on an account that cannot speak in the channel's voice.** Three
-   ElevenLabs accounts are in play, read that day:
-   - the pipeline's, behind the secret `PLUTO`: plan "payg", 9,994 of
-     10,000 used, 6 left, reset 7 Jan 2027. It holds the channel's voice,
-     `aedificare-husky-american`. Today's PJM render stopped there and
-     filed nothing.
-   - a Starter account connected to Claude: 0 of 40,000 used, reset 29 Jan.
-     No voice of ours in it.
-   - a Creator account connected to Claude: 106,310 of 131,000 used, reset
-     22 Jan. No voice of ours in it; other shows use it.
-   The voice is a designed one, and ElevenLabs shares those only inside
-   their own workspace, never by link to another account (its help page
-   "How do I share a voice?", read 23 and 30 Dec). Two ways out, and the
-   million credits that are coming should land wherever this ends up:
-   - **A. Put credits where the voice is.** Sign in to the ElevenLabs
-     account whose Voices, My Voices lists `aedificare-husky-american`
-     (its Subscription page says pay as you go, 10,000), and add the plan
-     or the credits there. Nothing else changes; films render the same
-     hour. If the million comes from ElevenLabs, ask them to credit that
-     account, or to move the voice.
-   - **B. Rebuild the same voice in the account with the 40,000.** Its
-     design is on record: the description, the seed (20261017), the model
-     and the three candidate recordings, on the release `voice-samples`,
-     and the passage it was designed on is still what the tool sends
-     (checked 30 Dec). In that account: Developers, API keys, create a
-     key; in this repository: Settings, Secrets and variables, Actions,
-     New repository secret named `ELEVENLABS_API_KEY_TEST`; never paste it
-     in chat. The builder then runs the same design there and compares the
-     three candidates with the three on record. If they are the same
-     recordings, the voice can be saved there under a new id, proved
-     against the old one on one line for the owner's ear, and the
-     pipeline moved to that key. If they differ, ElevenLabs does not
-     reproduce a design across accounts, B is dead, and nothing was
-     changed. A design costs credits on that account (under 2,000, by
-     October's run of the same tool). The builder never designs a different
-     voice for the channel: ten public films speak in this one.
-   Between 21 Dec 19:00 and 22 Dec 11:21 UTC the pipeline's account lost
-   1,419 credits that no run in this repository spent, so something else
-   uses it; its usage page says what.
+0a. **Nothing blocks the films today** (1 Jan 2027). The owner subscribed
+   the pipeline's own ElevenLabs account, the one behind `PLUTO` that
+   holds the channel's voice, to Creator: 121,006 credits, renewing 31 Jan
+   2027. Three films were voiced that morning for 3,404 credits. Two
+   things stay true for whoever reads this later: the Starter account's
+   40,000 credits hold no voice of ours and were not touched, and the
+   million credits that were approved have not appeared on any account
+   the builder can read, so when they land, ask ElevenLabs to put them on
+   the account whose Voices list shows `aedificare-husky-american`.
 
 0. **"Go" on the channel settings** (`docs/channel-settings.md`; the dry
    run of 21 Dec is clean): keywords, default language and four public

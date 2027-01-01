@@ -573,7 +573,13 @@ export function sweepPlan(texts, s, d, words) {
  */
 const pageFrame = (C) => (C.SHORT
   ? { label: 228, x: C.M, y: 300, w: C.W - C.M - 120, h: Math.round(C.H * 0.75) - 300, minType: 30, maxType: 45, at: 0.36, size: 30 }
-  : { label: 72, x: C.M, y: 150, w: C.W - 2 * C.M, h: C.H - 250, minType: 25, maxType: 42, at: 0.42, size: 28 });
+  // An episode's film (`full`) shows a page as large as its own pixels allow (1 Jan 2027). The 42 px ceiling set a
+  // headline of 48 CSS px at 0.88 of its size, a small white box in a black frame, and left a paragraph at two thirds of
+  // the frame's width. So the ceiling there is 56 px, and a block may be shown to twice the capture's own density
+  // (`native`, 4 frame px to a CSS px against the 2 tools/capture.mjs shoots): a headline set in a narrow column
+  // was still a third of the frame's width at the capture's own size. 16 px body type at the 56 px ceiling is
+  // already enlarged 1.75 times and reads clean, so display type at 2 does too. A re-cut (tools/cuts.mjs) keeps 42.
+  : { label: 72, x: C.M, y: 150, w: C.W - 2 * C.M, h: C.H - 250, minType: 25, maxType: C.FULL ? 56 : 42, native: C.FULL ? 4 : 0, at: 0.42, size: 28 });
 const PUSH = 0.05; // the page shot's push-in over its whole length (pageHtml)
 
 const hull = (bs) => {
@@ -917,8 +923,9 @@ function pageCrop(rec, phrases, P) {
     const ownHead = ids.some((u) => { const r = rowOf(u); return r >= 0 && !!gridOf(r).head; });
     const cap = capL.length ? hull([...capL, ...capBoxes]) : null, mustName = !!cap && (ownHead || phrases.some((h) => bareFigure(h.text)));
     const kTall = P.h / ((1 + 3 * PUSH) * U.h);
-    let k = Math.min(P.maxType / body, P.w / (S * (keep.w + mL + mR)), kTall);
-    if (k < kRead) k = Math.min(P.maxType / body, P.w / (S * (keep.w + Math.min(mL, room) + Math.min(mR, room))), kTall) >= kRead ? kRead : 0;
+    const kType = Math.max(P.maxType / body, (P.native || 0) / S); // the ceiling on the words' type, or the capture's own pixels where that is more
+    let k = Math.min(kType, P.w / (S * (keep.w + mL + mR)), kTall);
+    if (k < kRead) k = Math.min(kType, P.w / (S * (keep.w + Math.min(mL, room) + Math.min(mR, room))), kTall) >= kRead ? kRead : 0;
     if (k < kRead) return { wide: true };
     if (mustName) {
       // What names the figures is read at the floor too.

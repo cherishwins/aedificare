@@ -52,6 +52,7 @@ const ARCHIVES = [
   'imagery.nationalmap.gov', // the US Geological Survey's National Map: the NAIP aerials, public domain (23 Dec 2026)
   'svs.gsfc.nasa.gov',      // NASA's Scientific Visualization Studio at Goddard
   'voa-video-ns.akamaized.net', // where Voice of America, whose own video is public domain, keeps its programmes
+  'voa-video.voanews.eu',   // VOA's own host, where that address redirects a GitHub runner (four slates in a film, 1 Jan 2027)
   'd34w7g4gy10iej.cloudfront.net', // where DVIDS, the military's public-domain library, keeps its video files
 ];
 const REFUSED = /(^|\.)(youtube\.com|youtu\.be|googlevideo\.com|ytimg\.com)$/i;
@@ -105,12 +106,16 @@ const got = new Map(); // url -> a file on disk with its bytes: shots cut from o
 function download(url, out) {
   const asked = url;
   if (got.has(asked) && fs.existsSync(got.get(asked))) { fs.copyFileSync(got.get(asked), out); return null; }
+  let tired = 0;
   for (let hop = 0; hop < 6; hop++) {
     const why = allowed(url);
     if (why) return why;
     const r = curl(url, out);
     if (r.error) return r.error;
     if (r.code >= 300 && r.code < 400 && r.next) { url = r.next; continue; }
+    // A gateway's 502, 503 or 504 is the server out of breath, not its answer: the USGS map server timed out twice in
+    // one run and both shots were slates in a filed film (1 Jan 2027). Asked again three times, a minute apart at most.
+    if ([502, 503, 504].includes(r.code) && tired < 3) { spawnSync('sleep', [String(15 * 2 ** tired++)]); hop--; continue; }
     if (r.code !== 200) return `HTTP ${r.code}`;
     // DVIDS's own host answers octet-stream for its video: untyped bytes pass here and must still decode below.
     if (!/^(image|video)\/|^(application|binary)\/octet-stream/i.test(r.type)) return `answered ${r.type || 'no content type'}, not an image or a video`;
@@ -156,7 +161,8 @@ for (const it of manifest.items) {
         const how = moving
           ? [...(stops.every(Boolean) ? ['-t', String(Math.max(...stops.map((m) => +m[1])) + 1)] : []), '-map', '0:v:0', '-map', '0:a:0?', '-c:v', 'libx264', '-crf', '16', '-preset', 'fast', '-pix_fmt', 'yuv420p', '-c:a', 'copy']
           : ['-q:v', '2'];
-        const c = spawnSync('ffmpeg', ['-v', 'error', '-y', '-i', tmp, '-vf', `crop=${it.crop}`, ...how, out]);
+        const c = spawnSync('ffmpeg', ['-v', 'error', '-y', '-i', tmp, '-vf', `crop=${it.crop},scale=trunc(iw*sar/2)*2:ih,setsar=1`, // and squares the pixels: an NTSC transfer's 8:9 drew a tape reel as an oval (1 Jan 2027)
+          ...how, out]);
         if (c.status !== 0) { fs.rmSync(tmp, { force: true }); fs.rmSync(out, { force: true }); warn(`${it.id}: the crop ${it.crop} failed on ${dims}`); continue; }
         if (moving) cut.set(key, out);
       }
