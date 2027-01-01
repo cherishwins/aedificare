@@ -63,6 +63,15 @@ const STATES = Object.fromEntries('AL Alabama|AK Alaska|AZ Arizona|AR Arkansas|C
   .split('|').map((s) => [s.slice(0, 2), s.slice(3)]));
 export function parseTag(inner) {
   const m = /^(\w+)(?:#([\w-]+))?\s*:\s*([\s\S]*)$/.exec(inner.trim());
+  // `[[logo: bitcoin | Bitcoin]]` is a pop that draws a brand's mark where a pop sets words: it lands on the word that
+  // names the brand and leaves as a pop does, so everything that places, ends, sounds and composes a pop does the same
+  // for it. The first field is the mark's slug in Simple Icons; the second, the words it lands on (the slug unless given).
+  if (m && m[1] === 'logo') {
+    const [slug = '', said = ''] = m[3].split('|').map((x) => x.trim());
+    const tag = { kind: 'pop', args: [slug, said], logo: slug, text: said || slug, errors: [] };
+    if (!/^[a-z0-9_]+$/.test(slug)) tag.errors.push(`logo "${slug}": a Simple Icons slug is lowercase letters, digits and underscores (simpleicons.org)`);
+    return tag;
+  }
   if (!m || !KINDS.includes(m[1])) return { bad: inner };
   const parts = m[3].split('|').map((x) => x.trim()).filter(Boolean);
   const opts = {}, args = [];
@@ -1795,6 +1804,15 @@ window.__frame(0);window.__ready=true;</script>`, VOID, extra);
 export function popHtml(C, tag, { acid = false } = {}) {
   const size = C.SHORT ? 132 : 150, top = Math.round(C.H * (C.SHORT ? 0.15 : 0.12));
   const max = C.SHORT ? C.W - C.M - 120 : C.W - 2 * C.M, padX = Math.round(size * 0.22), padY = Math.round(size * 0.14);
+  if (tag.logo) {
+    // A brand's mark, one path in one kit colour (Flash: the mark is somebody else's, so it never takes the shot's
+    // Acid), in the pop's Void field and at its place. It lands in 120 ms, linear, from four fifths of its size: the
+    // kit animates a transform and nothing eases. `tag.svg` is the path data logoMark() read for the slug.
+    const g = Math.round(size * 1.35), pad = Math.round(g * 0.2);
+    return page(C, `<div class="logo" id="p"><svg id="w" viewBox="0 0 24 24" width="${g}" height="${g}"><path d="${esc(tag.svg || '')}" fill="${FLASH}"/></svg></div>
+<script>const w=document.getElementById('w');window.__frame=(ms)=>{w.style.transform='scale('+(0.8+0.2*Math.min(1,ms/120)).toFixed(3)+')'};window.__frame(0);window.__ready=true;</script>`, 'transparent',
+    `.logo{position:absolute;left:${C.M - pad}px;top:${top - pad}px;padding:${pad}px;background:${VOID};line-height:0}.logo svg{display:block}`);
+  }
   return page(C, `<div class="pop" id="p"><span id="w">${esc(tag.text)}</span></div>
 <script>const p=document.getElementById('p'),w=document.getElementById('w');
 document.fonts.load("800 ${size}px 'Bricolage Grotesque'").then(()=>{w.style.setProperty('--wdth','100');const r=p.getBoundingClientRect().width;
@@ -1802,6 +1820,27 @@ if(r>${max})w.style.fontSize=(${size}*(${max - 2 * padX})/(r-${2 * padX})).toFix
 window.__frame=(ms)=>{w.style.setProperty('--wdth',(75+25*Math.min(1,ms/120)).toFixed(2))};window.__frame(0);window.__ready=true;});</script>`, 'transparent',
   `.pop{position:absolute;left:${C.M - padX}px;top:${top - padY}px;padding:${padY}px ${padX}px;background:${VOID};white-space:nowrap}
 .pop span{display:block;font-size:${size}px;line-height:.86;letter-spacing:-.02em;text-transform:uppercase;color:${acid ? ACID : FLASH};font-variation-settings:'opsz' 96,'wdth' var(--wdth,75),'wght' 800}`);
+}
+
+/**
+ * A brand's mark for a `logo` pop: the single path of its icon in Simple Icons (simpleicons.org, CC0), from one pinned
+ * release over jsDelivr, kept under brand/youtube/.cache as the maps are. Simple Icons drops a brand when its owner
+ * asks, so a slug that is not in the pinned release is an error that names the release, never a silent blank. The
+ * marks are their owners' trademarks; a film shows one where it names the company, which is what a mark is for.
+ */
+export const SIMPLE_ICONS = '16.42.0';
+export async function logoMark(slug) {
+  const cache = path.join('brand/youtube/.cache', `simple-icons-${SIMPLE_ICONS}`, `${slug}.svg`);
+  if (!fs.existsSync(cache)) {
+    const r = await fetch(`https://cdn.jsdelivr.net/npm/simple-icons@${SIMPLE_ICONS}/icons/${slug}.svg`);
+    if (r.status === 404) throw new Error(`logo "${slug}": simple-icons@${SIMPLE_ICONS} has no such icon (see simpleicons.org for its slugs)`);
+    if (!r.ok) throw new Error(`logo "${slug}": jsDelivr answered ${r.status} for simple-icons@${SIMPLE_ICONS}`);
+    fs.mkdirSync(path.dirname(cache), { recursive: true });
+    fs.writeFileSync(cache, Buffer.from(await r.arrayBuffer()));
+  }
+  const d = /<path[^>]*\sd="([^"]+)"/.exec(fs.readFileSync(cache, 'utf8'));
+  if (!d) throw new Error(`logo "${slug}": its icon in simple-icons@${SIMPLE_ICONS} is not one path`);
+  return d[1];
 }
 
 /**
@@ -2057,6 +2096,7 @@ export async function renderSegment(C, R, s, i) {
  * compose to overlay in turn. `o` is { t, end, tag, acid }, t already led ahead of its word by the caller.
  */
 export async function renderPop(C, R, o, j) {
+  if (o.tag.logo && !o.tag.svg) o.tag.svg = await logoMark(o.tag.logo);
   const html = popHtml(C, o.tag, { acid: !!o.acid });
   fs.writeFileSync(path.join(R.brandDir, `pop${j}.html`), html);
   await R.show({ id: `pop${j}`, html, live: true });

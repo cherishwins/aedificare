@@ -79,7 +79,7 @@ import { CHART_TYPES, findPoint, hasPoint, findSaid, rowPhrase } from './lib/cha
 import { pageFacts, facts, numbersIn, missingNumbers } from './lib/facts.mjs';
 // The shots themselves (the tag, the computed cards, the footage cut, one shot to one segment) live in
 // tools/lib/shots.mjs, so the edition films' cut lists build them the same way.
-import { FPS, CUTS, OWNER, ACID_KINDS, GRADE, shotContext, fit, parseTag, page, footageFile, pastOutPoint, hasAudio, overEnd, popEnd, spokenWord, pageSource, pageView, namesAuthor, ff, warnOnce, renderSegment, renderOverlay, renderPop, chartHtml } from './lib/shots.mjs';
+import { FPS, CUTS, OWNER, ACID_KINDS, GRADE, shotContext, fit, parseTag, page, footageFile, pastOutPoint, hasAudio, overEnd, popEnd, logoMark, spokenWord, pageSource, pageView, namesAuthor, ff, warnOnce, renderSegment, renderOverlay, renderPop, chartHtml } from './lib/shots.mjs';
 // A page tag's capture is found by the name tools/capture.mjs gave it, from the tag it parsed.
 import { parsePage, shotName } from './capture.mjs';
 // What the cited documents say, for `check --online`.
@@ -310,6 +310,10 @@ async function check(S, { quiet = false } = {}) {
     }
   }
   if (ONLINE) {
+    // A logo's mark is read from its pinned release here, so a brand Simple Icons has dropped stops the check and not a render.
+    for (const slug of new Set(S.blocks.flatMap((b) => (b.events || []).map((e) => e.tag.logo).filter(Boolean)))) {
+      try { await logoMark(slug); } catch (e) { issues.push(e.message); }
+    }
     const got = {}, asked = async (id) => (got[id] ??= await sourceText(S.sources[id]));
     const ours = new Set((S.meta.ours || '').split('|').map((x) => x.trim().split(/\s/)[0].replace(/,/g, '')).filter(Boolean));
     const oursUsed = new Set();
@@ -733,7 +737,7 @@ async function render() {
     if (o.end - o.t < 0.5) { console.error(`episode: pop "${o.tag.text}" at ${o.t.toFixed(2)} s is left ${(o.end - o.t).toFixed(2)} s before the tag after it, too short to read; move it or give it room`); process.exit(1); }
     const other = T.pops.find((p) => p !== o && meets(p, o));
     if (other) { console.error(`episode: two pops on screen at once ("${o.tag.text}" at ${o.t.toFixed(2)} s and "${other.tag.text}" at ${other.t.toFixed(2)} s); one leaves before the next lands`); process.exit(1); }
-    o.acid = !T.shots.some((s) => meets(s, o) && spends(s)) && !T.overs.some((v) => meets(v, o));
+    o.acid = !o.tag.logo && !T.shots.some((s) => meets(s, o) && spends(s)) && !T.overs.some((v) => meets(v, o)); // a logo is Flash always
   }
   const work = path.join(DIR, SHORT ? 'work-short' : 'work'); fs.rmSync(work, { recursive: true, force: true }); fs.mkdirSync(work, { recursive: true });
   const t0 = Date.now();
