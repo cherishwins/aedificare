@@ -21,8 +21,8 @@ Last written: 1 Jan 2027, evening.
   dispatched with `upload=no` and filed on its release for the owner.
 - **Voice credits**: the pipeline's ElevenLabs account (secret `PLUTO`,
   holds the channel's voice) is on Creator, 121,006 credits, renewing 31
-  Jan. Spent today: 3,404 on three films, plus the Truth Terminal episode
-  (its run's log has the figure).
+  Jan. Spent today: 4,150 (3,404 on three films, 746 on the Truth Terminal
+  episode).
 - **Three episodes are voiced and filed**, 1 Jan, each with `pace: 0.25
   1.12` (about 150 words a minute) and `sfx: on`:
   - `film-ep-pjm-data-centres`: film and Short. Complete.
@@ -37,10 +37,13 @@ Last written: 1 Jan 2027, evening.
   Chaplin, Keaton, a 1957 rocket), a NASA rover, about five and a half
   minutes, and a Short. A skeptic read it against the page and every
   source, and seventeen of its findings changed the script (CLAUDE.md,
-  Decisions log, 1 Jan). Its render is `episode.yml`, `slug=
-  countersign-pilot`, `upload=no`; the release is `film-ep-countersign-pilot`.
-  **Read the run before trusting it**: it fetches about 3.7 GB of films
-  from the Internet Archive, and a clip that fails to arrive is a slate.
+  Decisions log, 1 Jan). **Voiced and filed 1 Jan, 15:36 UTC**, on the
+  release `film-ep-countersign-pilot` (run 53154626140): 4.8 minutes, 86
+  shots, all twelve clips arrived, 24 pages captured, a Short of 132 s.
+  Frames were pulled from the filed file and looked at; the owner was sent
+  both in chat. Its footage fetch took 35 minutes (3.7 GB from the Internet
+  Archive), which is why the fetcher should learn to fetch only the
+  seconds it needs (next moves, 6).
 - **The SpaceX Short is not voiced**: its script tells 31 Dec and January
   as still to come and `check` refuses it. It needs its three filings read
   again first.
@@ -75,13 +78,14 @@ Last written: 1 Jan 2027, evening.
 
 ## The builder's next moves, in order
 
-1. **Read the Truth Terminal run** (job log: credits, slates, "NOTHING WAS
-   FILED" absent; release asset times), pull frames from the filed film
-   and the Short, and fix what shows. A gag whose words outrun its clip
-   stops the render before the first frame; the voice is cached, so a
-   second run costs nothing.
-2. **CleanSpark again** (`episode.yml`, `slug=cleanspark-meta`,
-   `upload=no`), then confirm no slates.
+1. **On the owner's notes about the Truth Terminal film**, change it and
+   render again; the voice is cached on `main`, so only changed paragraphs
+   cost credits.
+2. **Read CleanSpark's second run**, 53154633623 (dispatched 14:52 UTC on
+   `main` ae1a5f6, still fetching footage an hour later): its log for
+   "still slates", and the release's asset times. If it timed out or still
+   has slates, find which source was slow (VOA's file is the suspect) and
+   fix that before a third run.
 3. **SpaceX Short**: read its three SEC sources again for anything on or
    after 31 Dec (Google's notice right, the fourth quarter), reword the
    timeline, set `read:`, a skeptic over the change, then voice it. It
@@ -94,7 +98,10 @@ Last written: 1 Jan 2027, evening.
 5. **Before any upload**: PJM refuses after 12 Jan until its sources are
    read again (`read:` plus 21 days); SoftBank and CleanSpark have their
    own lists in their scripts' comments.
-6. **Builds still owed**: a scrolling page shot and a code shot (notes in
+6. **Builds still owed**: the footage fetcher fetching only the stretch a
+   file's name asks for (ffmpeg over range requests, every redirect hop
+   still checked against the archives; a film then costs megabytes, not
+   800); a scrolling page shot and a code shot (notes in
    the previous handoff are in git history, `docs/next.md` of 30 Dec); a
    higher-density capture for headlines, which would let a headline fill
    the frame sharp where today it is enlarged.
