@@ -15,6 +15,8 @@ thumb2: SOFTBANK 9.75% / US 7-YEAR 5.05%
 thumbframe2: money-press-at-2
 thumb3: ¥1 TRILLION / ONE TOTE BAG
 thumbframe3: sb-tokyo
+pace: 0.25 1.12
+sfx: on
 ---
 
 <!-- Episode 1, edited 2026-09-26 from three drafts (contrast, payer,

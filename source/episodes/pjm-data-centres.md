@@ -15,6 +15,8 @@ thumb2: 2X THE MONEY / 499 MW MORE
 thumbframe2: power-plant
 thumb3: +$16.2B / 499 MW MORE
 thumbframe3: transmission-lines
+pace: 0.25 1.12
+sfx: on
 ---
 
 <!-- Episode 2. First written 2026-09-26 on the July auction; rewritten 2026-12-22, the day PJM posted the results of

@@ -15,6 +15,8 @@ thumbframe2: sandersville-aerial
 title3: Two Data Centres for Meta, Two Prices: 8.25% in September, 9.6% in December
 thumb3: SEPT 8.25% / DEC 9.6%
 thumbframe3: vault-plates
+pace: 0.25 1.12
+sfx: on
 ---
 
 <!-- Episode 3, Who Lends to AI, rung 2 (brief of 2026-09-26, section 7).
