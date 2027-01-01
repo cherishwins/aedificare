@@ -176,6 +176,7 @@ narration resumes after it, which is how a title drops.
 | `[[title: The $18,214 Radio]]` | the title card with the mark | computed |
 | `[[over: $5.1M \| USAF · FEB 2024]]` | type over the current shot, no cut, until the voice has said it: the end of the sentence that says its last number (or the sentence it lands in), at least 3.6 s, never past the next tag | computed |
 | `[[pop: THREE WORDS]]` | one to three words, no exclamation mark, landing on the word in 120 ms over the current shot, no cut; Flash over a shot that spends Acid (a figure, a chart, a page, a highlighted quote, a slate) or under an `over`, Acid over one that spends none; leaves once its words are said and read (0.9 s at least, `hold: 2` overrides), never past the next tag; two on one word fail `check`, and one left under half a second before the next tag stops the render | computed |
+| `[[logo: bitcoin \| Bitcoin]]` | a brand's mark where a pop sets words: the slug is the mark's in Simple Icons (simpleicons.org, one pinned release, fetched and kept as the maps are), the second field the words it lands on (the slug unless given); Flash always, in the pop's Void field and at its place, landing in 120 ms; it leaves as a pop does and obeys a pop's rules; a slug the pinned release does not carry fails `check --online` and stops a render by name | computed |
 | `[[page: s3 \| hl: the quoted words \| by: Author]]` | the cited source as served, cropped to the words' block, the words swept in Acid on the word that says them, a label naming the author, publisher and date (a PDF's page too); a PDF is shot by its words, the first page that carries every `hl:`; shot first by `node tools/capture.mjs source/episodes/<slug>.md` (every page tag, or `--page "<tag>"`), into `brand/youtube/ep-<slug>/pages/`; a capture refused (YouTube and streaming never fetched, a wall, a robots.txt) or a frame that cannot show the words whole makes the shot its quote card; `hl:` may repeat; `check` names a page tag with no capture yet | computed |
 
 ## Charts
@@ -262,6 +263,25 @@ holds on it and drifts, where without one it sweeps a wide picture from
 edge to edge, right for a skyline and wrong for a rocket. The film ignores
 it unless the shot snaps. The render names each wide shot in a Short that
 has none.
+
+**A headline is shot from the headline.** A page shot lights the first place
+its words stand on the page, and a news site often repeats its headline in
+a small "Reading" bar or a list of links before the real one. `| in: h1`
+keeps the search inside the page's own headline: `[[page: s2 | in: h1 | hl:
+Marc Andreessen Sends $50K]]`. In an episode's film a page is shown large
+(body type to 56 px, a headline to twice its capture's size), so a headline
+fills the frame; where it still cannot, set it as a `quote` card, as the
+Truth Terminal episode opens.
+
+**Gags the render can fetch.** Early cinema and US government film are in
+the public domain in the United States, and the Internet Archive serves
+both: the robot of Metropolis (1927), Keaton's falling house (1928),
+Chaplin's empty pocket (1917), a newsreel's rocket. List each in
+`<slug>.fetch.json` as `<id>-at-<in>-to-<out>.mp4`, its stretch chosen by
+eye on a contact sheet, and the render fetches the film for its seconds. A
+gag is one to three seconds, never on a real person's name, and its words
+must fit the stretch: `check` names one that does not. The Truth Terminal
+episode's manifest is the model (`countersign-pilot.fetch.json`).
 
 **A snap cuts closer on a word.** `| snap: billion` on a footage or gag tag
 punches in on the frame the voice says "billion": the same footage, in
