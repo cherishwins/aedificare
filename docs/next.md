@@ -5,7 +5,7 @@ The handoff, rewritten at the end of every session (standing rule, owner,
 continue... always"). Read it after CLAUDE.md and `docs/asks.md`. Keep it
 to one screen: what is true now, what waits on whom, and the next move.
 
-Last written: 30 Dec 2026.
+Last written: 1 Jan 2027.
 
 ## State
 
@@ -73,6 +73,17 @@ Last written: 30 Dec 2026.
   the views.
 
 ## Waiting on the owner (shortest first)
+
+0a. **The Google Business Profile pack** (1 Jan 2027, sent in chat; to
+   make it again: `node tools/generate-video.mjs --slug home --format
+   wide`, then `node tools/generate-social.mjs --only google`, which
+   writes brand/google/). The owner uploads the logo, the cover and the
+   14-second trailer, and adds one post per edition from the sheet, oldest
+   first. Three calls are the owner's: a yes on the description (473
+   characters, every sentence already on the home or /standards); the
+   profile's name, which reads "ÆDiFiπcαre" where every surface says
+   Aedificare (Google says a renamed profile "might need" verifying
+   again); and the category. CLAUDE.md, Decisions log, 1 Jan 2027.
 
 0. **The video process** (`docs/video-process.md`, 24 Dec): four
    questions at its end. The first is to watch a silent test render the

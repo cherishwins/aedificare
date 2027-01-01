@@ -10,3 +10,5 @@ design-system/
 brand/youtube/
 __pycache__/
 brand/browsers/
+# The Google Business Profile folder: the sheet and the pictures for its posts, rewritten from the editions list.
+brand/google/
